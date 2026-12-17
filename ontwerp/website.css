@@ -1,0 +1,425 @@
+/* L5 · Website, onderhoud, licenties & uren. New classes use the ws- prefix. */
+
+/* Small shared pieces */
+.ws-error{display:block;margin-top:-10px;font-size:14px;color:var(--alert)}
+.ws-hint{font-size:15px;color:var(--grey)}
+.ws-count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--warm);color:var(--clay);font-size:13px;font-weight:535;font-variant-numeric:tabular-nums}
+.ws-actions{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;justify-content:flex-end}
+.ws-actions small{margin-right:auto}
+
+/* Duration and kind chips: a row of pills backed by radio buttons */
+.ws-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.ws-chips legend{float:left;width:100%;padding:0;margin-bottom:2px;font-size:15px}
+.ws-chips label{position:relative;display:block;flex:none}
+.ws-chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;min-height:0;opacity:0;cursor:pointer}
+.ws-chips label>span{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;background:var(--milk);box-shadow:inset 0 0 0 1px #797b8466;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+.ws-chips label:hover span{box-shadow:inset 0 0 0 1px var(--ink)}
+.ws-chips input:checked+span{background:var(--ink);color:var(--milk);box-shadow:none}
+.ws-chips input:focus-visible+span{outline:2px solid var(--focus);outline-offset:3px}
+
+/* A folded optional field inside a dialog */
+.ws-fold{border-top:1px solid var(--line);padding-top:6px}
+.ws-fold summary{display:flex;align-items:center;gap:10px;width:max-content;min-height:44px;font-size:15px;cursor:pointer;list-style:none}
+.ws-fold summary::-webkit-details-marker{display:none}
+.ws-fold summary:before{content:'+';display:grid;place-items:center;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #797b8466;font-size:15px;line-height:1}
+.ws-fold[open] summary:before{content:'−'}
+.ws-fold label{margin-top:6px}
+
+/* Je website: profile */
+.ws-head{display:grid;gap:6px}
+.ws-head h2{overflow-wrap:anywhere}
+.ws-facts{margin-top:22px;border-bottom:1px solid var(--line)}
+.ws-facts>div{align-items:start}
+.ws-facts>div:last-child{border-bottom:0}
+.ws-facts dd{display:flex;flex-direction:column;align-items:flex-start;gap:7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ws-facts dd small{font-weight:440}
+/* "Domeinregistratie" does not fit a 35% label column on a phone: label above value there. */
+@media(max-width:520px){.ws-facts>div{grid-template-columns:minmax(0,1fr);gap:4px;padding-block:12px}}
+@media(min-width:900px){
+ .ws-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3.4vw,60px)}
+}
+.ws-note{margin-top:22px;padding:17px 20px;border-radius:17px;background:var(--tint);font-size:16px;color:var(--ink);white-space:pre-line}
+.ws-internal{margin-top:16px;padding:15px 19px;border-radius:17px;box-shadow:inset 0 0 0 1px #b7b8bf}
+.ws-internal p{margin-top:4px;font-size:16px;color:var(--ink);white-space:pre-line}
+.ws-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
+.ws-tools form{display:block}
+.ws-tools .pill[disabled]{cursor:default;color:var(--grey);background:transparent;box-shadow:inset 0 0 0 1px #b7b8bf}
+.ws-empty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.ws-empty .empty{padding:0}
+
+/* Maintenance log rows, on the website page and in the report */
+.ws-log,.ws-reports,.ws-more{margin-top:20px}
+.ws-entry.line{align-items:flex-start;gap:6px clamp(14px,1.8vw,30px);min-height:0;padding-block:19px}
+.ws-date{flex:none;width:108px;padding-top:2px;font-size:15px;color:var(--grey);font-variant-numeric:tabular-nums}
+.ws-entry .topic b{font-size:clamp(16px,1.18vw,18px)}
+.ws-details{margin-top:4px;white-space:pre-line}
+.ws-internal-line{margin-top:7px;color:var(--clay)}
+.ws-internal-line span{font-weight:535}
+.ws-kind{flex:none;padding:4px 11px;border-radius:99px;box-shadow:inset 0 0 0 1px #b7b8bf;font-size:13px;color:var(--grey);line-height:1.4}
+.ws-entry .l-status{flex:none}
+.ws-edit.circle{margin-block:-8px}
+.ws-month.line,.ws-more .line{min-height:76px}
+.ws-month .l-status{flex:none}
+@media(max-width:640px){
+ .ws-entry.line{flex-wrap:wrap;align-items:center}
+ .ws-date{width:auto;padding:0}
+ .ws-kind{margin-left:auto}
+ .ws-entry .topic{order:5;flex:1 1 100%}
+}
+
+/* Monthly report */
+.ws-report{padding:clamp(26px,3.4vw,56px)}
+.ws-report-head{display:grid;gap:8px;justify-items:start;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ws-report-head h2 span{color:var(--grey)}
+.ws-report-head .l-status{margin-top:8px}
+.ws-intro{margin-top:26px;max-width:64ch;font-size:clamp(18px,1.4vw,22px);color:var(--ink);white-space:pre-line}
+.ws-tally{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.ws-tally li{display:flex;align-items:baseline;gap:7px;padding:8px 15px;border-radius:99px;background:var(--tint);font-size:15px;color:var(--grey)}
+.ws-tally b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ws-group{margin-top:30px}
+.ws-group h3{margin:0 0 2px;font-size:15px;font-weight:535;letter-spacing:-.01em;color:var(--grey)}
+.ws-ssl-line{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;font-variant-numeric:tabular-nums}
+.ws-ssl-line b{margin-right:10px;color:var(--ink)}
+.ws-source{margin-top:20px}
+.ws-report-edit{margin-top:20px}
+.ws-report-edit textarea{min-height:120px}
+
+/* Diensten: contract cards by state, never by position (§1.3). Scoped to this page's grid. */
+/* auto-fill: a single contract keeps the width of one card instead of stretching into a banner. */
+/* At most three cards per row on wide screens: five narrow 251 px columns at 1920 px squeezed the names (R2 CR-1, CR-11). */
+@media(min-width:701px){.ws-agreements{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}}
+.ws-agreements>.agreement:is(:first-child,:nth-child(2)){color:var(--ink);background:var(--glass);box-shadow:var(--edge),var(--depth)}
+.ws-agreements>.agreement:is(:first-child,:nth-child(2)) :is(span,small){color:var(--grey)}
+.ws-agreements>.agreement.is-active{color:var(--teal);background:linear-gradient(130deg,var(--lime),var(--cream))}
+.ws-agreements>.agreement.is-active :is(span,small){color:inherit}
+.ws-agreements>.agreement.is-ending{color:var(--clay);background:linear-gradient(130deg,#f5dcbf,var(--cream))}
+.ws-agreements>.agreement.is-ending :is(span,small){color:inherit}
+.ws-agreements>.agreement.ws-plan{color:var(--milk);background:var(--shade)}
+.ws-agreements>.agreement.ws-plan :is(span,small){color:#f3f2ff}
+.ws-care{cursor:pointer}
+.ws-stretch{position:absolute;inset:0;z-index:1;min-height:0;border-radius:inherit}
+.ws-stretch:focus-visible{outline-offset:-2px}
+.ws-renew-care.pill{position:relative;z-index:2;justify-self:start;min-height:44px;padding:8px 18px;color:var(--clay)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.ws-care:hover{transform:translateY(-3px)}}
+
+/* Diensten: one-off agreements beside the running amounts */
+@media(min-width:721px){.ws-amounts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ws-once{margin:18px 0 4px;font-size:16px;color:var(--grey)}
+.ws-once span{margin-right:8px;color:var(--ink);font-weight:535}
+
+/* Care sheet: what maintenance includes */
+.ws-inside{margin-top:22px;display:grid;gap:8px}
+.ws-inside h3{margin:8px 0 0;font-size:17px;font-weight:535;letter-spacing:-.02em}
+.ws-inside ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ws-inside li{display:flex;gap:10px;align-items:baseline;font-size:16px;color:var(--grey)}
+.ws-inside li:before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--teal);transform:translateY(-2px)}
+.ws-inside p{font-size:16px}
+.ws-sheet-link{margin-top:14px}
+
+/* Privacy card: a pending request or a way to ask */
+.ws-pending{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.ws-pending p{flex:1 1 320px;font-size:16px;color:var(--ink)}
+
+/* Licences: upcoming paid renewal in the action tone, admin dates under the cost */
+.l-bill small.ws-due{width:max-content;max-width:100%;margin-top:6px;padding:4px 10px;border-radius:99px;background:var(--tone-bg,var(--warm));color:var(--tone-ink,var(--clay));font-weight:535;font-variant-numeric:tabular-nums}
+.l-bill small.ws-due:before{content:none}
+.l-bill small.ws-overdue{color:var(--alert)}
+.ws-renew{display:grid;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.ws-renew p{font-size:15px}
+.ws-renew .pill{justify-self:start}
+
+/* Licentieprijzen › Verlengingen */
+.ws-renewal.line{gap:10px 20px;min-height:84px}
+.ws-renewal .l-status{flex:none;font-variant-numeric:tabular-nums}
+.ws-renewal form{flex:none}
+.ws-renewal .pill{min-height:44px;padding:8px 18px;font-size:15px}
+@media(max-width:760px){
+ .ws-renewal.line{flex-wrap:wrap;align-items:flex-start;padding-block:16px}
+ .ws-renewal .topic{flex:1 1 100%}
+}
+
+/* Strippenkaart: low balance turns the card warm, with the action tone badge */
+.credit-panel.ws-low{color:var(--clay);background:radial-gradient(ellipse at 78% -15%,#fbf3e6,transparent 58%),linear-gradient(142deg,#f6dfc2,#efd9cc)}
+.credit-panel.ws-low .l-status{margin-bottom:12px;background:#fffaf2;box-shadow:none}
+.credit-panel .ws-buy.pill{margin-top:16px;align-self:flex-start;color:var(--clay)}
+.ws-balance{font-variant-numeric:tabular-nums}
+.ws-book-open{flex:none}
+
+/* Print the monthly report on A4, without navigation (§1.2) */
+@page{size:A4;margin:16mm 16mm 18mm}
+@media print{
+ body:has(.ws-report) :is(.bar,footer,.trail,.skip,.toast,.flash-error,.ws-noprint,.mp-company-art,#errors){display:none!important}
+ body:has(.ws-report){background:#fff}
+ body:has(.ws-report):before{display:none}
+ body:has(.ws-report) #app,body:has(.ws-report) main{width:auto;max-width:none;margin:0;padding:0}
+ /* The letterhead and the report's own header carry studio, client and month; the portal page heading stays on screen. */
+ body:has(.ws-report) :is(.heading,.oz-subnav){display:none!important}
+ .ws-report{padding:0;background:none;box-shadow:none;border-radius:0}
+ .ws-report :is(p,small,.ws-date,.ws-kind){color:#333}
+ .ws-report .line{break-inside:avoid}
+ .ws-group h3{break-after:avoid}
+ .ws-tally li{background:none;box-shadow:inset 0 0 0 1px #ccc}
+ .kl-letterhead{display:flex;align-items:center;justify-content:space-between;gap:10mm;margin:0 0 8mm;padding:0 0 5mm;border-bottom:1px solid #bbb}
+ .kl-letterhead img{width:30mm;height:auto}
+ .kl-letterhead>span{display:grid;justify-items:end;gap:1mm;font-size:10pt;color:#333;text-align:right}
+ .kl-letterhead b{font-size:11pt;font-weight:600;color:#000}
+}
+
+/* F1 · klantkant. New classes use the kl- prefix. */
+
+/* Project in review: feedback is in, the turn is Pascal's (progress tone, not the green of a decision) */
+.kl-sent{display:flex;align-items:baseline;gap:8px}
+.kl-sent .i{width:16px;height:16px;flex:none;align-self:center}
+
+/* Diensten without anything running yet: one calm line and two ways forward */
+.kl-empty{display:grid;gap:18px}
+.kl-empty p{margin:0;max-width:60ch;font-size:17px;color:var(--grey)}
+.kl-empty-actions{display:flex;flex-wrap:wrap;gap:10px 12px}
+
+/* Diensten sub-nav: a quiet live fact after the label ("Strippenkaart · 12 u 15 min") */
+.kl-navnote{position:relative;margin-left:-5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Facturen: a row that opens a sheet shows a chevron; open rows carry "Zo betaal je" right under them (F1.5) */
+.kl-more{display:inline-flex;flex:none;margin-left:-6px;color:var(--grey)}
+.kl-more .i{width:16px;height:16px}
+.kl-pay{display:grid;gap:8px;margin:0 0 16px;padding:14px 18px 15px;border-radius:18px;background:#ffffffb3;box-shadow:inset 0 0 0 1px var(--line)}
+.kl-pay>b{font-size:15px;font-weight:535;letter-spacing:-.015em}
+.kl-pay dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px 22px;margin:0}
+.kl-pay dl>div,.kl-pay dl>div:last-child{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:1px;min-width:0;padding:0;border:0}
+.kl-pay dt{font-size:13px;color:var(--grey)}
+.kl-pay dd{margin:0;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+/* Arriving from "Voor jou te doen" (#factuur-6): the row and its payment details stand out without a click */
+.bill.line:target{background:#fff;border-radius:16px;box-shadow:0 0 0 8px #fff}
+.bill.line:target+.kl-pay{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(max-width:720px){
+ .bill .bill-info>.kl-more{grid-column:3;grid-row:1/3;align-self:center;margin-left:0}
+ .kl-pay{padding:12px 14px 13px}
+ .kl-pay dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Phones: one ledger row per fact (label left, value right), so the IBAN and the reference never wrap (R2 CR-7, UX-F8). */
+@media(max-width:520px){
+ .kl-pay dl{grid-template-columns:minmax(0,1fr);gap:6px}
+ .kl-pay dl>div,.kl-pay dl>div:last-child{grid-template-columns:7.2em minmax(0,1fr);align-items:baseline;gap:10px}
+}
+/* Below 380px the value column would be 90px: the label goes above its value, so names and the IBAN stay whole. */
+@media(max-width:379px){
+ .kl-pay dl>div,.kl-pay dl>div:last-child{grid-template-columns:minmax(0,1fr);gap:1px}
+}
+.kl-pay .kl-iban{white-space:nowrap;overflow-wrap:normal}
+.kl-pay dd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.kl-copy.inline{min-height:24px;font-size:13px;color:var(--grey);gap:5px}
+.kl-copy .i{width:14px;height:14px}
+
+/* Overzicht: every update read, one quiet way back to them (F1.6) */
+.kl-updates{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0;padding-inline:clamp(4px,1vw,10px)}
+.kl-updates small{color:var(--grey);font-size:14px}
+
+/* Overzicht: every update read, one quiet way back to them (F1.6) */
+.kl-updates{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0;padding-inline:clamp(4px,1vw,10px)}
+.kl-updates small{color:var(--grey);font-size:14px}
+.kl-company-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.kl-todo{display:inline-flex;align-items:center;min-height:28px;padding:2px 11px;border-radius:99px;font-size:14px;font-weight:510;letter-spacing:-.005em;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px currentColor;background:#ffffff59}
+.kl-meeting{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0;font-size:17px;color:var(--grey);font-variant-numeric:tabular-nums}
+.kl-meeting b{color:var(--ink)}
+.kl-meeting>a{white-space:nowrap}
+.oz-welcome-actions .kl-calendar{white-space:nowrap}
+@media(max-width:400px){.oz-welcome-actions .kl-calendar{padding-inline:16px;gap:8px}}
+.privacy-card .kl-running{margin:10px 0 0;color:var(--ink)}
+.kl-hours-total{display:grid;gap:6px;margin-bottom:20px}
+.kl-hours-total h2{font-variant-numeric:tabular-nums}
+.kl-hours-total p{margin:0;color:var(--grey);max-width:60ch}
+.kl-store-help{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:clamp(36px,4vw,64px) 0 0;padding-inline:clamp(4px,1vw,10px);font-size:17px;color:var(--grey)}
+.kl-store-help>span{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.kl-first{margin:0;max-width:60ch;font-size:17px;color:var(--grey)}
+.mp-profile.profile .kl-facts{display:block;margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums}
+.mp-shortcuts .kl-review{color:var(--clay);font-weight:535}
+@media screen{.kl-letterhead{display:none}}
+.kl-type-names dd{font-size:clamp(21px,2vw,28px);letter-spacing:-.035em;line-height:1.15}
+
+/* Terugkerend werk in the dossier: one row per task, its actions under the text, the status on the right. When the
+   column is narrow (a phone, a narrow side column) the status wraps and, through wrap-reverse, sits above the text.
+   .oz-row.ws-task: overzicht.css loads after this file. */
+.oz-row.ws-task{flex-wrap:wrap-reverse;align-items:flex-end;justify-content:space-between;gap:8px 12px}
+.ws-task .topic{flex:1 1 220px}
+.ws-task-actions{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:2px}
+.ws-task-actions .inline{min-height:40px;font-size:14px}
+.ws-task>.l-status{flex:none;margin-top:2px}
+
+/* Werk registreren: Gedaan or Inplannen. The switch is a radio, so :has() shows one side without JavaScript; website.js
+   also sets [hidden] and switches the other side's fields off. The wrappers take no box of their own. */
+.ws-done-only,.ws-plan-only{display:contents}
+#work-register:has(input[name=mode][value=plan]:checked) .ws-done-only,
+#work-register:not(:has(input[name=mode][value=plan]:checked)) .ws-plan-only,
+.ws-done-only[hidden],.ws-plan-only[hidden]{display:none}
+.ws-work .ws-mode{margin-bottom:2px}
+.ws-work .ws-chips legend small{color:var(--grey);font-size:13px}
+/* Mijn werk: soort pills above, the klant filter in the block head, jump links per date group */
+.ws-work-client select{max-width:min(100%,260px)}
+.ws-work-sum{display:flex;flex-wrap:wrap;gap:0 20px;margin:6px 0 0}
+.ws-work-sum .inline{min-height:40px;font-size:14px;white-space:nowrap}
+.ws-work-sum .oz-count{margin-left:4px}
+.ws-elsewhere .oz-item[aria-current] b{text-decoration:underline;text-underline-offset:3px}
+
+/* Mijn werk › Checklist: per client one line per task, a 44px checkbox button, the task, its deadline and the timer button.
+   Lines done today stay, struck through, with Ongedaan maken. Nieuwe regel comes after the lines. Grid areas: on a
+   phone the status and the timer go under the task. The running timer has the colours of the timer in the bar (uren.css). */
+.ws-views{justify-content:flex-start}
+.ws-cl .blockhead{margin-bottom:10px}
+.ws-cl-sum{margin:0;font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums}
+.ws-cl-sum span{white-space:nowrap}
+.ws-cl-intro{max-width:68ch}
+.ws-cl-running{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;font-size:15px}
+.ws-cl-add{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) minmax(150px,.9fr);gap:10px 12px;align-items:start;margin:26px 0 0;padding:16px;border-radius:20px;background:#ffffff8c;box-shadow:inset 0 0 0 1px var(--line);scroll-margin-top:var(--oz-scroll-top,105px)}
+/* Every field is a subgrid of three rows (label, field, hint), so the labels share one line and the fields another,
+   whatever hint sits below them. Under Klant: "Optioneel" without a client, "Zichtbaar voor de klant" with one (CSS only).
+   Then the errors, and the note with Toevoegen beside it; on a narrow screen Toevoegen comes before the note. */
+.ws-cl-add-field{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:7px;margin:0;font-size:15px}
+.ws-cl-add-field>label{font-size:15px}
+.ws-cl-add-hint{color:var(--grey);font-size:13px}
+.ws-cl-add-below{display:grid;gap:4px}
+.ws-cl-add-visible.check-line{align-items:center;gap:10px;min-height:44px;font-size:14px;line-height:1.3}
+.ws-cl-add-visible input{width:20px;height:20px;accent-color:#222327}
+.ws-cl-add:has(#ws-cl-add-client option[value=""]:checked) .ws-cl-add-visible{display:none}
+.ws-cl-add:has(#ws-cl-add-client option:not([value=""]):checked) #ws-cl-add-client-hint{display:none}
+.ws-cl-add>.ws-error{grid-column:1/-1;margin-top:-2px}
+.ws-cl-add-note{grid-column:1/3;align-self:center;margin:0;font-size:14px}
+.ws-cl-add>.pill{grid-column:3;justify-self:end;align-self:center;min-height:48px;gap:12px}
+@media(max-width:900px){
+ .ws-cl-add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ws-cl-add-title,.ws-cl-add-note{grid-column:1/-1}
+ .ws-cl-add>.pill{grid-column:1/-1;justify-self:start;order:1}
+ .ws-cl-add-note{order:2}
+}
+@media(max-width:480px){.ws-cl-add{grid-template-columns:minmax(0,1fr);padding:14px}}
+.ws-cl .ws-work-sum{margin-top:10px}
+.ws-cl-group{display:flex;align-items:center;gap:4px;margin:22px 0 0;font-size:17px;font-weight:var(--w-strong);letter-spacing:-.025em;scroll-margin-top:var(--oz-scroll-top,105px)}
+.ws-cl-group a{min-height:44px;justify-content:flex-start;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}
+.ws-cl-group>span:first-child{display:inline-flex;align-items:center;min-height:44px}
+.ws-cl-lines{list-style:none;margin:0;padding:0}
+.ws-cl-line{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;grid-template-areas:"check what status act";align-items:center;gap:6px 14px;min-height:64px;padding:8px 0;border-top:1px solid var(--line);scroll-margin-top:var(--oz-scroll-top,105px)}
+.ws-cl-line:first-child{border-top:0}
+.ws-cl-tick,.ws-cl-line>.ws-cl-check{grid-area:check}
+.ws-cl-tick{display:flex}
+.ws-cl-what{grid-area:what;display:grid;gap:2px;min-width:0}
+.ws-cl-what b{font-size:16px;font-weight:var(--w-strong);line-height:1.28;overflow-wrap:anywhere}
+.ws-cl-what small{font-size:14px;color:var(--grey)}
+.ws-cl-what .ws-cl-live{color:#a3311f}
+.ws-cl-line>.l-status{grid-area:status;justify-self:end}
+.ws-cl-act{grid-area:act;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 16px}
+.ws-cl-act form{display:flex}
+.ws-cl-act .inline{min-height:44px;font-size:14px}
+/* The checkbox: a 44px target around a 26px box; hover shows the check a press sets, a done line has it filled in */
+.ws-cl-check{width:44px;height:44px;min-height:44px;border-radius:12px;color:var(--teal)}
+.ws-cl-box{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--milk);box-shadow:inset 0 0 0 1.5px #797b84;transition:box-shadow .2s,background-color .2s}
+.ws-cl-box .i{width:18px;height:18px;stroke-width:2.3;opacity:0;transition:opacity .2s}
+button.ws-cl-check:hover .ws-cl-box{box-shadow:inset 0 0 0 2px var(--teal)}
+button.ws-cl-check:hover .ws-cl-box .i{opacity:.4}
+button.ws-cl-check:active .ws-cl-box{background:var(--lime)}
+.ws-cl-check.is-done{display:inline-flex;align-items:center;justify-content:center}
+.ws-cl-check.is-done .ws-cl-box{background:var(--teal);box-shadow:none;color:var(--milk)}
+.ws-cl-check.is-done .i{opacity:1}
+/* The timer button: quiet until it runs, then Stop with the running time */
+.ws-cl-timer{gap:8px;min-height:44px;padding:0 15px;border-radius:99px;font-size:14px;color:var(--grey);box-shadow:inset 0 0 0 1px #b7b8bf;white-space:nowrap}
+.ws-cl-timer .i{width:18px;height:18px}
+.ws-cl-timer:hover{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.ws-cl-timer.is-running{color:var(--milk);background:var(--graphite);box-shadow:none;font-weight:var(--w-strong)}
+.ws-cl-timer.is-running:hover{box-shadow:0 8px 18px -8px #11111b6b}
+.ws-cl-elapsed{font-variant-numeric:tabular-nums;font-weight:var(--w-text)}
+.ws-cl-line.is-done .ws-cl-what b{color:var(--grey);text-decoration:line-through;text-decoration-color:#797b84aa;text-decoration-thickness:1.5px}
+/* Back from a form (#cl-…): the line it was about stands out without moving anything */
+.ws-cl-line:target{border-radius:14px;background:#fff;box-shadow:0 0 0 6px #fff}
+.ws-cl-line:target+.ws-cl-line{border-top-color:transparent}
+/* Phones: the task beside the checkbox, then the status under the title and the timer to the right; when both do not fit
+   (a long status beside Stop) the timer moves to its own row instead of overlapping. */
+@media(max-width:640px){
+ .ws-cl-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-block:10px}
+ .ws-cl-tick,.ws-cl-line>.ws-cl-check{flex:none}
+ .ws-cl-what{flex:1 1 calc(100% - 56px)}
+ .ws-cl-line>.l-status{margin-left:56px}
+ .ws-cl-act{margin-left:auto}
+ .ws-cl-line.is-done .ws-cl-act{margin-left:56px;justify-content:flex-start}
+}
+.ws-cl .ws-work-sum .inline{min-height:44px}
+
+/* Onderhoud verlengt vanzelf: the switch in the care sheet (hidden with "Geen contract", no JS needed), Pascal's
+   cancellation block under the form, the client's quiet way out, and the dossier's "te doen" list. */
+.config:has(input[name=active][value="0"]:checked) [data-ws-renews]{display:none}
+.ws-renews small{display:block;color:var(--grey)}
+.ws-care-terms{margin-top:14px}
+.ws-care-admin{display:grid;gap:12px;justify-items:start;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.ws-care-admin form{display:flex}
+.ws-care-out{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+.ws-care-out .pill{align-self:auto;min-height:44px;padding:8px 18px}
+.ws-care-out .inline{color:var(--grey)}
+.ws-care-todo{margin:0 0 26px}
+.ws-care-todo-row.line{gap:10px 20px;min-height:84px}
+.ws-care-todo-row form{display:flex;flex:none}
+.ws-care-todo-row .pill{min-height:44px;padding:8px 18px;font-size:15px}
+@media(max-width:760px){
+ .ws-care-todo{margin-bottom:16px}
+ .ws-care-todo-row.line{flex-wrap:wrap;align-items:flex-start;padding-block:16px}
+ .ws-care-todo-row .topic{flex:1 1 100%}
+}
+
+/* Onderhoud opzeggen: the step page (maintenance-cancel.blade.php) */
+.ws-cancel{display:grid;gap:clamp(16px,2vw,24px);max-width:880px}
+.ws-cancel .blockhead small{color:var(--grey)}
+.ws-cancel-row.line{gap:8px 20px;min-height:72px}
+.ws-cancel-row.is-quiet b{font-weight:var(--w-text)}
+.ws-worth{flex:none;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.ws-cancel-total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding:18px 0 12px;border-top:1px solid var(--ink)}
+.ws-cancel-total strong{font-size:clamp(22px,1.9vw,28px);font-weight:var(--w-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.ws-cancel-what>.ws-hint{display:block;margin-top:4px;font-size:14px}
+.ws-cancel-own{margin-top:18px;display:grid;gap:6px}
+.ws-cancel-own>b{font-size:17px;font-weight:var(--w-strong);letter-spacing:-.02em}
+.ws-cancel-own p{font-size:15.5px;line-height:1.45}
+.ws-cancel-sub{margin:26px 0 4px;font-size:17px;font-weight:var(--w-strong);letter-spacing:-.02em}
+.ws-cancel-when .ws-hint{display:block;margin-top:14px;font-size:14px}
+.ws-cancel-facts{margin-top:18px}
+.ws-cancel-reason{white-space:pre-line;overflow-wrap:anywhere}
+.ws-cancel-undo{margin-top:22px}
+.ws-cancel-undo p{font-size:16px}
+.ws-cancel-check{font-size:16px}
+.ws-cancel-check input{width:20px;height:20px;margin-top:2px;accent-color:var(--clay)}
+.ws-cancel-error{margin-top:-8px}
+.ws-cancel-actions{justify-content:flex-end;gap:12px 16px}
+.ws-cancel-actions .inline{margin-right:auto}
+.ws-cancel-actions .pill{align-self:auto}
+.ws-cancel-submit.pill{background:var(--clay);color:var(--milk)}
+.ws-cancel-submit.pill:disabled{opacity:.55;cursor:default}
+@media(max-width:620px){
+ .ws-cancel-row.line{flex-wrap:wrap;align-items:flex-start;padding-block:14px}
+ .ws-cancel-row .topic{flex:1 1 100%}
+ .ws-cancel-actions{flex-direction:column-reverse;align-items:stretch}
+ .ws-cancel-actions .inline{margin:0 auto}
+ .ws-cancel-actions .pill{width:100%}
+}
+/* Dienst toevoegen (services-add.blade.php): Voorstellen, the Aanbod per category, the maandpakketten, Eigen dienst and
+   the form. The rows reuse .shelf-row of Aanbod beheren (portaal.css). */
+.ws-add{display:grid;gap:clamp(16px,2vw,20px);max-width:980px}
+.ws-add>.shelf+.shelf{margin-top:0}
+.ws-add .blockhead small{color:var(--grey)}
+.ws-add-link{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
+.ws-suggest-count{font-size:14px;color:var(--grey);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.ws-suggest-count:hover{color:var(--ink)}
+.ws-suggest-row.line{gap:10px 20px}
+.ws-suggest-actions{display:flex;align-items:center;flex:none;gap:10px 18px}
+.ws-suggest>small{display:block;color:var(--grey)}
+.ws-pick-intro{align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:6px 0 -4px}
+.ws-pick-intro p{max-width:56ch;font-size:16px}
+.ws-pick-find{width:min(100%,300px)}
+.ws-pick-find small{min-height:1.2em;color:var(--grey)}
+.ws-pick-row>span:empty{display:block}
+.ws-own .line{border-top:0;min-height:72px}
+.ws-own .line>svg{color:var(--teal)}
+.ws-add-form{max-width:640px}
+.ws-add-why{margin-bottom:18px}
+.ws-add-form .actions{justify-content:space-between;margin-top:8px}
+@media(max-width:620px){
+ .ws-suggest-row.line{flex-wrap:wrap;align-items:flex-start;padding-block:14px}
+ .ws-suggest-row .topic{flex:1 1 100%}
+ .ws-suggest-actions{width:100%;justify-content:space-between}
+ .ws-pick-find{width:100%}
+ .ws-add-form .actions{flex-direction:column-reverse;align-items:stretch}
+ .ws-add-form .actions .inline{margin:0 auto}
+}

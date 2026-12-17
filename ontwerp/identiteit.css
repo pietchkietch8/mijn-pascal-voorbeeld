@@ -1,0 +1,252 @@
+/* De omslag hoort bij het dossier. Ook de losse demo gebruikt deze tekeningen: rustige, geometrische lijnpatronen in een
+   vast ritme (ringen, vierkanten, bloemblaadjes, golven, bogen, lussen). De sleutels blijven, zodat elke opgeslagen keuze
+   (clients.cover) geldig is. */
+[data-cover="rings"]{--paper-color:#d6d3ee;--paint:#292444;--drawing:url("lijnen-rings.svg")}
+[data-cover="squares"]{--paper-color:#c1e0d1;--paint:#183a2c;--drawing:url("lijnen-squares.svg")}
+[data-cover="petals"]{--paper-color:#f6ccb4;--paint:#4a2c1e;--drawing:url("lijnen-petals.svg")}
+[data-cover="waves"]{--paper-color:#c4dced;--paint:#1a3347;--drawing:url("lijnen-waves.svg")}
+[data-cover="arches"]{--paper-color:#f0dfa8;--paint:#43321c;--drawing:url("lijnen-arches.svg")}
+[data-cover="loops"]{--paper-color:#efd1dc;--paint:#45233b;--drawing:url("lijnen-loops.svg")}
+[data-cover]{
+ --cover:radial-gradient(ellipse at 2% 2%,#fff5,transparent 65%),var(--paper-color);
+ --cover-edge:0 0 0 1px #00000006,0 0 0 7px #ffffffbc,0 0 0 8px #ffffffd6,0 0 0 8.5px #1c1c2a15,0 16px 31px -10px #19192624;
+}
+/* In het wisselmenu blijft het volledige bedrijf zichtbaar, ook met lange namen. */
+.mp-choice.line{
+ border:0;background:var(--cover);color:var(--paint);padding:17px 17px 17px 21px;
+ border-radius:18px;isolation:isolate;overflow:hidden;min-height:90px;gap:12px;
+ box-shadow:inset 0 0 0 1px #00000007;margin-top:12px;
+}
+.mp-choice.line .topic{flex:1;padding-right:24%;min-width:0}
+.mp-choice.line small,#companies .mp-choice[aria-current] b{color:inherit}
+.mp-choice .mp-company-art::before{width:46%;right:max(-17%,-74px);bottom:50%;max-width:221px;transform:translateY(60%) rotate(-25deg)}
+.mp-choice.line>.i{width:35px;height:35px;padding:8px;flex:none;border-radius:50%;background:#fffd;color:inherit;box-shadow:var(--edge),var(--depth)}
+#companies .mp-choice[aria-current]>.i{color:white;background:var(--paint)}
+.mp-swatch,.mp-change::before{
+ flex:none;position:relative;display:block;width:46px;aspect-ratio:1;border-radius:14px;
+ background:var(--cover);box-shadow:inset 0 0 0 1px #0000000a;overflow:hidden;
+}
+.mp-swatch::before{right:-62%;bottom:-50%;width:180%;opacity:.94}
+.mp-change::before{
+ width:27px;border-radius:50%;right:auto;bottom:auto;
+ background:var(--paint);box-shadow:none;
+ opacity:1;-webkit-mask-size:430%;mask-size:430%;-webkit-mask-position:19% 46%;mask-position:19% 46%;
+}
+[data-cover] .mp-change{background:var(--cover);color:var(--paint);padding-left:9px}
+[data-cover] .mp-change .i{flex:none}
+[data-cover] .demo-tools.is-customer:has(.mp-change){background:var(--glass)}
+/* Een enkele omslag per pagina, naast het pakket of achter de paginatitel. */
+.mp-cover-heading .title-stack,.mp-profile.profile{
+ isolation:isolate;position:relative;color:var(--paint);background:var(--cover);
+ border-radius:calc(var(--radius) - 6px);margin:8px;box-shadow:var(--cover-edge);
+}
+.mp-company-art{border-radius:inherit}
+.mp-cover-heading .title-stack{
+ display:grid;flex:1 1 540px;min-width:0;gap:10px;align-content:center;
+ min-height:clamp(138px,12vw,176px);padding:clamp(23px,2.4vw,36px) 32% clamp(23px,2.4vw,36px) clamp(26px,3vw,46px);
+}
+.mp-cover-heading .title-stack .mp-company-art::before{
+ max-width:490px;width:42%;right:-11%;bottom:50%;transform:translateY(58%) rotate(-24deg);
+}
+.mp-cover-heading .title-stack h1{font-size:clamp(38px,4.35vw,64px);overflow-wrap:anywhere;hyphens:auto}
+.mp-cover-heading .title-stack small,.mp-profile.profile :is(p,small){color:inherit}
+.mp-cover-heading.heading{padding:clamp(22px,2.2vw,34px) 0 clamp(20px,1.8vw,26px);gap:22px}
+.mp-profile.profile{
+ display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+ padding:clamp(24px,2.6vw,41px) 29% clamp(18px,2vw,33px) clamp(24px,2.6vw,41px);
+ gap:19px;
+}
+.mp-profile.profile>div{display:block}
+.mp-profile.profile picture{width:100%;align-self:start}
+.mp-profile.profile :is(img,h2,p){max-width:100%;height:auto;overflow-wrap:anywhere}
+.mp-profile.profile p{margin-top:4px;line-height:1.08}
+.mp-profile.profile .inline{font-size:16px;justify-content:flex-start;text-decoration:none}
+.mp-profile .mp-company-art::before{max-width:none;width:75%;right:-42%;bottom:-19%}
+[data-cover] .mp-progress progress{background:var(--paper-color);color:var(--paint)}
+[data-cover] .mp-progress progress::-webkit-progress-bar{background:var(--paper-color)}
+[data-cover] .mp-progress progress::-webkit-progress-value{background:var(--paint)}
+[data-cover] .mp-progress progress::-moz-progress-bar{background:var(--paint)}
+[data-cover] .mp-progress:target .mp-actions b{text-decoration-color:var(--paint)}
+
+/* De beheerfilters houden hun eigen actie, aantal en geselecteerde staat. */
+.metrics .metric[data-cover]{
+ background:var(--cover);color:var(--paint);position:relative;isolation:isolate;
+}
+.metric[data-cover] .mp-company-art::before{width:63%;right:-25%;bottom:-60%;max-width:255px}
+.metric[data-cover] span:not(.mp-company-art){max-width:76%;justify-content:flex-start}
+.metric[data-cover][aria-current]{box-shadow:inset 0 0 0 2px var(--paint),var(--depth)}
+.metric[data-cover] strong{overflow-wrap:anywhere;max-width:64%}
+@media(min-width:721px) and (max-width:1020px){
+ .mp-profile.profile{padding:24px 23% 18px 22px}
+ .mp-profile.profile :is(h2,p){font-size:clamp(21px,2.4vw,25px)}
+ .mp-profile .mp-company-art::before{right:-48%}
+ .mp-cover-heading .title-stack{flex-basis:385px}
+ .mp-cover-heading .title-stack h1{font-size:clamp(34px,4.35vw,45px)}
+ .metric[data-cover] .mp-company-art::before{bottom:-28%}
+}
+@media(min-width:721px) and (max-width:860px){
+ .mp-profile.profile{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;align-items:center;padding-right:19%;gap:16px}
+ .mp-profile.profile picture{align-self:center}
+ .mp-profile .mp-company-art::before{width:38%;right:-19%;bottom:50%;transform:translateY(58%) rotate(-24deg)}
+}
+@media(max-width:720px){
+ .mp-cover-heading.heading,.mp-cover-heading.admin-hero{flex-direction:column;align-items:stretch;gap:14px}
+ .mp-cover-heading.admin-hero{margin:18px 0}
+ .mp-cover-heading.heading{padding:18px 0}
+ .mp-cover-heading .title-stack{
+  margin:6px;max-width:none;flex:none;gap:7px;min-height:112px;
+  padding:21px 27% 21px 20px;
+ }
+ .mp-cover-heading .title-stack .mp-company-art::before{width:53%;right:-26%}
+ .mp-cover-heading .title-stack h1{font-size:clamp(30px,8.65vw,44px)}
+ .mp-cover-heading .title-stack small{font-size:14px;overflow-wrap:anywhere;line-height:1.28;margin:0}
+ .mp-cover-heading.heading>:not(.title-stack){align-self:flex-start;max-width:100%}
+ .mp-profile.profile{
+  display:grid;grid-template-columns:1fr;gap:18px;padding:22px 28% 14px 21px;
+  margin:6px;
+ }
+ .mp-profile.profile img{width:min(100%,184px);aspect-ratio:auto}
+ .mp-profile.profile p{font-size:24px}
+ .mp-profile.profile .inline{justify-self:start}
+ .mp-profile .mp-company-art::before{width:68%;right:-35%;bottom:50%;transform:translateY(58%) rotate(-24deg)}
+ [data-cover] .mp-change{padding-left:8px;gap:5px}
+ [data-cover] .mp-change::before{width:22px}
+ .mp-choice.line{padding:14px 12px 14px 16px;min-height:82px}
+ .mp-choice.line .topic{padding-right:17%}
+ .mp-choice.line>.i{width:30px;height:30px;padding:7px}
+ .metric[data-cover] span:not(.mp-company-art){max-width:100%}
+ .metric[data-cover] .mp-company-art::before{bottom:-14%;width:79%;right:-36%}
+ .metric[data-cover] .mp-company-art{clip-path:inset(48% 0 0)}
+}
+@media(max-width:500px){
+ .mp-cover-heading .title-stack{padding-right:24%}
+ .mp-cover-heading .title-stack .mp-company-art::before{right:-30%}
+ .mp-cover-heading .title-stack h1{font-size:clamp(28px,8.25vw,40px)}
+ .metrics{grid-template-columns:minmax(0,1fr);gap:10px}
+ .metrics .metric[data-cover]{display:flex;align-items:center;justify-content:space-between;min-height:69px;padding:14px 25% 14px 18px;gap:12px}
+ .metric[data-cover] span:not(.mp-company-art){font-size:16px}
+ .metric[data-cover] strong{font-size:30px;flex-shrink:0;max-width:42%}
+ .metric[data-cover] .mp-company-art{clip-path:none}
+ .metric[data-cover] .mp-company-art::before{bottom:50%;width:37%;right:-16%;transform:translateY(66%) rotate(-24deg)}
+}
+@media(max-width:365px){
+ .mp-cover-heading .title-stack{padding-left:15px}
+ .mp-cover-heading .title-stack h1{font-size:27px}
+ .mp-cover-heading .title-stack small{font-size:13px}
+ .mp-choice.line{gap:6px}
+ .mp-choice.line .topic{padding-right:13%}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .mp-choice:hover .mp-company-art::before,.mp-profile:hover .mp-company-art::before,
+ .metric:hover .mp-company-art::before,.client-line:hover .mp-swatch::before{rotate:18deg}
+ .mp-change:hover::before{rotate:28deg}
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(.mp-choice,.mp-profile,.metric) .mp-company-art::before,.mp-swatch::before,.mp-change::before{transition:rotate .65s var(--easing)}
+ .mp-choice:focus-visible .mp-company-art::before,.mp-profile:focus-within .mp-company-art::before,
+ .metric:focus-visible .mp-company-art::before,.client-line:focus-visible .mp-swatch::before,
+ .mp-company-cover:focus-visible .mp-company-art::before{rotate:18deg}
+}
+@media(forced-colors:active){
+ .mp-company-art,.mp-change::before,.mp-swatch{display:none}
+ .mp-choice.line,.mp-cover-heading .title-stack,.mp-profile.profile,.mp-company-cover,.metrics .metric[data-cover]{border:1px solid CanvasText}
+ .metric[data-cover][aria-current]{outline:2px solid Highlight}
+}
+
+/* De omslagkeuze is alleen zichtbaar tijdens het beheren van een klant. */
+.mp-palette{border-block:1px solid var(--line);margin-block:2px}
+.mp-palette summary{display:flex;align-items:center;gap:12px;min-height:60px;font-size:15px;cursor:pointer;list-style:none}
+.mp-palette summary::-webkit-details-marker{display:none}
+.mp-palette summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.mp-palette[open] summary .i{transform:rotate(180deg)}
+.mp-palette .mp-selected{display:flex;align-items:center;margin-left:auto;gap:9px;color:var(--grey)}
+.mp-selected .mp-swatch{width:30px;border-radius:10px}
+.mp-selected .mp-swatch::before{width:268%;right:-133%;bottom:-90%}
+.mp-palette [data-cover=""]{--cover:linear-gradient(115deg,#dbd7f0,#bce0d4);--paint:#292444;--drawing:none}
+.mp-palette [data-cover=""] .mp-company-art,.mp-selected[data-cover=""] .mp-swatch::before{display:none}
+.mp-palette[open] .mp-palette-grid{padding-bottom:14px}
+.mp-palette-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+ padding:0;border:0;margin:0;min-width:0;
+}
+.mp-palette-grid legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mp-palette-grid .mp-sample,.mp-palette-grid label[data-cover]{
+ background:var(--cover);color:var(--paint);position:relative;
+ isolation:isolate;border-radius:15px;box-shadow:inset 0 0 0 1px #0000000a;
+}
+.mp-palette-grid .mp-sample{
+ grid-column:1/-1;min-height:145px;border-radius:20px;display:grid;align-content:center;
+ margin:0 0 5px;padding:22px 33% 22px 22px;
+}
+.mp-sample span:last-child{overflow-wrap:anywhere;letter-spacing:-.05em;line-height:1.04;font-size:clamp(23px,5.7vw,32px);text-wrap:balance;hyphens:auto}
+.mp-sample .mp-company-art::before{width:52%;right:-18%;bottom:50%;transform:translateY(57%) rotate(-25deg)}
+.mp-palette-grid label{
+ display:flex;flex-direction:row;align-items:center;position:relative;cursor:pointer;
+ margin:0;gap:9px;min-width:0;padding:0 10px;min-height:44px;
+}
+.mp-palette-grid label[data-cover]{
+ flex-direction:column;align-items:flex-start;justify-content:space-between;
+ min-height:82px;padding:11px 12px;font-size:15px;
+}
+.mp-palette-grid label .mp-company-art::before{width:87%;right:-50%;bottom:-26%}
+.mp-palette-grid label:last-child{grid-column:1/-1;justify-self:start}
+.mp-palette-grid label:has(input:checked)[data-cover]{box-shadow:inset 0 0 0 2px var(--paint)}
+.mp-palette-grid label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.mp-palette-grid label input[type=radio]{
+ appearance:none;box-shadow:inset 0 0 0 1px #0005;padding:0;border:0;
+ background:#fff;width:20px;height:20px;border-radius:50%;margin:0;cursor:pointer;
+}
+.mp-palette-grid input[type=radio]:checked{
+ background:var(--paint,var(--ink));box-shadow:inset 0 0 0 1px var(--paint,var(--ink)),inset 0 0 0 5px white;
+}
+.mp-palette-grid input[type=radio]:focus-visible{outline:none}
+@media(max-width:460px){
+ .mp-palette-grid{gap:8px}
+ .mp-palette-grid .mp-sample{min-height:122px}
+ .mp-palette-grid label[data-cover]{padding:10px 8px;min-height:75px;font-size:14px}
+ .mp-palette-grid label .mp-company-art::before{width:86%;bottom:42%;right:-42%}
+}
+@media(forced-colors:active){
+ .mp-palette-grid label input[type=radio]{appearance:auto}
+ .mp-palette-grid label[data-cover]{border:1px solid CanvasText}
+}
+
+/* Zonder maandpakket staan hier alleen afspraken die de klant nu kan openen. */
+.mp-service-pass{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+ gap:0 12px;padding:9px;min-width:0;
+}
+.mp-service-pass .mp-company-cover{
+ align-self:stretch;min-height:clamp(210px,18vw,260px);padding:clamp(24px,2.4vw,36px);
+ container-type:inline-size;
+}
+.mp-service-pass .mp-company-cover:only-child{grid-column:1/-1}
+.mp-service-pass .mp-company-cover:only-child .mp-company-art::before{right:max(-15%,-80px)}
+.mp-service-pass .mp-shortcuts :is(button,a){min-height:clamp(61px,5.4vw,82px);font-size:clamp(17px,1.35vw,22px)}
+.mp-service-pass .mp-shortcuts :is(button,a)>.i:first-child{color:var(--paint)}
+/* The facts beside "Onderhoud loopt af op 5 jan." squeezed the label to 84px at 1000-1024px ("Onderhou/d"). When the
+   shortcut column is narrow, the facts go under the label, as they do on phones (final word-break probe). */
+.mp-service-pass .mp-shortcuts{container-type:inline-size}
+@container (max-width:600px){
+ .mp-service-pass .mp-shortcuts :is(a,button):has(small){display:grid;grid-template-columns:auto minmax(0,1fr) auto;row-gap:2px}
+ .mp-service-pass .mp-shortcuts :is(a,button) small{grid-column:2;grid-row:2}
+ .mp-service-pass .mp-shortcuts :is(a,button):has(small)>.i{grid-row:1/3}
+}
+.mp-profile.profile .inline::after{
+ content:"";position:absolute;inset:0;border-radius:calc(var(--radius) - 6px);
+}
+.mp-profile.profile:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.mp-profile.profile .inline:focus-visible{outline:none}
+.agreement[id]:target,.rights:target{outline:2px solid var(--paint,var(--focus));outline-offset:4px;scroll-margin-block:32px}
+@media(min-width:861px) and (max-width:1050px){
+ .mp-profile.profile .inline{font-size:15px;gap:6px}
+}
+@media(max-width:860px){
+ .mp-service-pass{grid-template-columns:1fr}
+ .mp-service-pass .mp-company-cover{min-height:190px;padding:22px}
+ .mp-service-pass .mp-shortcuts :is(button,a){min-height:56px;font-size:16px}
+}
+@media(max-width:385px){
+ .mp-profile.profile .inline{font-size:14px;gap:4px}
+ .mp-service-pass .mp-destination{font-size:15px;gap:8px}
+}

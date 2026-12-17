@@ -1,0 +1,609 @@
+/* L6 · Overzicht: klantdashboard & beheer-cockpit. New classes use the oz- prefix; may override existing classes here. */
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+/* #34: the bar's inner edge (22px padding) lines up with main at every width above the phone layout. */
+@media(min-width:861px){.bar{width:calc(var(--page) + 44px)}}
+.oz-end{display:flex;align-items:center;justify-content:flex-end;gap:2px;min-width:0}
+.oz-end form{display:flex}
+.oz-end #leave{padding-inline:12px;border-radius:99px}
+.oz-search-button,.oz-account,.oz-menu{gap:8px;padding:0 13px;border-radius:99px;font-size:14px;color:var(--grey);min-height:44px;white-space:nowrap}
+.oz-search-button .i,.oz-menu .i{width:18px;height:18px}
+.oz-account[aria-current]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.oz-kbd{font:var(--w-strong) 11.5px/1 Instrument,Arial,sans-serif;letter-spacing:.02em;padding:4px 6px 3px;border-radius:7px;background:#1a1b1d0d;color:var(--quiet)}
+@media(hover:hover){
+ .oz-search-button:hover,.oz-account:hover,.oz-menu:hover,.oz-end #leave:hover{color:var(--ink);background:#ffffffa6}
+}
+@media(hover:none){.oz-kbd{display:none}}
+
+/* Pascal's bar: Meer (the nav entries with 'more' in config/portal.php) and one account button (Account, Uitloggen).
+   Both are a button with popovertarget and a popover panel in the top layer, so no nav or bar edge clips it. CSS anchor
+   positioning puts the panel under its button; without it the panel sits under the bar at the right (overzicht.js places
+   it under the button when it runs). Labels never wrap. */
+.bar .admin-links>a,.oz-more{white-space:nowrap}
+.oz-more{gap:6px;padding:9px 14px 9px 18px;border-radius:50px;font-size:15px;min-height:44px;white-space:nowrap}
+.oz-more>.i,.oz-avatar>.i{width:15px;height:15px;transition:rotate .25s var(--easing)}
+.oz-more[aria-expanded=true]>.i,.oz-avatar[aria-expanded=true]>.i{rotate:180deg}
+.oz-more[aria-expanded=true]:not(.is-current){background:var(--line)}
+.bar .oz-more.is-current{color:var(--milk);background:var(--graphite);box-shadow:var(--depth)}
+.oz-more-dot{width:7px;height:7px;margin:0 1px 0 -1px;align-self:flex-start;margin-top:6px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 2px #fffc}
+.oz-more.is-current .oz-more-dot{background:var(--milk);box-shadow:none}
+.oz-avatar{gap:5px;padding:0 9px 0 6px;min-height:44px;border-radius:99px;color:var(--grey);white-space:nowrap}
+.oz-avatar.is-current{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.oz-avatar[aria-expanded=true]{color:var(--ink);background:#ffffffa6;box-shadow:inset 0 0 0 1px var(--line)}
+.oz-initial{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;font-size:14px;font-weight:var(--w-strong);letter-spacing:0;line-height:1;color:var(--ink);background:var(--lime)}
+.oz-initial .i{width:18px;height:18px}
+@media(hover:hover){
+ .oz-more:not(.is-current):hover{background:var(--line)}
+ .oz-avatar:hover{color:var(--ink);background:#ffffffa6}
+}
+.oz-pop{position:fixed;inset:auto;top:var(--oz-bar-bottom,90px);right:12px;margin:0;padding:8px;border:0;width:max-content;min-width:200px;max-width:min(300px,calc(100vw - 24px));color:var(--ink);background-color:#fafaf9fc;-webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);border-radius:22px;overflow:visible}
+@supports(anchor-name:--oz){
+ .oz-more{anchor-name:--oz-more}
+ .oz-avatar{anchor-name:--oz-account}
+ #oz-more{position-anchor:--oz-more;top:anchor(bottom);left:anchor(left);right:auto;margin-top:10px;position-try-fallbacks:flip-inline}
+ #oz-account-menu{position-anchor:--oz-account;top:anchor(bottom);right:anchor(right);margin-top:10px;position-try-fallbacks:flip-inline}
+}
+.oz-pop ul{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.oz-pop li,.oz-pop form{display:flex}
+:is(#oz-more,#oz-account-menu) :is(a,button){flex:1;justify-content:flex-start;gap:11px;min-width:0;min-height:44px;padding:0 14px;border-radius:14px;font-size:15px;letter-spacing:-.02em;color:var(--ink);background:none;box-shadow:none;white-space:nowrap;text-align:left}
+:is(#oz-more,#oz-account-menu) :is(a,button) .i{width:18px;height:18px;color:var(--grey)}
+:is(#oz-more,#oz-account-menu) [aria-current]{color:var(--milk);background:var(--graphite);box-shadow:var(--depth)}
+:is(#oz-more,#oz-account-menu) [aria-current] .i{color:inherit}
+#oz-more .oz-count{margin-left:auto}
+@media(hover:hover){:is(#oz-more,#oz-account-menu) :is(a,button):not([aria-current]):hover{background:#1a1b1d0d}}
+.oz-pop-who{padding:8px 14px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);font-size:14px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oz-pop-who b{color:var(--ink)}
+
+/* Quiet counts next to the admin nav items (F1). */
+.oz-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 6px;margin-left:7px;border-radius:11px;font-size:12px;font-weight:var(--w-strong);letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);background:#1a1b1d10}
+nav [aria-current] .oz-count{color:var(--milk);background:#ffffff26}
+.blockhead .oz-count{margin:0 auto 0 -4px}
+
+/* Dossier pages: brand group with the Beheer menu and the client name once the trail scrolls away. */
+/* The brand group fills its column (stretch), so a long client name truncates instead of running under Zoeken (CR-4). */
+.oz-brand{display:flex;align-items:center;gap:6px;min-width:0;justify-self:stretch}
+.oz-brand .logo{flex:none}
+.oz-bar-name{flex:0 1 auto;min-width:0;max-width:22ch;padding-left:12px;border-left:1px solid var(--line);font-size:15px;font-weight:var(--w-strong);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity .25s,transform .35s var(--easing),visibility .25s}
+.oz-scrolled .oz-bar-name,.oz-bar-name.oz-bar-preview{opacity:1;visibility:visible;transform:none}
+.oz-bar-preview{color:#31325a;font-size:14px}
+.bar.oz-preview{background-color:#eeedf9b8}
+/* The Beheer list is a <nav>, so it also gets the header rules for nav and nav a (basis.css): pill padding and radius that
+   bent the row hairlines into arcs, and on phones space-between that shrank the track to 247 of 325 px (R2 CR-4). */
+.oz-menu-list{display:grid;justify-content:stretch;grid-column:auto;grid-row:auto}
+.oz-menu-list a.line{padding-inline:0;border-radius:0;font-size:inherit;flex:none}
+@media(hover:hover){.oz-menu-list a.line:not([aria-current]):hover{background:none}}
+.oz-menu-list .line{min-height:60px}
+.oz-menu-list .oz-count{width:auto;padding:0 10px;font-weight:var(--w-text);color:var(--clay);background:var(--warm)}
+.oz-menu-list .oz-menu-search{display:none}
+
+/* #42/#35: nav and filter targets at least 44px with text of at least 13px. */
+.bar nav a,.filters a,.catalog-filters .pill{min-height:44px}
+@media(max-width:820px){
+ .bar :is(.admin-links,.mp-dossier-links) a,.bar .admin-links:has(a:nth-child(6)) a{min-height:44px}
+}
+@media(max-width:400px){
+ .bar :is(.admin-links,.mp-dossier-links) a,.bar nav:has(a:nth-child(5)) a{font-size:13px}
+}
+/* Header fit: Pascal's bars (admin, dossier and preview) hold the timer, Zoeken and the account button next to the nav,
+   too wide for the symmetric 1fr auto 1fr grid. They use auto | nav | auto; the nav column is never narrower than the
+   nav (min-content) and keeps 24px from its neighbours, so nothing is drawn over a link. Where room runs short, the
+   running timer's client and description (1500px and up) give way, with an ellipsis; its title and read-out text keep
+   them whole. Below that the nav gets its own row, as on phones. Admin and preview: one row from 1280px, ⌘K from
+   1440px. Dossier (Beheer and the client name next to the logo): no ⌘K, the running timer always compact (time and
+   Stop), one row from 1440px. The bar is never wider than 1374px, so this holds on every wider screen. The client
+   bar keeps its centred nav, two rows below 900px. */
+@media(min-width:721px){
+ .bar:is(.oz-dossier-bar,.oz-preview,:has(>.admin-links)):not(.mp-multi){grid-template-columns:auto minmax(min-content,1fr) minmax(0,auto);column-gap:24px}
+ .bar:is(.oz-dossier-bar,.oz-preview,:has(>.admin-links)):not(.mp-multi)>nav{justify-self:center;min-width:0}
+ .bar:is(.oz-dossier-bar,.oz-preview,:has(>.admin-links)):not(.mp-multi)>#exit{justify-self:stretch}
+ .bar .oz-end>.ur-timer,.bar .ur-timer.is-running>.ur-now{min-width:0}
+ .bar.oz-dossier-bar :is(.oz-kbd,.ur-what){display:none}
+}
+@media(min-width:721px) and (max-width:1439px){
+ .bar:is(.oz-preview,:has(>.admin-links)) .oz-kbd{display:none}
+ .bar.oz-dossier-bar:not(.mp-multi){grid-template-columns:minmax(0,1fr) auto;row-gap:6px;border-radius:30px}
+ .bar.oz-dossier-bar:not(.mp-multi)>nav{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:center;flex-wrap:wrap}
+ .bar.oz-dossier-bar:not(.mp-multi)>#exit{grid-column:2;grid-row:1}
+}
+@media(min-width:721px) and (max-width:1279px){
+ .bar:is(.oz-preview,:has(>.admin-links)):not(.mp-multi){grid-template-columns:minmax(0,1fr) auto;row-gap:6px;border-radius:30px}
+ .bar:is(.oz-preview,:has(>.admin-links)):not(.mp-multi)>nav{grid-column:1/-1;grid-row:2;justify-self:stretch}
+ .bar.oz-preview:not(.mp-multi)>nav{justify-content:center;flex-wrap:wrap}
+ .bar:is(.oz-preview,:has(>.admin-links)):not(.mp-multi)>#exit{grid-column:2;grid-row:1}
+}
+@media(min-width:721px) and (max-width:899px){
+ .bar:not(.oz-dossier-bar,.oz-preview,.mp-multi,.mp-company-head):has(>.mp-dossier-links){grid-template-columns:minmax(0,1fr) auto;row-gap:6px;border-radius:30px}
+ .bar:not(.oz-dossier-bar,.oz-preview,.mp-multi,.mp-company-head)>.mp-dossier-links{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:center;flex-wrap:wrap}
+ .bar:not(.oz-dossier-bar,.oz-preview,.mp-multi,.mp-company-head):has(>.mp-dossier-links)>#exit{grid-column:2;grid-row:1}
+}
+@media(max-width:720px){
+ .oz-kbd{display:none}
+ .oz-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .oz-search-button{padding:0;min-width:44px}
+ .oz-end #leave{gap:0;min-width:44px;padding:0}
+ .oz-leave-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .oz-end #leave .i{width:20px;height:20px}
+ .oz-account{padding-inline:10px}
+ .oz-menu{padding:0;min-width:44px}
+ .oz-menu span{display:none}
+ .oz-bar-name{max-width:15ch;font-size:14px;padding-left:9px}
+}
+@media(max-width:380px){
+ .oz-account{font-size:13px;padding-inline:8px}
+}
+/* Phones (CR-4, FP-4, A11Y-13, FP-11). The preview strip and the trail already name the client and the role, so the bar
+   label goes below 520px. Below 380px the admin bars use a smaller logo, and below 360px the dossier moves Zoeken into
+   the Beheer sheet, so no two 44px targets overlap down to 300px. */
+@media(max-width:519px){
+ .oz-bar-name{display:none}
+}
+@media(max-width:380px){
+ .bar:is(.oz-dossier-bar,.oz-preview,:has(>.admin-links)) .logo{font-size:20px;padding-left:4px}
+ .oz-brand{gap:2px}
+}
+@media(max-width:359px){
+ .bar.oz-dossier-bar .oz-search-button{display:none}
+ .oz-menu-list .oz-menu-search{display:flex}
+}
+
+/* Sticky preview strip (F25) below the sticky bar. --oz-bar-bottom is set by overzicht.js. Not on landscape phones (FP-5). */
+@media(min-width:721px) and (min-height:501px){
+ .mp-trail.mp-read{position:sticky;top:var(--oz-bar-bottom,90px);z-index:3}
+}
+
+/* ── Page heads ─────────────────────────────────────────────────────────── */
+/* #22: compact heading on subpages and every admin page. */
+.heading.oz-compact{padding:clamp(28px,2.8vw,44px) 0 clamp(18px,1.8vw,26px);align-items:flex-end;flex-wrap:wrap}
+.heading.oz-compact h1{font-size:clamp(32px,2.75vw,40px);letter-spacing:-.05em;line-height:1.08}
+.heading.oz-compact .title-stack{display:grid;gap:6px;min-width:0;flex:1 1 auto}
+@media(max-width:720px){.heading.oz-compact{align-items:flex-start;gap:14px}.heading.oz-compact .title-stack{flex:none;max-width:100%}}
+.heading.oz-compact .title-stack small{font-size:14px;color:var(--grey)}
+.trail+.heading.oz-compact,.oz-pinned+.heading.oz-compact{padding-top:clamp(30px,3vw,46px)}
+
+/* Sub navigation: Diensten (CU8) and Instellingen (F28). */
+.oz-subnav{display:flex;gap:4px;flex-wrap:wrap;margin:-4px 0 clamp(18px,1.8vw,26px)}
+.oz-subnav a{min-height:44px;padding:0 17px;border-radius:99px;font-size:15px;color:var(--grey);background:#ffffff70;box-shadow:inset 0 0 0 1px #1a1b1d0f}
+.oz-subnav a[aria-current]{color:var(--milk);background:var(--graphite);box-shadow:var(--depth)}
+@media(hover:hover){.oz-subnav a:not([aria-current]):hover{color:var(--ink);background:#fff}}
+/* Up to 900px the sub-nav is one scrolling line with the current page in view (overzicht.js), instead of a wrap that
+   leaves "Aanbod" alone on a second row (CR-32). */
+@media(max-width:900px){
+ .oz-subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:4px;scroll-padding-inline:4px}
+ .oz-subnav::-webkit-scrollbar{display:none}
+ .oz-subnav a{flex:none;padding-inline:14px;font-size:14px}
+ .oz-subnav a:focus-visible{outline-offset:1px}
+}
+/* The admin nav on its own row (1279px and below): one line of content-sized pills, centred while it fits (the auto
+   margins) and scrolling sideways from 820px down. Counts never run into the next label, and Instellingen no longer
+   sits alone on a third row (CR-7). The padding leaves room for the focus ring inside the scroll box; position:relative
+   keeps the visually hidden count labels inside it, so they don't widen the page. Meer ends the row (its auto margin),
+   follows the size of the links and, where the row scrolls, stays in view at its end over the links scrolling under it. */
+@media(max-width:1279px){
+ .bar .admin-links{flex-wrap:nowrap;justify-content:flex-start}
+ .bar .admin-links>a:first-child{margin-left:auto}
+ .bar .admin-links>:is(a:last-child,.oz-more){margin-right:auto}
+}
+@media(max-width:1059px){.bar .admin-links>.oz-more{padding-inline:10px 8px}}
+@media(max-width:980px){.bar .admin-links>.oz-more{font-size:14px}}
+@media(max-width:820px){
+ .bar .admin-links{position:relative;display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:-6px;padding:6px;scroll-padding-inline:6px}
+ .bar .admin-links::-webkit-scrollbar{display:none}
+ .bar .admin-links a{flex:none;min-width:auto;padding-inline:9px}
+ .bar .admin-links>.oz-more{flex:none;padding-inline:9px 7px;position:sticky;right:0;z-index:1;background-color:#f8f8f8;box-shadow:-14px 0 10px -6px #f8f8f8}
+ .bar .admin-links>.oz-more.is-current{box-shadow:-14px 0 10px -6px #f8f8f8,var(--depth)}
+ .bar .admin-links>.oz-more[aria-expanded=true]:not(.is-current){background-color:#ececee}
+ .bar .admin-links>.oz-more::after{content:'';position:absolute;top:0;bottom:0;left:100%;width:6px;background:#f8f8f8}
+}
+@media(max-width:400px){.bar .admin-links>.oz-more{font-size:13px}}
+/* The dossier nav on a phone: one sideways-scrolling row, like the admin nav, instead of a 3×2 grid that made the sticky
+   bar 156px tall (R2 UX-F7); now 108px. overzicht.js scrolls the current page into view; the 4px gap between targets stays (FP-13). */
+@media(max-width:720px){
+ .bar.oz-dossier-bar .mp-dossier-links:has(a){position:relative;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:-6px;padding:6px;scroll-padding-inline:6px}
+ .bar.oz-dossier-bar .mp-dossier-links::-webkit-scrollbar{display:none}
+ .bar.oz-dossier-bar nav.mp-dossier-links:has(a) a{flex:none;min-width:auto;padding-inline:10px;font-size:14px;letter-spacing:normal}
+}
+@media(max-width:400px){
+ .bar.oz-dossier-bar nav.mp-dossier-links:has(a) a{font-size:13px;padding-inline:9px}
+}
+
+/* ── Shared rows ────────────────────────────────────────────────────────── */
+.oz-items{list-style:none;margin:0;padding:0}
+.oz-items>li+li{border-top:1px solid var(--line)}
+.oz-item{width:100%;justify-content:flex-start;gap:14px;min-height:64px;padding:12px 2px;text-align:left;border-radius:14px;font-variant-numeric:tabular-nums}
+.oz-item .topic b{font-weight:var(--w-strong);font-size:16px;line-height:1.28}
+.oz-item .topic small{margin-top:3px}
+.oz-item>.i:last-child{color:var(--grey);width:17px;transition:transform .3s var(--easing)}
+@media(hover:hover){
+ .oz-item:hover{color:#464772}
+ .oz-item:hover>.i:last-child{transform:translateX(3px)}
+}
+/* Tone mark: a short vertical bar, never a red dot. */
+.oz-dot{flex:none;align-self:stretch;width:3px;min-height:28px;margin-block:4px;border-radius:3px;background:var(--tone-ink,var(--grey));opacity:.75}
+.oz-item.is-quiet .oz-dot{opacity:.35}
+.oz-item.is-progress .oz-dot{opacity:.45}
+/* Overdue and other alerts carry the alert tint over the whole row, so they outrank "your turn" at a glance (CR-3).
+   Action rows keep the quiet bar. Text on the tint: ink 14:1, grey 5.4:1. */
+/* The tint bleeds 12 px outward, so the bar and text keep the 2 px text edge of the other rows (R2 CR-5). */
+.oz-item.is-alert{background:var(--alert-tint);padding-inline:14px 12px;margin-block:5px;margin-inline:-12px;width:calc(100% + 24px)}
+.oz-item.is-alert .oz-dot{width:4px;opacity:1}
+.oz-items>li:has(>.oz-item.is-alert),.oz-items>li:has(>.oz-item.is-alert)+li{border-top-color:transparent}
+@media(hover:hover){.oz-item.is-alert:hover{color:var(--alert)}}
+.oz-subhead{margin:18px 0 4px;font-size:13px;font-weight:var(--w-strong);letter-spacing:.01em;color:var(--grey);display:flex;align-items:center;gap:2px}
+.oz-subhead .oz-count{margin-left:6px}
+.oz-calm{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--grey);padding:6px 0}
+.oz-calm .i{color:#1d563d;width:18px;height:18px}
+.oz-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);min-width:0}
+.oz-row:first-of-type{border-top:0}
+.oz-row .topic b{font-weight:var(--w-strong)}
+.oz-meta{flex:none;text-align:right}
+.oz-plain{margin:0 0 18px;padding-left:18px;font-size:15px;color:var(--grey)}
+.oz-plain li+li{margin-top:4px}
+
+/* ── Client overview ────────────────────────────────────────────────────── */
+/* Empty block wrappers (a block whose partial rendered nothing) take no grid row. */
+.customer-dashboard>div:not(:has(*)){display:none}
+.oz-todo .blockhead{justify-content:flex-start;gap:12px;margin-bottom:6px}
+.oz-todo .blockhead .oz-count{margin:0}
+.oz-todo .oz-subhead:first-of-type{margin-top:8px}
+
+.oz-welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 40px;padding:var(--pad);border-radius:var(--radius);background:linear-gradient(150deg,#ffffffd9,#f3f5efb8);margin-bottom:var(--rhythm)}
+.oz-welcome-text{display:grid;gap:12px;max-width:62ch}
+.oz-welcome-text .eyebrow{color:var(--grey)}
+.oz-welcome h2{font-size:clamp(30px,2.8vw,44px)}
+.oz-welcome-actions{display:flex;gap:10px;flex-wrap:wrap}
+.oz-welcome-actions .pill{padding:0 20px;min-height:48px}
+@media(max-width:820px){.oz-welcome{grid-template-columns:1fr}}
+
+/* Recommendations: auto-fill grid, so a single card keeps its width (#18). */
+.oz-picks{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+/* Two or three suggestions share the row instead of leaving half of it empty (R2 CR-11); one keeps its card width (#18). */
+.oz-picks:has(>li:nth-child(2)){grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.oz-pick{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:start;gap:10px 14px;padding:18px;border-radius:22px;background:#ffffff8c;box-shadow:inset 0 0 0 1px #1a1b1d0d;text-align:left}
+.oz-pick .topic b{font-weight:var(--w-strong);line-height:1.25}
+.oz-pick .topic small{margin-top:4px}
+.oz-pick .privacy-badge{grid-column:2;justify-self:start}
+/* CR-18: the price or 'Voorstel aanvragen' is a link cue in ink. Category colour stays on the stamp only: clay reads as a task. */
+.oz-price{grid-column:2;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:var(--w-strong)}
+.oz-price .i{width:16px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.oz-pick:hover{background:#fff;transform:translateY(-2px)}}
+
+/* Aanraders: Pascal's call-to-action blocks per client, at their place between the blocks. Two in one place share the row. */
+.dash-cta{display:grid;gap:12px}
+.oz-ctas{display:grid;gap:var(--rhythm);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.oz-cta{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"stamp text actions";align-items:center;gap:14px 22px;padding:clamp(20px,2vw,30px);border-radius:var(--radius);background:linear-gradient(115deg,#fffffff0 40%,color-mix(in srgb,var(--accent) 70%,#fff));box-shadow:var(--edge)}
+.oz-cta.is-free{--accent:#e6e1f5;--tone:#3d335f}
+.oz-cta>.stamp{grid-area:stamp;align-self:start}
+.oz-cta-text{grid-area:text;display:grid;gap:6px;min-width:0}
+.oz-cta-text .eyebrow{font-size:13px}
+.oz-cta-text h2{font-size:clamp(21px,1.7vw,27px);line-height:1.18;overflow-wrap:anywhere}
+.oz-cta-text p{margin:0;max-width:64ch;font-size:16px;color:var(--grey)}
+.oz-cta-price{font-size:14px;font-weight:var(--w-strong);color:var(--ink)}
+.oz-cta-actions{grid-area:actions;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.oz-cta-actions form{display:flex}
+.oz-cta-actions .inline{min-height:44px;padding-inline:6px;color:var(--grey)}
+.oz-cta-actions .inline:disabled{opacity:.55;cursor:not-allowed}
+.dash-cta>.mp-preview-note{margin:0}
+.oz-cta:not(:only-child){grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stamp text" "actions actions"}
+.oz-cta:not(:only-child) .oz-cta-actions{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 14px}
+@media(max-width:720px){
+ .oz-cta{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stamp text" "actions actions";gap:12px 16px}
+ .oz-cta-actions{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 14px}
+}
+
+/* Homepage per klant (beheer): the shared editor, the choices and the aanraders list. */
+fieldset.mp-rows{border:0;margin:0;padding:0;min-width:0}
+.mp-window .mp-mini-cta{background:#fff;box-shadow:inset 0 0 0 1.5px #3d335f33;border-style:dashed}
+.mp-window .mp-mini-cta small{color:var(--grey)}
+.hp-page fieldset[disabled]{opacity:.5}
+.hp-page .br-group legend.sr-only{float:none;width:1px;margin:0}
+.hp-picks,.hp-services{border:0;margin:0;padding:0;min-width:0}
+.hp-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hp-save-actions{display:flex;align-items:center;gap:14px}
+.hp-standard>.pill,.hp-reset form{align-self:flex-start}
+.hp-cta-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 16px}
+.hp-remove{display:flex;justify-content:flex-start;margin-top:8px}
+.hp-remove .inline{color:var(--alert);min-height:44px}
+@media(max-width:720px){
+ .hp-picks{grid-template-columns:minmax(0,1fr)}
+ .hp-cta-row{grid-template-columns:minmax(0,1fr) auto}
+ .hp-cta-row .l-status{grid-row:2;justify-self:start}
+}
+
+/* Contract card: lime only while the contract runs (CU9). */
+/* The running contract is lime on the Overzicht too, as on Diensten; the client cover stays for the other cards (CR-8). */
+.oz-contract.is-active{--cover:linear-gradient(154deg,var(--lime),var(--cream));--paint:var(--teal)}
+.oz-contract.is-ending,.oz-contract.is-expired,.oz-contract.is-none{--cover:linear-gradient(154deg,#f3f1ec,#eae9ef);--paint:var(--ink)}
+.oz-contract.is-ending{--cover:linear-gradient(154deg,var(--warm),#f6efe6);--paint:var(--clay)}
+@media(max-width:720px){.oz-contract.profile>div{display:block}}
+/* "Websiteonderhoud" is one 8.1em word. The heading may run into the top of the right padding (the rings sit at the bottom),
+   and its size follows the card (cqi = the card's content box), so it never breaks mid-word at 320, 1024 or 1920 px (R2 CR-1/ENG-1). */
+.oz-contract{container-type:inline-size}
+.oz-contract.mp-profile.profile>h2{max-width:none;margin-right:-30%;font-size:min(clamp(25px,2.1vw,36px),14cqi)}
+@media(max-width:1020px){.oz-contract.mp-profile.profile>h2{font-size:min(clamp(21px,2.4vw,25px),14cqi)}}
+@media(max-width:720px){.oz-contract.mp-profile.profile>h2{font-size:min(22px,14cqi)}}
+/* "Geef je feedback" sits left under the steps, like every other card action, not centred across the card (R2 CR-18). */
+.mp-progress>.inline{align-self:flex-start}
+.oz-contract-line.is-action{color:var(--clay)}
+.oz-contract-line.is-quiet{color:var(--grey)}
+.oz-chip{display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border-radius:99px;font-size:14px}
+
+/* Project steps: numbers, not tick boxes (#39). */
+.oz-steps-next{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.oz-steps-next .mp-task>.oz-step-number{width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:50%;font-size:12px;font-weight:var(--w-strong);color:var(--grey);background:#1a1b1d0d;font-variant-numeric:tabular-nums}
+
+/* Tone words in hub tiles and project cards are short chips, not full-width bars. */
+:is(.hub,.mp-progress) small.tone{display:inline-flex;width:fit-content;max-width:100%;padding:2px 9px;border-radius:99px;font-weight:var(--w-strong);line-height:1.35}
+.hub small.tone{margin-top:5px}
+
+/* ── /klanten cockpit ───────────────────────────────────────────────────── */
+.oz-cockpit{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:var(--rhythm);align-items:start;margin-bottom:var(--rhythm)}
+.oz-cockpit>*{margin:0;align-self:start}
+.oz-cockpit>:only-child{grid-column:1/-1}
+.oz-today .blockhead{margin-bottom:4px}
+.oz-today-sum{font-size:14px;color:var(--grey)}
+.oz-today .mp-alerts{margin:6px 0 10px}
+.oz-row-client{font-size:13px;margin:0 0 2px;color:var(--grey)}
+.oz-row-date{flex:none;font-size:13px;color:var(--grey);font-variant-numeric:tabular-nums}
+.oz-next-meeting{justify-content:flex-start;gap:12px;margin-top:10px;padding:12px 2px 0;width:100%;border-top:1px solid var(--line);font-size:14px;color:var(--grey);text-align:left}
+.oz-next-meeting b{color:var(--ink);font-weight:var(--w-strong)}
+.oz-next-meeting .i{width:18px;height:18px}
+
+.oz-figure-list{display:grid}
+.oz-figure{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.oz-figure:first-child{border-top:0;padding-top:2px}
+.oz-figure dt{font-size:14px;color:var(--grey)}
+.oz-figure dd{display:grid;gap:3px}
+.oz-figure dd b{font-size:clamp(22px,1.8vw,28px);font-weight:var(--w-display);letter-spacing:-.045em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.oz-figure dd small{font-size:13px}
+@media(max-width:1020px){.oz-cockpit{grid-template-columns:1fr}}
+
+/* F22: client rows on phones; the open-ticket count stays visible as a small badge below 980px. */
+.oz-ticket-count b{display:inline;font-weight:inherit;font-size:inherit}
+@media(max-width:980px){
+ .mp-client .client-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+ .client-line .l-name{grid-area:1/1/2/3;width:auto}
+ .client-line .ledger.oz-ticket-count{display:none}
+ .client-line .ledger.oz-ticket-count:not(.is-empty){display:inline-flex;grid-area:1/3;justify-self:end;align-self:center;margin:0;padding:4px 10px;border-radius:99px;font-size:12.5px;line-height:1.3;color:var(--clay);background:var(--warm);white-space:nowrap}
+ .client-line .ledger.oz-ticket-count b{font-weight:var(--w-strong);margin-right:.25em}
+ .client-line>.l-status{grid-area:2/1;justify-self:start;margin-left:61px;padding-left:12px;font-size:13px;white-space:nowrap}
+ .client-line>.ledger:not(.oz-ticket-count){grid-area:2/2/3/4;justify-self:start;padding-left:0;font-size:13px}
+ .client-line>.i{display:none}
+}
+/* At 320px "Tuinoverkappingen" is 136px in a 131px column; one pixel size down keeps the name whole. */
+@media(max-width:359px){
+ .mp-client .client-line .topic b{font-size:15px}
+}
+@media(max-width:550px){
+ .client-line>.l-status{margin-left:0;padding:5px 10px;font-size:12.5px}
+}
+@media(max-width:550px){
+ .client-line .l-name{grid-area:1/1/2/4}
+ .client-line .ledger.oz-ticket-count:not(.is-empty){grid-area:2/3}
+ .client-line>.l-status{grid-area:2/1/3/3}
+ .client-line>.ledger:not(.oz-ticket-count){grid-area:3/1/4/4}
+}
+.scope-links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}
+.scope-links a[aria-current]{color:var(--ink);text-decoration-color:currentColor}
+
+/* ── Dossier ────────────────────────────────────────────────────────────── */
+.oz-quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+/* Only the action row itself: the "Uren boeken" dialog (L5 partial) sits in this row and keeps its own styles and display:none. */
+.oz-quick>.pill{padding:0 18px;min-height:46px;gap:9px;font-size:15px}
+.oz-quick>.pill .i{width:18px;height:18px}
+.oz-quick>:not(.pill,dialog){display:contents}
+.oz-dossier{display:grid;gap:var(--rhythm)}
+.oz-dossier-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--rhythm);align-items:start}
+.oz-main,.oz-side{display:grid;gap:var(--rhythm);min-width:0;align-content:start}
+.oz-dossier>*,.oz-main>*,.oz-side>*{margin:0}
+@media(max-width:1020px){.oz-dossier-grid{grid-template-columns:1fr}}
+.oz-open .blockhead{justify-content:flex-start;gap:12px}
+.oz-open .blockhead .oz-count{margin:0}
+.oz-group{flex:none;font-size:13px;color:var(--grey)}
+.oz-banner{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:14px 14px 14px 24px;border-radius:24px;background:linear-gradient(125deg,#eceaf3e6,#f1efe9e6)}
+.oz-banner>span{font-size:15px;color:var(--grey)}
+.oz-banner b{color:var(--ink);font-weight:var(--w-strong)}
+.oz-facts dl,.oz-money dl{display:grid}
+.oz-facts dl>div,.oz-money dl>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.oz-facts dl>div:first-child,.oz-money dl>div:first-child{border-top:0;padding-top:2px}
+.oz-facts dt,.oz-money dt{font-size:14px;color:var(--grey)}
+.oz-facts dd,.oz-money dd{font-size:15px;min-width:0;overflow-wrap:anywhere}
+.oz-facts dd .inline{min-height:32px;justify-content:flex-start;font-size:15px}
+.oz-money dt small{font-size:12.5px;margin-top:3px;color:var(--quiet)}
+.oz-money dd{text-align:right;font-variant-numeric:tabular-nums;font-size:17px}
+.oz-money dd a{min-height:32px}
+.oz-money dd .l-status{margin-left:auto}
+.oz-hours .oz-row,.oz-renewals .oz-row{justify-content:space-between}
+.oz-renewals .blockhead small,.oz-notes .blockhead small,.oz-onboarding .blockhead small{font-size:14px}
+.oz-changes .oz-row{align-items:flex-start}
+.oz-changes .oz-meta{font-size:13px;max-width:45%}
+.oz-archive{display:flex;justify-content:flex-end;padding:0 8px}
+.oz-archive .inline{color:var(--grey);font-size:14px}
+@media(max-width:550px){
+ .oz-quick{justify-content:flex-start;width:100%}
+ .oz-quick>.pill{flex:1 1 auto;padding-inline:14px;font-size:14px}
+ .oz-changes .oz-row{flex-direction:column;align-items:flex-start;gap:4px}
+ .oz-changes .oz-meta{max-width:none;text-align:left}
+ .oz-facts dl>div{grid-template-columns:1fr}
+}
+
+/* Onboarding checklist (F20). */
+.oz-checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.oz-checklist li{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:18px;background:#ffffff8c;box-shadow:inset 0 0 0 1px #1a1b1d0d;min-width:0}
+.oz-checklist .topic{display:block;justify-content:flex-start;text-align:left;min-height:0;min-width:0}
+.oz-checklist a.topic{min-height:44px}
+.oz-checklist .topic b{font-weight:var(--w-strong);line-height:1.25}
+.oz-check{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:12.5px;font-weight:var(--w-strong);color:var(--grey);background:#1a1b1d0d;font-variant-numeric:tabular-nums}
+.oz-check .i{width:15px;height:15px}
+.oz-checklist li.is-done{background:transparent}
+.oz-checklist li.is-done .oz-check{color:#1d563d;background:#e5efdf}
+.oz-checklist li.is-done b{color:var(--grey);font-weight:var(--w-text)}
+.oz-dismiss{display:flex;flex-direction:row;justify-content:flex-end;margin-top:12px}
+.oz-dismiss .inline{font-size:14px;color:var(--grey)}
+
+/* Notes (F7): internal, timestamped, pinnable. */
+.oz-note-form{display:grid;gap:10px;padding-bottom:18px}
+.oz-note-form>label{font-size:14px;color:var(--grey)}
+.oz-note-form textarea{min-height:72px}
+.oz-note-options{display:flex;align-items:flex-end;gap:12px 18px;flex-wrap:wrap}
+.oz-note-options .check-line{align-items:center;min-height:48px;font-size:15px}
+.oz-note-options .oz-date{flex:0 1 220px;font-size:14px;color:var(--grey);gap:5px}
+.oz-note-options input[type=date]{min-height:48px;padding-block:10px;-webkit-appearance:none;appearance:none}
+.oz-note-options .pill{margin-left:auto;min-height:48px;padding:0 20px}
+.oz-error{font-size:14px;color:var(--alert)}
+.oz-note{padding:16px 0;border-top:1px solid var(--line);display:grid;gap:8px;scroll-margin-top:120px}
+.oz-note-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.oz-note-meta small{font-size:13px}
+.oz-note-meta .l-status{font-size:12.5px;padding:4px 10px}
+.oz-note p{font-size:16px;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.oz-note.is-done p{color:var(--grey)}
+.oz-note:target{border-radius:16px;box-shadow:0 0 0 2px var(--focus);padding-inline:12px}
+.oz-note-actions{display:flex;flex-wrap:wrap;gap:0 16px}
+.oz-note-actions form{display:flex}
+.oz-note-actions .inline{font-size:14px;color:var(--grey)}
+.oz-note-actions .oz-danger{color:var(--alert)}
+@media(max-width:550px){.oz-note-options .pill{margin-left:0;width:100%}.oz-note-options .oz-date{flex:1 1 100%}}
+
+/* Pinned notes under the trail and in the ticket sidebar. */
+.oz-pinned{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:30px;padding:8px 10px 8px 18px;border-radius:22px;background:#f8e9d880;box-shadow:inset 0 0 0 1px #7245261a}
+.oz-pinned-label{font-size:13px;font-weight:var(--w-strong);color:var(--clay);margin-right:4px}
+.oz-pinned a{min-height:36px;padding:4px 12px;border-radius:99px;font-size:14px;color:var(--ink);background:#ffffffb3;justify-content:flex-start;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.oz-pinned a.is-due{box-shadow:inset 0 0 0 1px #72452640}
+@media(max-width:550px){.oz-pinned{margin-top:24px}.oz-pinned a{min-height:44px}}
+
+/* ── Search ─────────────────────────────────────────────────────────────── */
+.oz-palette{width:min(94%,640px);margin-top:min(12vh,110px);margin-bottom:auto}
+.oz-palette .dialog-body{padding:10px}
+.oz-palette-form{display:flex;flex-direction:row;align-items:center;gap:10px;padding:4px 4px 4px 16px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px #1a1b1d14}
+.oz-palette-form>.i{color:var(--grey);width:20px;height:20px}
+.oz-palette-form input{border:0;box-shadow:none;padding:12px 0;font-size:17px;background:transparent;border-radius:0}
+.oz-palette-form input:focus-visible{outline:none}
+.oz-palette-form:focus-within{box-shadow:inset 0 0 0 2px var(--focus)}
+.oz-palette-form input::-webkit-search-cancel-button{display:none}
+.oz-palette-form .circle{flex:none;width:44px;height:44px;box-shadow:none;background:transparent}
+.oz-results{max-height:min(56svh,520px);overflow-y:auto;overscroll-behavior:contain;padding:6px 2px 2px}
+.oz-results [role=group]+[role=group]{margin-top:4px}
+.oz-result-label{display:block;padding:10px 12px 4px;font-size:12.5px;font-weight:var(--w-strong);color:var(--grey)}
+.oz-results [role=option]{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-radius:14px;cursor:pointer;text-align:left}
+.oz-results [role=option] .topic b{font-weight:var(--w-strong);font-size:15.5px;line-height:1.25}
+.oz-results [role=option] .topic small{font-size:13px;margin-top:2px}
+.oz-results [role=option]>.i{color:var(--grey);width:16px;opacity:0}
+/* The selected option is the focus indicator of the combobox (aria-activedescendant): a focus ring, not only a white fill (A11Y-6). */
+.oz-results [role=option][aria-selected=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--focus)}
+.oz-results [role=option][aria-selected=true]>.i{opacity:1}
+@media(hover:hover){.oz-results [role=option]:hover{background:#ffffffb3}}
+.oz-palette-hint{padding:10px 12px 6px;font-size:13px;color:var(--grey)}
+/* CR-33: no arrow keys or Enter on a touch screen, so the palette leaves those instructions out there. */
+@media(pointer:coarse){.oz-keys{display:none}}
+@media(max-width:720px){
+ .oz-palette{margin:max(10px,env(safe-area-inset-top)) auto auto;width:calc(100% - 16px)}
+ .oz-results{max-height:60svh}
+}
+
+.oz-search-page{display:grid;gap:var(--rhythm)}
+.oz-search-page>*{margin:0}
+.oz-search-form{display:grid;gap:12px}
+.oz-search-form>label:first-child{font-size:15px;color:var(--grey)}
+.oz-search-form .search input{font-size:17px}
+.oz-search-form .check-line{align-items:center;min-height:44px;font-size:15px}
+.oz-result-group .blockhead{margin-bottom:6px}
+
+/* Huisstijl: the specimen renders in the portal font, so say so (CU31). */
+.type-spec{position:relative}
+.oz-specimen{position:absolute;left:clamp(22px,2.4vw,37px);bottom:12px;font-size:12px;color:var(--quiet)}
+.type-spec:has(.oz-specimen){padding-bottom:calc(clamp(22px,2.4vw,37px) + 14px)}
+@media(max-width:400px){.oz-specimen{display:none}.type-spec:has(.oz-specimen){padding-bottom:clamp(22px,2.4vw,37px)}}
+
+/* ── Fixes in shared pages ──────────────────────────────────────────────── */
+/* Brand asset delete as an icon in the tile footer, next to the download icon (F29). */
+.asset:has(.oz-asset-delete){align-self:start}
+.asset:has(.oz-asset-delete) .asset-download>.i{align-self:end;margin:0 50px 12px 0}
+.oz-asset-delete{position:absolute;right:-6px;bottom:0;width:44px;height:44px;border-radius:50%;color:var(--grey)}
+.oz-asset-delete .i{width:18px;height:18px}
+@media(hover:hover){.oz-asset-delete:hover{color:var(--alert);background:var(--alert-tint)}}
+
+@media(prefers-reduced-motion:reduce){
+ .oz-bar-name,.oz-item>.i:last-child,.oz-pick{transition:none}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ .oz-welcome,.oz-pick,.oz-cta,.oz-checklist li,.oz-pinned,.oz-banner{background:#fff}
+}
+@media(forced-colors:active){
+ .oz-count,.oz-pick,.oz-cta,.oz-checklist li,.oz-pinned,.oz-subnav a,.oz-results [role=option][aria-selected=true]{border:1px solid CanvasText}
+ /* Forced colours drop box-shadows: the selected option and the search field get a system outline (A11Y-6, A11Y-21). */
+ .oz-results [role=option][aria-selected=true]{outline:3px solid Highlight;outline-offset:-3px}
+ .oz-palette-form:focus-within{outline:2px solid Highlight;outline-offset:2px}
+ .oz-dot{background:CanvasText}
+ .oz-item.is-alert{border:2px solid CanvasText}
+}
+
+/* ── Activiteit (/activiteit, the dossier's #activiteit): act- prefix. Suggestion cards with their one-tap actions, the
+   compact timeline per client and the sign-in log. Calm: no colour for a signal, only for what is unusual. ── */
+.act-intro,.act-foot{color:var(--grey);font-size:14px;line-height:1.45;max-width:68ch;margin:0 0 18px}
+.act-foot{margin:18px 0 0}
+.act-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.act-card{padding:18px 20px;border-radius:18px;background:#ffffff8c;box-shadow:inset 0 0 0 1px var(--line);scroll-margin-top:calc(var(--oz-bar-bottom,80px) + 12px)}
+.act-card:target{box-shadow:inset 0 0 0 2px var(--graphite)}
+.act-rule{margin:0 0 4px;font-size:13px;color:var(--grey)}
+.act-title{margin:0;font-size:17px;line-height:1.3;font-weight:var(--w-strong);overflow-wrap:anywhere}
+.act-title a{display:inline;min-height:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}
+.act-why{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.act-who{color:var(--grey)}
+.act-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.act-actions form{display:contents}
+.act-actions .pill{min-height:42px;padding:8px 17px;font-size:15px}
+.act-soon{display:inline-flex;align-items:center;gap:8px}
+.act-soon small{font-size:13px;color:var(--grey)}
+.act-soon .pill[disabled]{opacity:.5;cursor:not-allowed}
+.act-quiet{display:inline-flex;gap:16px;margin-left:auto;padding-inline:4px}
+.act-quiet .inline{min-height:42px;font-size:14px;color:var(--grey)}
+.act-filters{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 20px}
+.act-pick{display:flex;flex-direction:row;align-items:center;gap:8px}
+.act-pick select{min-height:42px;max-width:min(260px,52vw);border-radius:99px;padding:0 34px 0 16px;background-color:#fff9}
+.act-pick .pill{min-height:42px;padding:8px 18px;font-size:15px;align-self:center}
+.act-client{padding:16px 0;border-top:1px solid var(--line)}
+.act-client:first-of-type{border-top:0;padding-top:4px}
+.act-client h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 6px;font-size:17px}
+.act-client h3 small{font-size:13px;font-weight:var(--w-text);color:var(--grey)}
+.act-lines{list-style:none;margin:0;padding:0}
+.act-line{display:flex;align-items:baseline;gap:12px;padding:8px 0;font-variant-numeric:tabular-nums}
+.act-line+.act-line{border-top:1px solid #1a1b1d0a}
+.act-line .topic b{font-weight:var(--w-text);font-size:15px;line-height:1.35}
+.act-kind{flex:none;width:84px;font-size:12px;color:var(--grey);letter-spacing:.01em}
+.act-line .oz-dot{align-self:center}
+.act-more{margin-top:4px}
+.act-dossier .act-cards{margin-bottom:16px}
+.act-unusual{background:#f8e9d880;box-shadow:inset 0 0 0 1px #7245261a}
+.act-unusual .act-line+.act-line{border-color:#1a1b1d14}
+.act-account{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr);gap:6px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.act-account:first-of-type{border-top:0}
+.act-account .topic b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:var(--w-strong)}
+.act-when{display:flex;flex-direction:column;font-size:15px}
+.act-when small{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--grey);margin-top:2px}
+.act-when .l-status,.act-fails .l-status{font-size:12px;padding:3px 9px}
+.act-ip{font-size:14px;color:var(--grey)}
+.act-ip summary{cursor:pointer;list-style:none;width:max-content;text-decoration:underline dotted;text-underline-offset:.3em}
+.act-ip summary::-webkit-details-marker{display:none}
+.act-ip[open] span{display:block;margin-top:2px;color:var(--ink);font-size:13px;overflow-wrap:anywhere}
+.act-fails{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.act-fails small{font-size:13px;color:var(--grey)}
+.act-draft .act-fields{display:grid;gap:0;margin:0}
+.act-fields>div{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:4px 16px;padding:11px 0;border-top:1px solid var(--line)}
+.act-fields dt{color:var(--grey);font-size:14px}
+.act-fields dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.act-back{margin:20px 0 0}
+@media(max-width:720px){
+ .act-card{padding:16px}
+ .act-quiet{margin-left:0;width:100%}
+ .act-account{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+ .act-account .topic{grid-column:1/-1}
+ .act-fails{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:4px 10px}
+ .act-kind{width:auto;min-width:64px}
+ .act-fields>div{grid-template-columns:1fr}
+ .act-filters .filters:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:22px;width:100%}
+ .act-filters .filters:first-child a{display:flex;align-items:center;justify-content:center;text-align:center;padding-inline:4px}
+ .blockhead.tools .act-pick{width:100%}
+ .act-pick select{flex:1;max-width:none}
+}
+@media(forced-colors:active){
+ .act-card,.act-unusual{border:1px solid CanvasText}
+}

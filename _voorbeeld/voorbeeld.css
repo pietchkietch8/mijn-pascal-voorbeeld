@@ -1,0 +1,23 @@
+/* Mijn Pascal voorbeeld (tools/voorbeeld): the few additions on top of the portal's own stylesheets. */
+.vb-toast{border:0;height:auto;overflow:visible}
+.vb-toast:popover-open{display:flex}
+.vb-badge{display:flex;width:max-content;max-width:calc(100% - 32px);margin:40px auto max(28px,env(safe-area-inset-bottom));padding:4px 14px;gap:8px;border-radius:100px;font-size:13px;color:var(--grey,#575962);background:#ffffff8a;box-shadow:var(--edge)}
+.vb-badge:before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime,#d7e5ad);box-shadow:0 0 0 1px #0000001f}
+.vb-badge:hover{color:var(--ink,#1a1b1d)}
+@media print{.vb-badge{display:none}}
+.vb-actions{display:flex;flex-wrap:wrap;gap:12px;width:100%}
+.vb-actions .pill{min-width:min(100%,220px)}
+.vb-lock{min-height:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+/* The working version on the start page (build.mjs --echt, echt/start.js). */
+.vb-echt-status{margin:0;font-size:15px}
+.vb-echt-status:not(.flash-error){color:var(--grey,#575962)}
+[data-vb-echt] small button.text-link{min-height:0;padding:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.vb-busy [data-vb-echt] .vb-actions{opacity:.55;pointer-events:none}
+/* The unlock page (protect.mjs). */
+.vb-slot{display:grid;gap:16px;width:100%}
+.vb-slot label.vb-remember{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:15px;cursor:pointer}
+.vb-slot label.vb-remember input{width:20px;height:20px;margin:0;accent-color:#222327;flex:none}
+.vb-slot .flash-error{margin:0}
+.vb-busy .vb-slot{opacity:.55;pointer-events:none}
+.vb-auto .enter{visibility:hidden}
+@media (max-width:640px){.vb-actions .pill{width:100%}}

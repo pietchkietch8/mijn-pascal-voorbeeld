@@ -1,0 +1,253 @@
+/* L3 · Updates & e-mailcentrum. New classes use the br- prefix. */
+
+/* Heading actions and calm notes */
+.br-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.br-notes{display:grid;gap:10px;margin-bottom:var(--rhythm)}
+.br-notes .review-msg{margin:0}
+.br-note{font-size:16px;color:var(--grey);border-radius:17px;padding:15px 19px;box-shadow:inset 0 0 0 1px var(--line);overflow-wrap:anywhere}
+
+/* Lists of mailings and updates: one row, one destination */
+.line.br-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto 20px;align-items:center}
+.br-row .topic small{overflow-wrap:anywhere}
+.br-when{display:block;font-size:14px;color:var(--grey);text-align:right;font-variant-numeric:tabular-nums;line-height:1.35}
+.br-when small{font-size:13px;margin-top:2px;color:var(--quiet)}
+.br-row .l-status{justify-self:end}
+
+/* Meta strip under the heading */
+.br-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:-8px 0 clamp(18px,1.8vw,28px);font-size:14px;color:var(--grey)}
+.br-meta .text-link{min-height:0}
+
+/* Composer: content on the left, settings on the right */
+.br-compose,.br-desk{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:var(--rhythm);align-items:start}
+.br-sheet{display:flex;flex-direction:column;gap:18px;padding:var(--pad);min-width:0}
+.br-side{display:flex;flex-direction:column;gap:var(--rhythm);min-width:0}
+.br-card{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:clamp(22px,2.2vw,32px);min-width:0;overflow-wrap:anywhere}
+.br-card h2{font-size:clamp(23px,1.75vw,29px)}
+.br-card>p{font-size:16px}
+.br-card>.inline{align-self:flex-start}
+.br-body-input{min-height:320px;line-height:1.55}
+.br-sheet [aria-invalid=true],.br-card [aria-invalid=true]{border-color:var(--alert);box-shadow:0 0 0 1px var(--alert)}
+.br-error{color:var(--alert);font-size:14px;font-weight:500;margin-top:-10px}
+.br-group>.br-error,.br-test .br-error{margin:0}
+.br-save{align-self:flex-end}
+.br-save-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+
+/* Fieldsets */
+.br-group,.br-plain{border:0;margin:0;padding:0;min-width:0}
+.br-group{display:flex;flex-direction:column;gap:4px}
+.br-plain{display:flex;flex-direction:column;gap:18px}
+/* A floated legend sits inside the box, so the divider above a group never runs through it. */
+.br-group legend{float:left;width:100%;padding:0;margin-bottom:8px;font-size:17px;font-weight:535;letter-spacing:-.02em}
+.br-group+.br-group{margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
+.br-group .check-line{min-height:44px;padding:8px 0;align-items:flex-start;font-size:16px}
+.br-group .check-line input{width:20px;height:20px;margin-top:1px;accent-color:#222327;cursor:pointer}
+.br-group .check-line small{font-size:13.5px;margin-top:3px;font-weight:420}
+.br-sub{display:flex;flex-direction:column;gap:0;padding-top:12px;margin-top:4px;border-top:1px solid var(--line)}
+.br-sublabel{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;color:var(--grey)}
+.br-sublabel small{font-size:13px;color:var(--quiet)}
+.br-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 18px}
+.br-checks .check-line{align-items:center;font-size:15px}
+.br-checks .check-line input{margin-top:0}
+.br-checks .check-line span small{font-size:12.5px;margin-top:1px}
+
+/* Pick specific companies */
+.br-pick{border-top:1px solid var(--line);margin-top:4px}
+.br-pick summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-size:15px}
+.br-pick summary::-webkit-details-marker{display:none}
+.br-pick summary::after{content:'+';margin-left:auto;font-size:20px;color:var(--grey)}
+.br-pick[open] summary::after{content:'−'}
+.br-picked{font-size:13px;color:var(--grey)}
+.br-pick>small{margin-bottom:6px}
+.br-clients{grid-template-columns:minmax(0,1fr);max-height:300px;overflow:auto;padding:0 4px 8px 0;scrollbar-width:thin}
+
+/* Live count */
+.br-reach{display:grid;gap:8px;margin-top:14px;padding:16px 18px;border-radius:18px;background:#ffffff8c;box-shadow:inset 0 0 0 1px var(--line)}
+.br-count b{font-size:clamp(20px,1.55vw,24px);font-weight:500;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums}
+.br-sample{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:14px;color:var(--grey)}
+.br-reach small{font-size:13px}
+
+/* Syntax help and starters */
+.br-help{display:grid;gap:6px;margin-top:-6px}
+.br-help p{font-size:14px;color:var(--grey);line-height:1.6}
+.br-help code{font:13px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0;color:var(--ink);background:#ffffffb3;box-shadow:inset 0 0 0 1px var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.br-starters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.br-starter-links{display:flex;flex-wrap:wrap;gap:8px}
+.br-starter-links .pill{min-height:44px;padding:8px 17px;font-size:15px}
+
+/* Preview */
+.br-preview{padding:var(--card-pad);min-width:0}
+.br-preview-head{margin-bottom:4px}
+form.br-widths{flex-direction:row;gap:3px}
+.br-widths button{min-height:44px;padding:8px 17px;border-radius:50px;font-size:15px}
+.br-sample-line{margin-bottom:16px}
+.br-frame-wrap{display:flex;justify-content:center;border-radius:20px;background:#f2f3f5;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.br-frame{display:block;width:min(100%,600px);height:780px;border:0;background:#f2f3f5}
+.br-frame.br-mobile{width:min(100%,375px);box-shadow:-1px 0 0 var(--line),1px 0 0 var(--line)}
+.br-preview-more .br-preview-head{margin-top:4px}
+
+/* Sending: test and plan */
+.br-test{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+form.br-inline{display:block}
+.br-card .pill:disabled{opacity:.48;cursor:not-allowed;box-shadow:var(--edge)}
+.br-wrap{white-space:normal;text-align:left;overflow-wrap:anywhere;justify-content:flex-start;gap:12px;max-width:100%}
+.br-plan{gap:14px;padding-top:14px;border-top:1px solid var(--line)}
+.br-plan>.pill{align-self:stretch}
+.br-at{margin-top:6px}
+.br-at input:disabled{opacity:.55}
+.br-edit{margin-top:clamp(40px,4.2vw,66px)}
+.br-edit>.blockhead{margin-bottom:clamp(16px,1.6vw,24px)}
+.br-lock{margin:0 0 var(--rhythm)}
+
+/* Report */
+.br-times{font-size:15px;margin:-6px 0 6px}
+dl.br-stats{margin:0 0 16px}
+.br-stats>div{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;padding:16px 0}
+.br-stats dt{display:grid;gap:4px;color:var(--ink)}
+.br-stats dt b{font-size:16px;font-weight:500}
+.br-stats dt small{font-size:13.5px;max-width:56ch}
+.br-stats dd{text-align:right}
+.br-num{font-size:clamp(22px,1.8vw,28px);font-weight:450;letter-spacing:-.045em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.line.br-link{min-height:64px}
+.br-link b{font-size:15px;font-weight:450}
+.br-link .br-num{font-size:20px}
+.line.br-problem{min-height:72px}
+.br-problem b{font-size:16px}
+.br-facts{margin:0}
+.br-facts>div{grid-template-columns:42% minmax(0,1fr);gap:14px;padding:12px 0;font-size:15px}
+
+/* Client: updates */
+.br-updates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--rhythm)}
+a.br-update{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:230px;padding:clamp(22px,2.4vw,34px);text-align:left}
+.br-update-meta{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums}
+.br-update-meta .l-status{padding:4px 11px;font-size:13px}
+.br-update b{font-size:clamp(22px,1.8vw,28px);font-weight:440;letter-spacing:-.045em;line-height:1.12;overflow-wrap:anywhere}
+.br-update-summary{font-size:16px;color:var(--grey);line-height:1.47}
+.br-more{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding-top:8px;font-size:15px;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--line)}
+.br-article{padding:clamp(26px,4vw,64px);max-width:780px}
+.br-article-meta{font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums}
+.br-lead{margin:12px 0 26px;font-size:clamp(19px,1.5vw,23px);line-height:1.42;letter-spacing:-.03em;color:var(--ink)}
+.br-body{overflow-wrap:anywhere}
+.br-body p,.br-body li{font-size:clamp(16px,1.18vw,18px);line-height:1.62;color:var(--ink)}
+.br-body p+p,.br-body p+ul,.br-body ul+p{margin-top:16px}
+.br-body ul{margin:0;padding-left:22px}
+.br-body li+li{margin-top:6px}
+.br-body a{display:inline;min-height:0;text-decoration:underline;text-underline-offset:.2em}
+.br-body strong{font-weight:535}
+.br-portal-preview{display:grid;gap:12px;padding:20px;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.br-new{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:var(--card-pad)}
+.br-new-label{font-size:14px;color:var(--grey)}
+.br-new h2{font-size:clamp(24px,2vw,32px)}
+.br-new p{font-size:16px;max-width:64ch}
+.br-unsubscribe{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:760px}
+.br-unsubscribe .pill{align-self:flex-start}
+
+@media(hover:hover){
+ a.br-update:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+ a.br-update:hover{box-shadow:var(--edge),0 16px 32px -16px #19192640}
+}
+@media(prefers-reduced-motion:no-preference){
+ .br-frame{transition:width .35s var(--easing)}
+}
+@media(max-width:980px){
+ .br-compose,.br-desk{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+ .br-actions{justify-content:flex-start}
+ .line.br-row{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+ .br-row .topic{grid-column:1/-1}
+ .line.br-row>.i{display:none}
+ .br-when{text-align:left}
+ .br-frame{height:660px}
+ .br-save,.br-save-row .pill{align-self:stretch;width:100%}
+ .br-stats>div{gap:14px}
+ .br-meta{margin-top:-4px}
+ .br-checks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ a.br-update{min-height:0}
+}
+@media(max-width:400px){
+ .br-checks{grid-template-columns:minmax(0,1fr)}
+ .br-widths button{padding-inline:13px}
+ .br-starter-links .pill{padding-inline:13px}
+}
+
+/* Confirm boxes in danger zones keep a full 44 px target. */
+.br-check{min-height:44px}
+
+/* ── F2 · Beheer. New admin classes use the bh- prefix. ───────────────────── */
+
+/* Vandaag on /klanten (F2.2, F2.3): a jump link, two-line rows, at most five rows per group. */
+.bh-today-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.bh-jump{font-size:14px;min-height:32px}
+.bh-today-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}
+.bh-today-sep{color:var(--quiet);font-size:13px}
+.bh-today-meta{display:flex;flex-wrap:wrap;column-gap:6px}
+/* The separator is printed after the detail, bound with a no-break space, so a wrapped date never starts with "·" (R2 CR-8). */
+.bh-today-meta time{white-space:nowrap}
+.bh-more>.oz-items{border-top:1px solid var(--line)}
+.bh-more>summary{display:flex;align-items:center;min-height:44px;padding:0 2px;width:fit-content;list-style:none;cursor:pointer;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--line)}
+.bh-more>summary::-webkit-details-marker{display:none}
+.bh-more[open]>summary .bh-more-closed,.bh-more:not([open])>summary .bh-more-open{display:none}
+@media(hover:hover){.bh-more>summary:hover{text-decoration-color:currentColor}}
+.bh-today-line{margin:0 0 clamp(12px,1.2vw,18px)}
+.bh-today-line .inline{min-height:44px;font-size:15px;color:var(--grey)}
+.bh-today-line .i{width:16px}
+
+/* Client list filters sit above the list (F2.2). A label never breaks; on phones the row scrolls sideways. */
+.scope-links.bh-scopes{margin:-6px 0 6px}
+.bh-scopes .inline{white-space:nowrap;justify-content:flex-start}
+@media(max-width:720px){
+ .scope-links.bh-scopes{flex-wrap:nowrap;overflow-x:auto;gap:0 18px;margin-inline:-4px;padding-inline:4px;scroll-padding-inline:4px}
+ .bh-scopes .inline{flex:none}
+}
+
+/* No silent duplicate clients (F2.6): the matching dossiers sit under the name, with an explicit way past them. */
+.bh-lookalikes{display:grid;gap:6px;margin-top:-6px}
+.bh-lookalikes ul{list-style:none;margin:0;padding:0;display:grid}
+.bh-lookalikes .inline{justify-content:flex-start;text-align:left;font-size:15px}
+.bh-archived-hint{margin:4px 0 10px;font-size:15px;color:var(--grey)}
+.bh-archived-hint .text-link{color:var(--ink)}
+
+/* Berichten defaults (F2.7): the opted-out note under Dienstbericht, and the portal-only way out while mail is blocked. */
+.br-group .bh-opted-out{color:var(--clay);font-weight:500}
+form.bh-portal-only{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+
+/* Hours on a ticket (F2.8): what is already booked sits right above "Uren boeken", so the same work is not booked twice. */
+.bh-booked,.sp-aside p.bh-booked{margin:18px 0 0;font-size:15px;color:var(--grey);font-variant-numeric:tabular-nums}
+.bh-booked-hint{font-variant-numeric:tabular-nums}
+
+/* One licence truth (F2.10): the dossier renewal row carries its one action under the words; later rows say when they can be confirmed. */
+.bh-renewal .topic form{margin:0}
+.bh-renewal .topic .inline{justify-content:flex-start;margin-top:6px;font-size:15px;text-align:left}
+/* On a phone the name and the confirm action get full rows, with the date pill beside the detail, so neither
+   "Websiteonderhoud" nor "Verlengd tot 14 feb. 2028" wraps beside the pill. .oz-row (overzicht.css, loaded later) would otherwise keep it flex. */
+@media(max-width:520px){
+ .oz-row.bh-renewal{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
+ .oz-row.bh-renewal>.topic{display:contents}
+ .oz-row.bh-renewal>.topic>*{grid-column:1}
+ .oz-row.bh-renewal>.topic>:is(b,form,a){grid-column:1/-1}
+ .oz-row.bh-renewal>.l-status{grid-column:2;grid-row:2;align-self:center}
+}
+.bh-renew-later{flex:none;font-size:14px;color:var(--grey)}
+
+/* Archive mentions what still runs (F2.11): the list sits in the warning, the explicit checkbox under it. */
+.bh-running{display:grid;gap:6px}
+.bh-running p{margin:0}
+.bh-running ul{margin:0;padding-left:1.1em;font-variant-numeric:tabular-nums}
+
+/* Admin list noise (F2.14): on wider screens the topic select and the search share one row next to the title. */
+@media(min-width:761px){
+ .sp-inbox-search.bh-inbox-tools{flex:0 1 auto;flex-wrap:nowrap;min-width:0}
+ .bh-inbox-tools select{flex:none}
+ .bh-inbox-tools .search{flex:0 0 302px;width:302px}
+}
+
+/* Berichten save bar (F2.17): sticks to the bottom of the viewport while the composer scrolls, spans both columns. */
+.br-compose>.bh-savebar{grid-column:1/-1;position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 18px;padding:12px 12px 12px 24px;border-radius:999px;background:color-mix(in srgb,var(--milk) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.bh-savebar small{font-size:14px;color:var(--grey)}
+/* Tab and scrollIntoView keep focus above the sticky save bar (WCAG 2.4.11, R2 A11Y-2). */
+html:has(.br-compose>.bh-savebar){scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.bh-savebar .br-save{align-self:center}
+@media(max-width:720px){
+ .br-compose>.bh-savebar{border-radius:30px;padding:8px}
+ .bh-savebar small{display:none}
+}

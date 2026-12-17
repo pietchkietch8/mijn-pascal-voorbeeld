@@ -1,0 +1,234 @@
+/* L2 · Beveiliging & accounts. New classes use the ac- prefix. */
+
+/* Guest pages: login, forgotten password, new password, code step */
+.ac-guest{display:grid;gap:22px;min-width:0;width:100%}
+.ac-guest>.pill{justify-self:start}
+.ac-guest b{font-weight:535;color:var(--ink);overflow-wrap:anywhere}
+.ac-forgot{align-self:flex-start;margin:-12px 0 -8px;font-size:14px;color:var(--grey)}
+.ac-status{font-size:15px;color:var(--teal);background:#ddeae1;border-radius:14px;padding:12px 14px;margin:0;overflow-wrap:anywhere}
+.ac-error{color:var(--alert);font-weight:500;overflow-wrap:anywhere}
+label .ac-error{font-size:13px}
+input[aria-invalid=true]{border-color:var(--alert)}
+.ac-code{font-size:22px;letter-spacing:.16em;font-variant-numeric:tabular-nums}
+
+/* /account */
+.ac-back{gap:12px;white-space:nowrap}
+.ac-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:var(--rhythm);align-items:start}
+.ac-column{display:grid;gap:var(--rhythm);min-width:0}
+.ac-card{min-width:0}
+.ac-grid>.ac-card{align-self:start}
+.ac-card .blockhead small{font-variant-numeric:tabular-nums}
+.ac-fact{display:grid;gap:3px;padding:13px 16px;border-radius:13px;background:#ffffff70;box-shadow:inset 0 0 0 1px var(--line)}
+.ac-fact b{font-weight:490;overflow-wrap:anywhere}
+.ac-fact small{font-size:13px}
+.ac-row{flex-wrap:wrap;row-gap:8px;min-height:80px}
+.ac-row .topic{flex:1 1 240px;min-width:0}
+.ac-row .topic small{max-width:52ch}
+.ac-row>.inline,.ac-row>.l-status{flex:none}
+.ac-actions{display:flex;align-items:center;gap:12px 18px;flex:none}
+.ac-sessions li{text-wrap:balance}
+.ac-sessions{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--grey);font-variant-numeric:tabular-nums}
+.ac-sessions li+li{margin-top:2px}
+.ac-access{margin-top:var(--rhythm)}
+.ac-person{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 140px;min-height:72px}
+.ac-person .l-status{justify-self:end}
+.ac-role{font-size:15px;color:var(--grey)}
+.ac-note{margin-top:14px;font-size:15px}
+
+/* /account/tweestaps */
+.ac-required{margin-bottom:var(--rhythm)}
+.ac-lead{font-size:16px;max-width:62ch}
+.ac-steps{list-style:none;margin:0;padding:0;counter-reset:ac-step}
+.ac-steps>li{position:relative;display:grid;gap:4px;padding:22px 0 22px 50px;border-top:1px solid var(--line);min-width:0}
+.ac-steps>li:before{counter-increment:ac-step;content:counter(ac-step);position:absolute;left:0;top:19px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mist);font-size:14px;font-weight:535;font-variant-numeric:tabular-nums}
+.ac-steps b{font-size:clamp(16px,1.18vw,19px);font-weight:490}
+.ac-steps small{max-width:60ch}
+.ac-secret{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:12px;padding:15px 18px;border-radius:18px;background:var(--milk);box-shadow:var(--edge),0 0 0 .5px #1c1c2a16}
+.ac-secret-label{flex-basis:100%;font-size:13px;color:var(--grey);overflow-wrap:anywhere}
+.ac-secret code,.ac-codes code{font:inherit;font-weight:500;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ac-secret code{flex:1 1 auto;font-size:clamp(17px,1.5vw,21px);word-spacing:.2em;overflow-wrap:anywhere}
+.ac-confirm{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:10px}
+.ac-confirm>label{flex:1 1 220px;max-width:340px}
+.ac-confirm .ac-field{flex:1 1 200px;max-width:300px}
+.ac-confirm input{height:48px;padding-block:0}
+.ac-confirm .ac-code{font-size:20px}
+.ac-confirm .pill{align-self:flex-end}
+.ac-foot{margin-top:6px}
+.ac-codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 22px;padding:0;list-style:none;max-width:520px}
+.ac-codes li{padding:12px 16px;border-radius:14px;background:var(--milk);box-shadow:var(--edge),0 0 0 .5px #1c1c2a16}
+.ac-codes code{font-size:18px}
+.ac-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* /instellingen/logboek */
+.ac-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,48px);padding:8px var(--card-pad);margin-bottom:var(--rhythm)}
+.ac-summary-item{display:grid;gap:6px;align-content:start;padding-block:14px;min-width:0;font-size:15px}
+.ac-summary-item>span{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;min-height:32px}
+.ac-log .blockhead{align-items:center}
+.ac-log .filters{flex-wrap:wrap}
+.ac-event{display:grid;grid-template-columns:154px minmax(0,1fr) minmax(0,210px);column-gap:20px;min-height:64px;padding-block:11px}
+.ac-event b{font-size:15px}
+.ac-when{font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums}
+.ac-origin{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ac-origin span{display:block}
+
+/* Toegang */
+.ac-user-tools{display:flex;flex-wrap:wrap;gap:0 18px}
+.ac-last{font-variant-numeric:tabular-nums}
+.ac-facts{margin-top:0}
+.ac-facts>div{grid-template-columns:minmax(0,max-content) minmax(0,1fr);column-gap:24px}
+.ac-facts dt{min-width:9.5em}
+.ac-tool{display:grid;gap:6px;padding:18px 0;border-top:1px solid var(--line);min-width:0}
+.ac-tool b{font-weight:535}
+.ac-tool .pill,.ac-tool .note-check{justify-self:start;margin-top:6px}
+.ac-tool .pill{align-self:start}
+.ac-tool-note{font-size:14px;padding-top:16px;border-top:1px solid var(--line)}
+.ac-expired .l-status{flex:none}
+
+@media(max-width:860px){
+ .ac-grid{grid-template-columns:minmax(0,1fr)}
+ .ac-summary{grid-template-columns:minmax(0,1fr)}
+ .ac-summary-item+.ac-summary-item{border-top:1px solid var(--line)}
+ .ac-event{grid-template-columns:minmax(0,1fr);row-gap:3px}
+ .ac-origin{text-align:left}
+ .ac-origin span{display:inline}
+ .ac-origin span:not(:first-child):before{content:' · '}
+}
+@media(max-width:720px){
+ .ac-facts>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .ac-facts dt{min-width:0;font-size:14px}
+ .ac-back{padding-inline:16px;font-size:15px}
+ .ac-person{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;align-items:center}
+ .ac-person .topic{grid-column:1/-1}
+ .ac-person .ac-role{grid-row:2;grid-column:1;font-size:14px}
+ .ac-person .l-status{grid-row:2;grid-column:2}
+ .ac-steps>li{padding-left:44px}
+ .ac-steps>li:before{width:28px;height:28px;top:20px;font-size:13px}
+ .ac-confirm .pill{width:100%}
+ .ac-confirm>label,.ac-confirm .ac-field{max-width:none}
+ .ac-actions .pill{flex:1 1 auto}
+}
+@media(max-width:370px){
+ .ac-codes{grid-template-columns:minmax(0,1fr)}
+ .ac-steps>li{padding-left:0;padding-top:58px}
+ .ac-steps>li:before{top:20px}
+}
+.ac-changed{font-size:14px;color:var(--grey);margin:-4px 0 0;overflow-wrap:anywhere}
+
+/* /instellingen · Achtergrondtaken: queue, backup and upload limits under the planner notice (BH-4, BH-19, BH-9) */
+.ac-health{padding-block:4px;margin-bottom:18px}
+.ac-health .line:first-child{border-top:0}
+.ac-health .line{min-height:76px}
+.ac-health .topic{display:grid;gap:3px}
+.ac-health .topic b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ac-health .topic small{max-width:62ch}
+.ac-health .warn{color:var(--alert)}
+
+/* Form fields with the hint and the error next to the label, not inside it (A11Y-19): read once, linked by id. */
+.ac-field{display:flex;flex-direction:column;gap:7px;font-size:15px;min-width:0}
+.ac-field>label{display:block}
+.ac-field>small{font-size:13px}
+.ac-field>small:not(.ac-error){color:var(--grey)}
+/* Meldingen: the form's group heading is an h2 like the side note's (CR-29). */
+.ac-legend-title{font-size:clamp(23px,1.75vw,29px)}
+
+/* Account → Claude-koppeling: the switch, the keys and the command for Claude Code */
+.ac-key-card{margin-bottom:var(--rhythm)}
+.ac-key-card .ac-actions{margin-top:18px}
+.ac-claude .ac-card>form{margin-top:4px}
+.ac-claude .ac-fact{margin-top:14px}
+.ac-claude .ac-fact b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ac-bits span{white-space:nowrap}
+.ac-bits span:not(:last-child):after{content:'\a0· ';white-space:normal}
+.ac-command code,.ac-secret .ac-claude-key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:450;letter-spacing:0;word-spacing:0;line-height:1.5;overflow-wrap:anywhere}
+.ac-secret .ac-claude-key{font-size:15px}
+.ac-steps .ac-command{margin-top:10px}
+.ac-keys .blockhead{align-items:center}
+.ac-token .topic small+small{margin-top:2px}
+.ac-rules{margin:18px 0 0;padding:16px 0 0 18px;border-top:1px solid var(--line);font-size:14px;color:var(--grey);display:grid;gap:6px}
+.ac-choices{border:0;margin:0;padding:0;display:grid;gap:4px;min-width:0}
+.ac-choices legend{padding:0;margin-bottom:6px;font-size:15px;font-weight:500}
+.ac-choices .check-line{padding:10px 0;border-top:1px solid var(--line)}
+.ac-choices .check-line input{margin-top:3px;accent-color:#222327}
+.ac-choices .check-line small{font-size:13.5px}
+@media(max-width:720px){
+ /* Nine logbook filters: a tidy 3 × 3 grid instead of a stretched last row. */
+ .ac-log .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:22px}
+ .ac-log .filters a{display:flex;align-items:center;justify-content:center;text-align:center;padding-inline:4px}
+ .ac-keys .blockhead{flex-wrap:wrap;gap:10px}
+ .ac-token .ac-actions{width:100%;justify-content:space-between}
+}
+
+/* Account → Claude-koppeling: the areas of a key, the local server and "Wat Claude kan" (App\Mcp\Registry::overview) */
+.ac-token .ac-scope{color:var(--grey);overflow-wrap:anywhere}
+.ac-area-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;padding-left:28px}
+.ac-area-list .check-line{padding:8px 0}
+.ac-area-list .check-line span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.ac-area-list .check-line small{color:var(--grey)}
+.ac-areas:has(input[name=scope][value=all]:checked) .ac-area-list{display:none}
+.ac-secret pre{flex:1 1 100%;margin:0;overflow-x:auto;white-space:pre}
+.ac-secret pre code{overflow-wrap:normal}
+.ac-subhead{margin:26px 0 6px;padding-top:20px;border-top:1px solid var(--line);font-size:clamp(17px,1.25vw,20px);font-weight:490}
+.ac-subhead+.ac-note{margin-top:0}
+.ac-inline-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.ac-can{margin-top:var(--rhythm)}
+.ac-can .ac-lead{max-width:72ch}
+.ac-can-area{border-top:1px solid var(--line)}
+.ac-can-area summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px 18px;padding:16px 0;min-width:0}
+.ac-can-area summary::-webkit-details-marker{display:none}
+.ac-can-area summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.ac-can-area summary:after{content:'+';flex:none;font-size:20px;line-height:1;color:var(--grey)}
+.ac-can-area[open] summary:after{content:'−'}
+.ac-can-name{display:grid;gap:3px;min-width:0;flex:1 1 auto}
+.ac-can-name b{font-weight:490;font-size:clamp(16px,1.18vw,19px)}
+.ac-can-name small{color:var(--grey);font-size:14px;max-width:70ch}
+.ac-can-counts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 10px;flex:none;font-variant-numeric:tabular-nums}
+.ac-can-counts small{color:var(--grey);font-size:14px;white-space:nowrap}
+.ac-can-list{list-style:none;margin:0 0 14px;padding:0}
+.ac-can-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:6px 16px;padding:12px 0 12px 16px;border-top:1px dashed var(--line);min-width:0}
+.ac-can-tool{display:grid;gap:3px;min-width:0}
+.ac-can-tool b{font-weight:490}
+.ac-can-tool small{font-size:14px;color:var(--grey);overflow-wrap:anywhere}
+.ac-can-tool code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--ink)}
+.ac-can-tool .ac-can-why{color:var(--clay)}
+.ac-can-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none}
+.ac-can-tags .l-status{font-size:13px;padding:5px 10px}
+@media(max-width:720px){
+ .ac-area-list{grid-template-columns:minmax(0,1fr);padding-left:0}
+ .ac-can-area summary{flex-wrap:wrap}
+ .ac-can-counts{justify-content:flex-start;width:100%}
+ .ac-can-list li{flex-direction:column;padding-left:0}
+ .ac-can-tags{justify-content:flex-start}
+}
+
+/* Meerdere bedrijven en mailboxen: company mailboxes (mailboxes, mailbox-link), the person page, the link offer on
+   Toegang and the related companies in the dossier. Built from the existing list, line and check-line pieces. */
+.mbx-lead,.mbx-note{font-size:15px;color:var(--grey);max-width:72ch;margin:0 0 14px}
+.mbx-note{margin:16px 0 0}
+.mbx-address{overflow-wrap:anywhere}
+.mbx-line .l-status,.mbx-company .l-status{flex:none}
+.mbx-line>.inline,.mbx-company>.inline{flex:none}
+.mbx-route{align-items:flex-start;min-height:72px}
+.mbx-route .mbx-to{color:var(--ink)}
+label.check-line.mbx-only{flex:none;font-size:15px;padding-top:4px}
+.mbx-routes .actions,.ac-offer .actions{margin-top:18px}
+.mbx-moneybird p{font-size:15px;margin:0 0 10px;overflow-wrap:anywhere}
+.mbx-purposes{margin-top:6px}
+.mbx-public .ac-choices,.mbx-keep .ac-choices{max-width:560px}
+.mbx-keep{display:grid;gap:12px}
+.mbx-box{color:var(--ink)}
+.mbx-person{margin-bottom:clamp(16px,1.6vw,26px)}
+.ac-mailbox-line{grid-template-columns:minmax(0,1fr) auto}
+.ac-offer{scroll-margin-top:90px}
+.ac-offer-form{display:grid;gap:14px;margin-top:18px;max-width:620px}
+.oz-related{display:grid;gap:10px}
+.oz-related-row{font-size:15px;margin:0;overflow-wrap:anywhere}
+.oz-related-who{color:var(--grey);font-size:13px}
+.oz-related-suggest{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.oz-related-suggest .pill{justify-self:start}
+.oz-group-name{margin:18px 0 4px;font-size:14px;font-weight:500;color:var(--grey)}
+@media(max-width:720px){
+ .mbx-line,.mbx-route,.mbx-company{flex-wrap:wrap;row-gap:8px}
+ .mbx-line .topic,.mbx-route .topic,.mbx-company .topic{flex:1 1 100%}
+ label.check-line.mbx-only{padding-top:0}
+ .ac-mailbox-line{grid-template-columns:minmax(0,1fr)}
+}
