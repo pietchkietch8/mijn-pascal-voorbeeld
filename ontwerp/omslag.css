@@ -1,0 +1,72 @@
+/* The covers of a message (App\Support\Berichten\Covers) on a page: the same drawings and colours as in the mail (mail.omslag). An
+   element with data-omslag gives its colours to everything inside it: --om-mark for small round signs and the light button,
+   --om-tint for quiet surfaces, --om-button for the button and large figures. CoversTest compares this list with Covers::ALL.
+   The logo is for the editor, where the title stands in the letter itself. */
+:is(.mb-article,.ce-mail,.cm-mini){--om-text:#1a1b1d;--om-mark:#dbe8b6;--om-tint:#f5f5f3;--om-button:#1a1b1d}
+[data-omslag=ringen]{--om-paper:#d6d3ee;--om-text:#292444;--om-mark:#d6d3ee;--om-tint:#f3f2fa;--om-button:#292444;--om-art:url("mail/omslag-ringen.svg");--om-logo:url("mail/logo-ringen.png")}
+[data-omslag=vierkanten]{--om-paper:#c1e0d1;--om-text:#183a2c;--om-mark:#c1e0d1;--om-tint:#eef6f2;--om-button:#183a2c;--om-art:url("mail/omslag-vierkanten.svg");--om-logo:url("mail/logo-vierkanten.png")}
+[data-omslag=bloem]{--om-paper:#f6ccb4;--om-text:#4a2c1e;--om-mark:#f6ccb4;--om-tint:#fdf2ec;--om-button:#4a2c1e;--om-art:url("mail/omslag-bloem.svg");--om-logo:url("mail/logo-bloem.png")}
+[data-omslag=golven]{--om-paper:#c4dced;--om-text:#1a3347;--om-mark:#c4dced;--om-tint:#eef5fa;--om-button:#1a3347;--om-art:url("mail/omslag-golven.svg");--om-logo:url("mail/logo-golven.png")}
+[data-omslag=bogen]{--om-paper:#f0dfa8;--om-text:#43321c;--om-mark:#f0dfa8;--om-tint:#fbf6e5;--om-button:#43321c;--om-art:url("mail/omslag-bogen.svg");--om-logo:url("mail/logo-bogen.png")}
+[data-omslag=lussen]{--om-paper:#efd1dc;--om-text:#45233b;--om-mark:#efd1dc;--om-tint:#fbf2f5;--om-button:#45233b;--om-art:url("mail/omslag-lussen.svg");--om-logo:url("mail/logo-lussen.png")}
+[data-omslag=veld]{--om-paper:#d7e5ad;--om-text:#183f42;--om-mark:#d7e5ad;--om-tint:#f4f8e8;--om-button:#183f42;--om-art:url("mail/omslag-veld.svg");--om-logo:url("mail/logo-veld.png")}
+[data-omslag=nacht]{--om-paper:#16171d;--om-text:#f4f2ff;--om-mark:#dcd8f2;--om-tint:#f3f2f8;--om-button:#16171d;--om-art:url("mail/omslag-nacht.svg");--om-logo:url("mail/logo-nacht.png")}
+[data-omslag=winter]{--om-paper:#12312a;--om-text:#f7efd6;--om-mark:#dbe6cd;--om-tint:#f1f5ec;--om-button:#12312a;--om-art:url("mail/omslag-winter.svg");--om-logo:url("mail/logo-winter.png")}
+[data-omslag=zand]{--om-paper:#f8e9d8;--om-text:#4b2c14;--om-mark:#f3dcc0;--om-tint:#fcf6ee;--om-button:#4b2c14;--om-art:none;--om-logo:url("mail/logo-zand.png")}
+
+/* The drawing alone: as wide as its place, the bottom cut off a little. */
+.om-art{display:block;aspect-ratio:584/176;background:var(--om-art) 50% 0/100% auto no-repeat}
+[data-omslag=zand]>.om-art{display:none}
+
+/* The title of a page as a cover (layout, $omslag). */
+#app>main>.heading.om-heading:not(#_),.mb-sample>.om-heading{display:block;max-width:780px;padding:0;border-radius:var(--r-card);overflow:hidden;color:var(--om-text);background:var(--om-paper)}
+.om-heading>.title-stack:not(#_){display:block;max-width:none;padding:clamp(24px,3.6vw,44px) clamp(24px,4vw,60px) clamp(4px,1vw,14px)}
+.om-heading.om-heading :is(h1,small){color:inherit}
+.om-heading h1:not(#_){margin:0;font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.om-heading small:not(#_){margin-bottom:var(--s-4);color:inherit}
+.om-heading[data-omslag=zand]>.title-stack:not(#_){padding-bottom:clamp(26px,3.6vw,44px)}
+
+/* A title further down in a message that has a cover of its own. */
+.om{margin:var(--s-5) 0 var(--s-6);border-radius:21px;overflow:hidden;color:var(--om-text);background:var(--om-paper)}
+.om-words{padding:clamp(20px,3vw,34px) clamp(20px,3vw,34px) 6px}
+.om-words small{margin-bottom:8px;color:inherit}
+.om-words h2{font-size:clamp(28px,3vw,42px);line-height:1.06;letter-spacing:-.045em;color:inherit}
+.om[data-omslag=zand] .om-words{padding-bottom:clamp(20px,3vw,34px)}
+
+/* In the list of updates: the drawing beside the words, on a phone above them. */
+a.br-update[data-omslag]{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,33%);grid-template-rows:auto auto 1fr auto;column-gap:clamp(20px,3vw,40px);justify-items:start}
+a.br-update[data-omslag]>*{grid-column:1}
+a.br-update[data-omslag]>.om-side{grid-column:2;grid-row:1/-1;justify-self:stretch;align-self:stretch;margin:calc(-1*clamp(22px,2.4vw,34px));margin-left:0;border-radius:0 var(--r-card) var(--r-card) 0;background:var(--om-paper) var(--om-art) 100% 100%/auto 82% no-repeat}
+a.br-update[data-omslag=zand]>.om-side{background:var(--om-paper)}
+@media(max-width:560px){
+ a.br-update[data-omslag]{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+ a.br-update[data-omslag]>.om-side{grid-column:1;grid-row:1;height:104px;margin:-22px -22px 6px;border-radius:var(--r-card) var(--r-card) 0 0;background-position:50% 0;background-size:100% auto}
+ a.br-update[data-omslag=zand]>.om-side{height:34px}
+}
+
+/* The small picture of a message (components/cm-mini). */
+.cm-mini[data-omslag]{background:var(--om-tint)}
+.cm-mini .m-cover{display:flex;flex-direction:column;gap:9px;flex:none;height:78px;margin:-9px -9px 5px;padding:10px 10px 0;border-radius:8px;background:var(--om-paper) var(--om-art) 50% 100%/100% auto no-repeat}
+.cm-mini .m-cover>:is(.m-logo,.m-title){margin:0;background:var(--om-text)}
+.cm-mini[data-omslag=zand] .m-cover{height:44px}
+.cm-mini .m-button{background:var(--om-button)}
+.cm-mini .m-row>i:first-child{background:var(--om-mark)}
+.cm-mini :is(.m-box,.m-figs i){background:var(--om-tint)}
+.cm-mini .m-bar{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--om-button) 40%,#1a1b1d17 40%)}
+@media(max-width:560px){.cm-mini .m-cover{gap:6px;height:46px;margin:-6px -6px 3px;padding:7px 7px 0;border-radius:6px}.cm-mini[data-omslag=zand] .m-cover{height:28px}}
+@media(forced-colors:active){.om-art{forced-color-adjust:none}}
+/* A message in a list (components/cm-stamp): a piece of its drawing. */
+.cm-icon[data-omslag]{color:var(--om-text);background:var(--om-paper) var(--om-art) 80% 60%/360% auto no-repeat;box-shadow:inset 0 0 0 1px #1a1b1d0f}
+.cm-icon:is([data-omslag=ringen],[data-omslag=nacht]){background-position:88% 90%;background-size:480% auto}
+.cm-icon[data-omslag=golven]{background-position:72% 78%;background-size:420% auto}
+/* In a grid the light under the pointer (hover.css) has the colour of the cover. */
+.cm-tile:has(>[data-omslag=ringen]){--glow:#d6d3ee}
+.cm-tile:has(>[data-omslag=vierkanten]){--glow:#c1e0d1}
+.cm-tile:has(>[data-omslag=bloem]){--glow:#f6ccb4}
+.cm-tile:has(>[data-omslag=golven]){--glow:#c4dced}
+.cm-tile:has(>[data-omslag=bogen]){--glow:#f0dfa8}
+.cm-tile:has(>[data-omslag=lussen]){--glow:#efd1dc}
+.cm-tile:has(>[data-omslag=veld]){--glow:#d7e5ad}
+.cm-tile:has(>[data-omslag=nacht]){--glow:#dcd8f2}
+.cm-tile:has(>[data-omslag=winter]){--glow:#dbe6cd}
+.cm-tile:has(>[data-omslag=zand]){--glow:#f3dcc0}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none" stroke="#000" stroke-width="1.55" stroke-linecap="round">
+  <ellipse cx="90" cy="90" rx="86" ry="60" transform="rotate(-18 90 90)"/>
+  <ellipse cx="90" cy="90" rx="83.3" ry="57.3" transform="rotate(-15 90 90)"/>
+  <ellipse cx="90" cy="90" rx="80.6" ry="54.6" transform="rotate(-12 90 90)"/>
+  <ellipse cx="90" cy="90" rx="77.9" ry="51.9" transform="rotate(-9 90 90)"/>
+  <ellipse cx="90" cy="90" rx="75.2" ry="49.2" transform="rotate(-6 90 90)"/>
+  <ellipse cx="90" cy="90" rx="72.5" ry="46.5" transform="rotate(-3 90 90)"/>
+  <ellipse cx="90" cy="90" rx="69.8" ry="43.8" transform="rotate(0 90 90)"/>
+  <ellipse cx="90" cy="90" rx="67.1" ry="41.1" transform="rotate(3 90 90)"/>
+  <ellipse cx="90" cy="90" rx="64.4" ry="38.4" transform="rotate(6 90 90)"/>
+  <ellipse cx="90" cy="90" rx="61.7" ry="35.7" transform="rotate(9 90 90)"/>
+  <ellipse cx="90" cy="90" rx="59" ry="33" transform="rotate(12 90 90)"/>
+  <ellipse cx="90" cy="90" rx="56.3" ry="30.3" transform="rotate(15 90 90)"/>
+  <ellipse cx="90" cy="90" rx="53.6" ry="27.6" transform="rotate(18 90 90)"/>
+  <ellipse cx="90" cy="90" rx="50.9" ry="24.9" transform="rotate(21 90 90)"/>
+  <ellipse cx="90" cy="90" rx="48.2" ry="22.2" transform="rotate(24 90 90)"/>
+  <ellipse cx="90" cy="90" rx="45.5" ry="19.5" transform="rotate(27 90 90)"/>
+  <ellipse cx="90" cy="90" rx="42.8" ry="16.8" transform="rotate(30 90 90)"/>
+  <ellipse cx="90" cy="90" rx="40.1" ry="14.1" transform="rotate(33 90 90)"/>
+</svg>

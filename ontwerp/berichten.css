@@ -1,0 +1,117 @@
+/* L3 · What clients read of Pascal's messages (Nieuws van Pascal, the card on their dashboard, unsubscribing), the plain two-column
+   pages that Account, Homepage and Onderdelen share with it, and small pieces of the admin (bh-). Loaded on every page.
+   Pascal's own side of this part has its styles in communicatie*.css, which load only there. New classes use the cs- prefix. */
+
+/* "Stuur een bericht" on a client, a website, a step (components/cm-write). It takes the look of the place it stands in; beside
+   the name of a step or under a piece of work the row stays as high as the others, with a target of 44 px. */
+.mp-task .cs-write{min-height:44px;margin:-12px 0 -12px 14px;vertical-align:-3px}
+.mp-task .cs-write>.i{width:16px;height:16px}
+.ws-entry .cs-write{min-height:44px;margin-block:-2px -14px}
+form>.cs-write{align-self:flex-start;justify-self:start}
+@media(max-width:720px){.mp-task .cs-write{display:flex;width:fit-content;margin:-6px 0 -8px}}
+
+/* ── 1 · A page with a form and something beside it ───────────────────────── */
+.br-desk{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:var(--rhythm);align-items:start}
+.br-sheet{display:flex;flex-direction:column;gap:18px;padding:var(--card-pad);min-width:0}
+.br-side{display:flex;flex-direction:column;gap:var(--rhythm);min-width:0}
+.br-card{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:var(--card-pad);min-width:0;overflow-wrap:anywhere}
+.br-card h2{font-size:clamp(23px,1.75vw,29px)}
+.br-card>p{font-size:16px}
+.br-card>.inline{align-self:flex-start}
+.br-body-input{min-height:320px;line-height:1.55}
+.br-sheet [aria-invalid=true]{border-color:var(--alert);box-shadow:0 0 0 1px var(--alert)}
+.br-error{color:var(--alert);font-size:14px;font-weight:500;margin-top:-10px}
+.br-group>.br-error{margin:0}
+.br-group{display:flex;flex-direction:column;gap:4px;border:0;margin:0;padding:0;min-width:0}
+/* A floated legend sits inside the box, so the divider above a group never runs through it. */
+.br-group legend{float:left;width:100%;padding:0;margin-bottom:8px;font-size:17px;font-weight:535;letter-spacing:-.02em}
+.br-group+.br-group{margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
+.br-group .check-line{min-height:44px;padding:8px 0;align-items:flex-start;font-size:16px}
+.br-group .check-line input{width:20px;height:20px;margin-top:1px;accent-color:#222327;cursor:pointer}
+.br-group .check-line small{font-size:13.5px;margin-top:3px;font-weight:420}
+form.br-inline{display:block}
+form.br-leave{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+form.br-leave>div{display:flex;flex-direction:column;gap:8px;max-width:100%}
+form.br-leave .pill:not(#_){margin:0;align-self:flex-start}
+form.br-leave small{font-size:14px;color:var(--grey)}
+@media(max-width:560px){form.br-leave,form.br-leave>div{align-items:stretch}form.br-leave .pill:not(#_){align-self:stretch;justify-content:center;width:auto;text-align:center}form.br-leave small{text-align:center}}
+@media(max-width:980px){.br-desk{grid-template-columns:minmax(0,1fr)}}
+
+/* ── 2 · What clients read ────────────────────────────────────────────────── */
+/* Nieuws van Pascal: one reading column, newest on top. */
+.br-updates{display:grid;grid-template-columns:minmax(0,1fr);max-width:760px;gap:var(--rhythm)}
+a.br-update{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:0;padding:clamp(22px,2.4vw,34px);text-align:left}
+.br-update-meta{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums}
+.br-update-meta .ps-new{margin-left:0}
+.br-update b{font-size:clamp(22px,1.8vw,28px);font-weight:var(--w-display);letter-spacing:-.045em;line-height:1.12;overflow-wrap:anywhere}
+.br-update-summary{font-size:16px;color:var(--grey);line-height:1.47}
+.br-more{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding-top:8px;font-size:15px;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--line)}
+.br-article{padding:clamp(26px,4vw,64px);max-width:780px}
+.br-article-meta{font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums}
+.br-body{overflow-wrap:anywhere}
+.br-body p,.br-body li{font-size:clamp(16px,1.18vw,18px);line-height:1.62;color:var(--ink)}
+.br-body p+p,.br-body p+ul,.br-body ul+p{margin-top:16px}
+.br-body ul{margin:0;padding-left:22px}
+.br-body li+li{margin-top:6px}
+.br-body a{display:inline;min-height:0;text-decoration:underline;text-underline-offset:.2em}
+.br-body strong{font-weight:535}
+.br-new{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:var(--card-pad)}
+.br-new-label{font-size:14px;color:var(--grey)}
+.br-new h2{font-size:clamp(24px,2vw,32px)}
+.br-new p{font-size:16px;max-width:64ch}
+.br-unsubscribe{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:760px}
+.br-unsubscribe .pill{align-self:flex-start}
+
+/* ── 3 · Admin (bh-) ──────────────────────────────────────────────────────── */
+
+/* "Toon alle …": the first rows of a list stay in view, the rest folds out (F2.3). */
+.bh-more>.oz-items{border-top:1px solid var(--line)}
+.bh-more>summary{display:flex;align-items:center;min-height:44px;padding:0;width:fit-content;list-style:none;cursor:pointer;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--line)}
+.bh-more>summary::-webkit-details-marker{display:none}
+.bh-more[open]>summary .bh-more-closed,.bh-more:not([open])>summary .bh-more-open{display:none}
+@media(hover:hover){.bh-more>summary:hover{text-decoration-color:currentColor}}
+
+/* Client list filters sit above the list (F2.2). A label never breaks; on phones the row scrolls sideways. */
+.scope-links.bh-scopes{margin:-6px 0 6px}
+.bh-scopes .inline{white-space:nowrap;justify-content:flex-start}
+@media(max-width:720px){
+ .scope-links.bh-scopes{flex-wrap:nowrap;overflow-x:auto;gap:0 18px;margin-inline:-4px;padding-inline:4px;scroll-padding-inline:4px}
+ .bh-scopes .inline{flex:none}
+}
+
+/* No silent duplicate clients (F2.6): the matching dossiers sit under the name, with an explicit way past them. */
+.bh-lookalikes{display:grid;gap:6px;margin-top:-6px}
+.bh-lookalikes ul{list-style:none;margin:0;padding:0;display:grid}
+.bh-lookalikes .inline{justify-content:flex-start;text-align:left;font-size:15px}
+.bh-archived-hint{margin:4px 0 10px;font-size:15px;color:var(--grey)}
+.bh-archived-hint .text-link{color:var(--ink)}
+
+/* Hours on a ticket (F2.8): what is already booked sits right above "Uren boeken", so the same work is not booked twice. */
+.bh-booked,.sp-aside p.bh-booked{margin:18px 0 0;font-size:15px;color:var(--grey);font-variant-numeric:tabular-nums}
+.bh-booked-hint{font-variant-numeric:tabular-nums}
+
+/* One licence truth (F2.10): the dossier renewal row carries its one action under the words; later rows say when they can be confirmed. */
+.bh-renewal .topic form{margin:0}
+.bh-renewal .topic .inline{justify-content:flex-start;margin-top:6px;font-size:15px;text-align:left}
+/* On a phone the name and the confirm action get full rows, with the date pill beside the detail, so neither
+   "Websiteonderhoud" nor "Verlengd tot 14 feb. 2028" wraps beside the pill. .oz-row (overzicht.css, loaded later) would otherwise keep it flex. */
+@media(max-width:520px){
+ .oz-row.bh-renewal{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
+ .oz-row.bh-renewal>.topic{display:contents}
+ .oz-row.bh-renewal>.topic>*{grid-column:1}
+ .oz-row.bh-renewal>.topic>:is(b,form,a){grid-column:1/-1}
+ .oz-row.bh-renewal>.l-status{grid-column:2;grid-row:2;align-self:center}
+}
+.bh-renew-later{flex:none;font-size:14px;color:var(--grey)}
+
+/* Archive mentions what still runs (F2.11): the list sits in the warning, the explicit checkbox under it. */
+.bh-running{display:grid;gap:6px}
+.bh-running p{margin:0}
+.bh-running ul{margin:0;padding-left:1.1em;font-variant-numeric:tabular-nums}
+
+/* Admin list noise (F2.14): on wider screens the topic select and the search share one row next to the title. */
+@media(min-width:761px){
+ .sp-inbox-search.bh-inbox-tools{flex:0 1 auto;flex-wrap:nowrap;min-width:0}
+ .bh-inbox-tools select{flex:none}
+ .bh-inbox-tools .search{flex:0 0 302px;width:302px}
+}

@@ -1,0 +1,73 @@
+/* What happens under a pointer: one vocabulary for the whole portal, loaded after everything else (partials/head-assets). A part
+   of the portal only says in which colour its cards light up (--glow); it has no hover moves of its own.
+     card        rises a little; the colour of its icon spreads over the card as a soft light that follows the pointer (--px and
+                 --py come from shell.js), and the tile it came from turns white
+     row         gets a plate a little wider than its text, with the same light in it (--beam); the arrow at its end goes ahead
+     button      gains depth, and the sign in it makes the move that belongs to it: an arrow goes on, a plus turns
+     navigation  gets a light plate
+     small       the words of a choice come forward, the arrow of a line that folds open sinks, a switch gets a ring, the line
+                 under a link in a sentence sinks a little
+   A title never changes colour and never gets a line under it. Touch screens have no hover; with reduced motion only light and
+   shadow are left. */
+@media(hover:hover) and (pointer:fine) and (forced-colors:none){
+ :root{--lift:0 1px 2px #1517220d,0 26px 44px -26px #1b1f2e5c,0 10px 20px -16px #1b1f2e2e}
+
+ /* 1 · Cards */
+ :is(.vz-choice,a.vz-pick,.hub>a,.mp-tile:is(a,button),.product:is(a,button),a.partner-card,.oz-pick,.ws-care,.agreement:is(a,button),a.br-update,a.vd-next,.cm-tile:is(a,button)):not(#_){position:relative;isolation:isolate;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+ :is(.vz-choice,a.vz-pick,.hub>a,.mp-tile:is(a,button),.product:is(a,button),a.partner-card,.oz-pick,.ws-care,.agreement:is(a,button),a.br-update,a.vd-next,.cm-tile:is(a,button))::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--px,44px) var(--py,50%),var(--glow,#dfe3f3),transparent 72%);opacity:0;transition:opacity .45s var(--ease-soft)}
+ :is(.vz-choice,a.vz-pick,.hub>a,.mp-tile:is(a,button),.product:is(a,button),a.partner-card,.oz-pick,.ws-care,.agreement:is(a,button),a.br-update,a.vd-next,.cm-tile:is(a,button)):hover:not(#_){transform:translateY(-3px);box-shadow:var(--edge),var(--lift)}
+ :is(.vz-choice,a.vz-pick,.hub>a,.mp-tile:is(a,button),.product:is(a,button),a.partner-card,.oz-pick,.ws-care,.agreement:is(a,button),a.br-update,a.vd-next,.cm-tile:is(a,button)):hover::after{opacity:.8}
+ [class*=cat-]{--glow:var(--accent)}
+ .agreement{--glow:#ffffffb8}
+ .mp-tile{--glow:var(--mp-hue,#d3dcfa)}
+ :is(.mp-tile.mp-dashboard,.product[aria-current]){--glow:#948ec973}
+ :is(.vz-icon,.stamp,.mp-emblem){transition:transform .5s var(--ease-spring),background-color .45s var(--ease-soft)}
+ :is(.vz-choice,a.vz-pick,.hub>a,.oz-pick,a.partner-card):hover :is(.vz-icon,.stamp),a.mp-tile:hover .mp-emblem{transform:scale(1.06);background-color:#ffffffd1}
+
+ /* A colour or a file has no card around it: there only the picture rises. */
+ :is(.swatch>svg,.asset-thumb){transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+ :is(button.swatch:hover>svg,.asset-download:hover>.asset-thumb){transform:translateY(-3px);box-shadow:var(--lift)}
+
+ /* 2 · Rows */
+ :is(:is(a,button).line:not(.mp-choice),a.bill-info,.oz-item:is(a,button),.mp-item[href],.next-up a,.cm-row:is(a,button),.co-post):not(#_){position:relative;isolation:isolate}
+ :is(:is(a,button).line:not(.mp-choice),a.bill-info,.oz-item:is(a,button),.mp-item[href],.next-up a,.cm-row:is(a,button),.co-post)::after{content:'';position:absolute;inset:4px -14px;z-index:-1;border-radius:16px;pointer-events:none;background:radial-gradient(460px circle at var(--px,44px) var(--py,50%),var(--beam,#dde1f5b3),transparent 78%),var(--plate);opacity:0;transform:scaleX(.985);transition:opacity .22s var(--ease-soft),transform .4s var(--ease-out)}
+ :is(:is(a,button).line:not(.mp-choice),a.bill-info,.oz-item:is(a,button),.mp-item[href],.next-up a,.cm-row:is(a,button),.co-post):hover::after{opacity:1;transform:none}
+ .bill .bill-info.bill-info::after{inset:-14px}
+ .oz-item.is-alert:not(#_)::after{inset:0;transform:none}
+ /* On a coloured ground the light is white. */
+ :is(.oz-item.is-alert,.sp-group.is-turn,.vd-late){--beam:#ffffff99;--plate:#ffffff26}
+
+ /* 3 · Buttons */
+ .pill,.circle,.cm-actions .cm-menu>summary{transition:transform .36s var(--ease-out),box-shadow .36s var(--ease-out),background-color .22s,filter .3s}
+ .pill:not(:disabled):hover{transform:translateY(-1px);box-shadow:var(--edge),0 1px 2px #15172212,0 14px 26px -14px #13141a59}
+ :is(.circle:not(:disabled),.cm-actions .cm-menu>summary):hover{box-shadow:var(--edge),0 1px 2px #15172212,0 12px 22px -12px #13141a59}
+ .primary:not(:disabled):hover{box-shadow:inset 0 1px 1px #ffffff7a,0 2px 4px -1px #13141a33,0 16px 28px -14px #11111bb8;filter:brightness(1.22)}
+ .offer .primary:hover{filter:none}
+
+ /* 4 · Signs: each makes its own small move when what it stands in is pointed at. */
+ :is(a,button,summary) .i{transition:transform .42s var(--ease-out),color .22s}
+ :is(a,button,.co-post):hover .i-next{transform:translateX(4px)}
+ :is(a,button,.co-post):hover>.i-next:last-child{color:inherit}
+ :is(a,button):hover .i-back{transform:translateX(-4px)}
+ :is(a,button):hover .i-out{transform:translate(2px,-2px)}
+ :is(a,button):hover .i-down,details:not([open])>summary:hover .i-lower{transform:translateY(2px)}
+ summary:hover .i-lower{color:inherit}
+ :is(a,button):hover :is(.i-plus,.i-close){transform:rotate(90deg)}
+ :is(a,button):hover .i-refresh{transform:rotate(60deg)}
+ .circle:hover>.i:not(.i-close,.i-plus,.i-refresh,.i-down,.i-next,.i-back){transform:scale(1.1)}
+
+ /* 5 · Navigation */
+ .bar :is(nav a,.oz-more,.oz-search-button,.oz-account,.oz-menu,.oz-avatar,#leave):not([aria-current],.is-current):hover,.ur-timer:not([open])>.ur-start:hover,.filters a:not([aria-pressed=true]):hover,.cm-steps a:not([aria-current]):hover{color:var(--ink);background:var(--plate)}
+
+ /* 6 · Small things: choices beside each other, a chosen chip, a switch, a link in a sentence */
+ :is(.cm-seg button,.co-is label){transition:color .22s}
+ :is(.cm-seg button,.co-is label):hover{color:var(--ink)}
+ :is(.co-tick,.ca-tick):has(input:checked):hover{background:#3a3c43}
+ .cm-switch>input[type=checkbox]{transition:background-color .3s,box-shadow .3s}
+ .cm-switch:hover>input[type=checkbox]:not(:disabled){box-shadow:inset 0 1px 2px #1a1b1d1f,0 0 0 5px var(--plate)}
+ .text-link{transition:text-underline-offset .36s var(--ease-out)}
+ .text-link:hover{text-underline-offset:.34em}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.vz-choice,a.vz-pick,.hub>a,.mp-tile,.product,.partner-card,.oz-pick,.ws-care,.agreement,.br-update,.vd-next,.cm-tile,.pill,.circle):hover:not(#_),:is(a,button):hover .i:not(#_),details:not([open])>summary:hover .i-lower:not(#_),:is(.vz-icon,.stamp,.mp-emblem):not(#_),:is(.swatch:hover>svg,.asset-download:hover>.asset-thumb):not(#_),:is(.line,.bill-info,.oz-item,.mp-item,.cm-row,.co-post)::after{transform:none}
+}

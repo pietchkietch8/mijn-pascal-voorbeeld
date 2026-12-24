@@ -1,0 +1,203 @@
+/* Communicatie · Automatisch (ca-): the list of automations and the page of one. What the pages of Communicatie share is in
+   communicatie.css (cm-); this file only adds what an automation has of its own. No inline styles: the CSP refuses them. */
+
+/* ── 1 · The list: what it is, when it comes again, what became of the last time ─ */
+@media(min-width:981px){
+ .ca-own .cm-row{grid-template-columns:auto minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) 106px 18px;column-gap:20px;min-height:92px}
+}
+.ca-own .topic small+small{margin-top:1px;color:var(--quiet)}
+.ca-cell{display:block;min-width:0;font-size:15px;line-height:1.35}
+.ca-cell small{margin-top:2px;font-size:13px;color:var(--quiet)}
+/* What became of a run, in the colour of its state and without a second badge beside that of the automation. */
+.ca-tone{display:inline-flex;align-items:center;gap:7px}
+.ca-tone::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:#a9abb2}
+.ca-tone.is-action::before{background:#b0713f}
+.ca-tone.is-alert::before{background:var(--alert)}
+.ca-tone.is-progress::before{background:#4f6fb0}
+.ca-tone.is-done::before{background:#2f6b4f}
+/* Stopped: still there, but it does not ask for attention. */
+.ca-own .is-over :is(.topic b,.ca-cell){color:var(--grey)}
+.ca-own .is-over .cm-icon{color:var(--quiet);background:none}
+@media(max-width:980px){
+ /* Only the name shares its line with the badge: the sentences below it have the whole width. */
+ .ca-own .cm-row{grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;padding:16px 0}
+ .ca-own .cm-row>.cm-icon{align-self:start;grid-row:1/4}
+ .ca-own .cm-row>.topic{display:contents}
+ .ca-own .topic>b{grid-column:2}
+ .ca-own .topic>small{grid-column:2/-1}
+ .ca-own .cm-row>.l-status{grid-column:3;grid-row:1;align-self:start}
+ .ca-own .cm-row>.i{display:none}
+ .ca-own .ca-cell{grid-column:2/-1;margin-top:8px}
+ .ca-own .ca-cell:empty{display:none}
+ .ca-own .ca-cell :is(span,small){display:inline;margin:0}
+ .ca-own .ca-cell .ca-tone{display:inline-flex}
+ .ca-own .ca-cell small::before{content:' · '}
+}
+
+/* ── 2 · What can be set up: the ready-made ones with a picture, the rest folded per group ─ */
+.ca-ready:not(#_){grid-template-columns:minmax(0,1fr)}
+.ca-ready .cm-tile-foot{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:12px}
+.ca-ready .cm-tile-foot>.cm-chip{color:var(--ink);font-size:14px;gap:0}
+.ca-ready .cm-tile-foot>span:first-child:not(.cm-chip){align-items:flex-start}
+.ca-ready .cm-tile-foot .i{margin-top:3px}
+@media(hover:hover){:is(.ca-ready .cm-tile,.ca-new .cm-row,#nieuw .cm-row,.ca-ideas .cm-row):hover .cm-chip{background:var(--milk);box-shadow:inset 0 0 0 1px #1a1b1d40}}
+/* Four or three beside each other. Two are wide: the picture stands beside the words and is as high as they are, as on a tablet. */
+@media(min-width:1181px){
+ .ca-ready:not(#_){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ca-ready:not(:has(>li:nth-child(4))):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ca-ready:not(:has(>li:nth-child(3))):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ca-ready:not(:has(>li:nth-child(3))) .cm-tile{display:grid;grid-template-columns:172px minmax(0,1fr);grid-template-rows:1fr auto;gap:12px 20px;padding:12px}
+ .ca-ready:not(:has(>li:nth-child(3))) .cm-tile>.cm-mini{grid-row:1/3;height:auto;min-height:184px;contain:size}
+ .ca-ready:not(:has(>li:nth-child(3))) .cm-tile>.topic{padding:10px 8px 0 0}
+ .ca-ready:not(:has(>li:nth-child(3))) .cm-tile-foot{padding:0 8px 8px 0}
+}
+@media(max-width:1180px) and (min-width:721px){
+ .ca-ready:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1180px) and (min-width:561px){
+ .ca-ready .cm-tile{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:1fr auto;gap:12px 16px;padding:12px}
+ .ca-ready .cm-tile>.cm-mini{grid-row:1/3;height:auto;min-height:168px;padding:12px 12px 0;contain:size}
+ .ca-ready .cm-tile>.topic{padding:6px 8px 0 0}
+ .ca-ready .cm-tile-foot{padding:0 8px 6px 0}
+}
+@media(max-width:560px){
+ .ca-ready .cm-tile>.cm-mini{height:auto;min-height:112px;contain:size}
+ .ca-ready .cm-tile-foot{gap:8px;padding-top:4px}
+}
+.ca-ideas{margin-block:-6px -14px}
+.ca-fold+.ca-fold{border-top:1px solid var(--line)}
+.ca-fold>summary{display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;gap:18px;min-height:72px;padding:13px 0;list-style:none;cursor:pointer}
+.ca-fold>summary::-webkit-details-marker{display:none}
+.ca-fold>summary .topic b{font-size:16px;line-height:1.3}
+.ca-fold>summary .topic small{overflow:hidden;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+.ca-fold>summary>.i{width:17px;height:17px;color:var(--grey);transition:transform var(--t-2) var(--ease-out),color var(--t-1) var(--ease-soft)}
+.ca-fold[open]>summary>.i{transform:rotate(180deg)}
+.ca-fold[open]>summary .topic small{display:none}
+.ca-fold>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:10px}
+.ca-fold>.cm-rows{margin-bottom:14px;padding-left:20px}
+.ca-new{display:flex;flex-direction:column;gap:var(--s-5)}
+.ca-new h3{margin:0;font-size:17px;font-weight:var(--w-strong);letter-spacing:-.02em}
+.ca-new .ca-ideas{margin-top:-14px}
+
+/* ── 3 · One automation: how it stands, and in three facts what it does ───── */
+.ca-lead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:var(--s-3);font-size:16px}
+:is(.ca-desk,#nieuw) p.cm-quiet{font-size:14px}
+.ca-point{grid-template-columns:auto minmax(0,1fr) auto 18px}
+.ca-point .cm-when{color:var(--ink)}
+.ca-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ca-facts>div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:14px;padding-inline:var(--card-pad)}
+.ca-facts>div:first-child{padding-left:0}
+.ca-facts>div:last-child{padding-right:0}
+.ca-facts>div+div{border-left:1px solid var(--line)}
+.ca-facts p{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:44px;font-size:17px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.ca-facts small{font-size:14px;line-height:1.4}
+/* What it did stands under the form; the column beside them keeps the next moments in view. */
+@media(min-width:981px){
+ .ca-desk{grid-template-rows:auto 1fr}
+ .ca-desk>.cm-side{grid-column:2;grid-row:1/3}
+ .ca-desk>#geschiedenis{grid-column:1;grid-row:2;align-self:start}
+}
+
+/* What became of each time: the badge at the end of the row, also where there is nothing to open. */
+.ca-history .cm-row{grid-template-columns:auto minmax(0,1fr) auto 18px}
+
+/* ── 4 · The form „Wanneer”: one kind at a time, and only the fields that belong to it ─ */
+form.ca-form{gap:var(--rhythm)}
+.ca-form>*+*:not(#_){margin-top:0}
+.ca-form:has([name=start][value=schedule]:checked) [data-ca-part=event],
+.ca-form:has([name=start][value=event]:checked) [data-ca-part=schedule]{display:none}
+.ca-part{margin-top:var(--s-2)}
+.ca-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--s-5) var(--s-4)}
+.ca-full{grid-column:1/-1}
+.ca-wide{grid-column:span 2}
+.ca-form .cm-field{line-height:1.4}
+.ca-form .cm-field>small{margin-top:1px;font-size:14px;line-height:1.4}
+.ca-form .cm-field>small+small{margin-top:0}
+.ca-form .cm-label small{font-size:13px}
+.ca-form :is(select,input:is([type=date],[type=time],[type=number])){min-height:48px;padding-block:0}
+.ca-form input:is([type=date],[type=time]){-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums}
+/* On an iPhone the value of a date is in the middle by itself. */
+.ca-form input::-webkit-date-and-time-value{text-align:left}
+.ca-aside{display:grid;align-content:center;align-self:end;min-height:48px}
+.ca-aside b{color:var(--ink)}
+.ca-what{margin-top:var(--s-2)}
+/* A number with its unit in the same field. */
+.ca-unit{position:relative;display:block}
+.ca-unit>input{padding-right:72px;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.ca-unit>input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ca-unit>span{position:absolute;inset:0 16px 0 auto;display:grid;place-items:center;color:var(--grey);pointer-events:none}
+/* Several at once: a chip that is dark when it counts. */
+label.ca-tick{position:relative;flex-direction:row;min-height:44px;padding:4px 18px;cursor:pointer;transition:background-color var(--t-1) var(--ease-soft),color var(--t-1) var(--ease-soft)}
+.ca-tick>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ca-tick>.i{display:none}
+.ca-tick:has(:checked){color:var(--milk);background:var(--ink);box-shadow:none}
+.ca-tick:has(:checked)>.i{display:block;stroke-width:2.2}
+.ca-tick:has(:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+@media(hover:hover){.ca-tick:not(:has(:checked)):hover{background:var(--milk);box-shadow:inset 0 0 0 1px #1a1b1d40}}
+.ca-form .ca-kinds>legend,.ca-form .ca-dates>legend{margin-bottom:0;font-size:15px;font-weight:var(--w-text);letter-spacing:inherit}
+.ca-kinds,.ca-dates{gap:var(--s-2)}
+.ca-dates>*{clear:both}
+.ca-dates ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2) var(--s-4);width:100%;margin:0;padding:0;list-style:none}
+/* The cross is in the field, at its end: a date and what takes it away are one thing. */
+.ca-dates li{position:relative}
+.ca-dates li>input:not(:last-child){padding-right:48px}
+.ca-dates li>.circle{position:absolute;inset:2px 2px auto auto;background:none;box-shadow:none;color:var(--grey)}
+.ca-dates li>.circle .i{width:16px;height:16px}
+.ca-dates .cm-chip{align-self:flex-start;margin-top:var(--s-1)}
+.ca-bounds:not(#_){margin-block:var(--s-1) -14px;border-top:1px solid var(--line)}
+.ca-bounds>summary .topic small{white-space:normal}
+.ca-bounds>.ca-fields{padding:var(--s-1) 0 var(--s-6)}
+/* At rest the button closes the form (with the script: only when there is something to save). Then it is the bar of every form. */
+.ca-form:not([data-ca-dirty])>.ca-savebar{position:static;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ca-form.is-live:not([data-ca-dirty])>.ca-savebar{display:none}
+.ca-savebar b{font-weight:var(--w-strong);color:var(--ink)}
+/* Without JavaScript every field of the chosen kind shows, with what it counts for. */
+@media(scripting:none){
+ .ca-form :is(label,fieldset)[data-ca-for][hidden]{display:flex!important}
+ .ca-form div[data-ca-for][hidden]{display:block!important}
+ .ca-dates noscript{display:grid;gap:var(--s-2)}
+}
+
+/* ── 5 · Beside it: what follows, what it says and who gets it ─────────────── */
+.ca-says{margin-top:calc(-1*var(--s-2))}
+.ca-moments>li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding:11px 0}
+.ca-moments .topic b{font-size:16px;line-height:1.3}
+.ca-moments .topic small{margin-top:2px;font-size:14px}
+.cm-card>.ca-moments:not(:last-child){margin-bottom:-11px}
+[data-ca-ahead]{transition:opacity var(--t-1) var(--ease-soft)}
+[data-ca-ahead][aria-busy=true]{opacity:.6}
+.ca-content{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:var(--s-4)}
+.ca-content>.cm-mini{height:112px;padding:9px 9px 0;border-radius:13px}
+.ca-content .cm-mini-page{gap:6px;padding:9px 9px 0;border-radius:8px 8px 0 0}
+.ca-content .cm-mini .m-logo{width:20px;height:5px;margin-bottom:1px}
+.ca-content .cm-mini .m-title{height:7px}
+.ca-content .topic b{font-size:16px;line-height:1.35}
+.ca-content .topic small{margin-top:4px;font-size:14px}
+.ca-content .ca-open.is-stop{color:var(--clay)}
+/* What Pascal says yes to, in the dialogs. */
+.ca-sure{margin-block:var(--s-5) var(--s-4)}
+.ca-sure>div:not(#_){gap:4px 16px}
+.ca-gone{margin-top:var(--s-5)}
+dialog[id^=ca-][tabindex]:focus{outline:0}
+
+@media(max-width:1180px){
+ .ca-facts>div{padding-inline:var(--s-5)}
+}
+@media(max-width:720px){
+ .ca-facts{grid-template-columns:minmax(0,1fr);padding-block:var(--s-2)}
+ .ca-facts>div:not(#_){padding:14px 0}
+ .ca-facts>div+div{border-top:1px solid var(--line);border-left:0}
+ /* A choice the rest hangs on has a line of its own; a day and its time stand side by side. */
+ .ca-fields,.ca-dates ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ca-line{grid-column:1/-1}
+ .ca-point,.ca-history .cm-row{grid-template-columns:auto minmax(0,1fr)}
+ .ca-history .cm-row>.l-status{grid-column:2;justify-self:start;margin-top:4px}
+}
+@media(max-width:560px){
+ .ca-fields{gap:var(--s-4) var(--s-3)}
+ .ca-dates ul{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:400px){
+ .ca-bounds>.ca-fields{grid-template-columns:minmax(0,1fr)}
+}
+@media(forced-colors:active){.ca-tick:has(:checked){outline:2px solid Highlight}}

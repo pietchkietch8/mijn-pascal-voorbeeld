@@ -1,0 +1,182 @@
+/* Vandaag (/vandaag): Pascal's start page. Loaded on that page only, before shell.css. New classes use the vd- prefix; the
+   cards, rows, counts and folds are the shared ones (.list, .oz-item, .oz-count, .oz-know, .bh-more). */
+
+/* The parts vandaag.js refreshes take no box of their own, so an empty one leaves no gap. */
+:is(.oz-main,.title-stack)>[data-live]{display:contents}
+
+/* Two notices sit side by side where there is room, so the work stays in view. */
+@media(min-width:1021px){#app>main>.mp-alerts:has(+.vd-page):not(#_){grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}}
+
+/* The cards: one gap, titles at one height, and every row starts exactly under the title. */
+.vd-page .list:not(#_){margin:0}
+@media(min-width:1021px){.vd-page .blockhead{min-height:44px}}
+.vd-page>.oz-main>*,.vd-page section{scroll-margin-top:var(--oz-scroll-top,105px)}
+.vd-page :is(.oz-item,.oz-know>summary){padding-inline:0}
+.vd-page .oz-item.is-alert{width:calc(100% + 28px);margin-inline:-14px;padding-inline:14px}
+.vd-page .oz-figure:last-child{border-bottom:0;padding-bottom:2px}
+
+/* Rows that lead somewhere: the client's image, what it is and the word that says what to do. The row is the link, the
+   word only looks like a button. Quiet rows (Komt eraan, Goed om te weten) keep the arrow of every other list. */
+.vd-item{gap:14px;min-height:62px;padding-block:9px}
+.vd-item .topic{display:grid;gap:3px}
+.vd-item .topic small{margin:0}
+.vd-item .vd-mark{width:32px;height:32px;border-radius:10px;background:#1a1b1d0a}
+.vd-item.is-calm{min-height:56px}
+.vd-item.is-calm .topic b{font-size:15px}
+.vd-item.is-calm>.i{margin-left:auto}
+.vd-go{flex:none;margin-left:auto;gap:8px;min-height:38px;padding:0 14px 0 16px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:#fff;
+ box-shadow:0 0 0 1px #181b2017,0 1px 2px #181b200d;font-size:14px;font-weight:var(--w-strong);white-space:nowrap;transition:background-color .2s,color .2s,box-shadow .2s}
+.vd-go .i{width:15px;height:15px;transition:transform .2s}
+@media(hover:hover){
+ .vd-item:hover .vd-go{background:var(--ink);color:#fff;box-shadow:none}
+}
+
+/* Wat moet er gebeuren: one line; client, day and visibility fold out below it. */
+.vd-add{display:grid;gap:2px;scroll-margin-top:var(--oz-scroll-top,105px)}
+.vd-add-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-2)}
+.vd-add-line input{height:50px;padding-inline:16px;border-radius:var(--r-control)}
+.vd-add-line .pill{min-height:50px;padding-inline:20px;font-size:15px}
+.vd-add-more>summary{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding-right:8px;cursor:pointer;list-style:none;font-size:14px;color:var(--grey);border-radius:12px}
+.vd-add-more>summary::-webkit-details-marker{display:none}
+.vd-add-more>summary .i{width:14px;height:14px;transition:rotate .25s var(--easing)}
+.vd-add-more[open]>summary .i{rotate:180deg}
+.vd-add-more>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(hover:hover){.vd-add-more>summary:hover{color:var(--ink)}}
+.vd-add-fields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;gap:12px;padding:2px 0 14px}
+.vd-add-fields label:not(.check-line){display:grid;gap:7px;margin:0;font-size:15px}
+.vd-add-fields :is(select,input[type=date]){height:48px}
+.vd-add-fields .ws-error{margin-top:7px}
+.vd-add-fields>.check-line{grid-column:1/-1;font-size:15px}
+.vd-add-visible small{color:var(--grey);font-size:14px}
+/* Without a client there is nobody who could see it. */
+.vd-add-fields:has(#vd-add-client option[value=""]:checked) .vd-add-visible{display:none}
+
+/* The list. A line: its tick (or its time, or a mark), what it is, its day, the timer and the menu; a note under it. */
+.vd-lists{display:grid}
+.vd-lists>.oz-calm{padding:var(--s-3) 0 2px}
+.vd-lists .oz-subhead{margin:var(--s-3) 0 0}
+.vd-lists .oz-know{margin-top:0}
+.vd-lists>.oz-know:first-child{border-top:0}
+.vd-lines{list-style:none;margin:0;padding:0}
+.vd-lines>li+li{border-top:1px solid var(--line)}
+.vd-line{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;align-items:center;gap:0 12px;min-height:60px;padding:8px 0;scroll-margin-top:var(--oz-scroll-top,105px)}
+.vd-line>*{grid-row:1}
+.vd-tick{display:flex}
+/* The checkbox: a 44px target around a 26px box at the text edge; hover shows the check a press sets. */
+.vd-check{width:44px;height:44px;min-height:44px;margin-left:-9px;border-radius:12px;color:var(--teal);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.vd-box{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--milk);box-shadow:inset 0 0 0 1.5px #797b84;transition:box-shadow .2s,background-color .2s,color .2s}
+.vd-box .i{width:18px;height:18px;stroke-width:2.3;opacity:0;transition:opacity .2s}
+@media(hover:hover){
+ button.vd-check:hover .vd-box{box-shadow:inset 0 0 0 2px var(--teal)}
+ button.vd-check:hover .vd-box .i{opacity:.4}
+}
+.vd-mark{display:grid;place-items:center;width:26px;height:26px;color:var(--grey)}
+.vd-mark .i{width:19px;height:19px}
+.vd-clock{font-size:15px;font-weight:var(--w-strong);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vd-what{display:grid;gap:3px;min-width:0}
+.vd-what b{font-size:16px;font-weight:var(--w-strong);line-height:1.28;overflow-wrap:anywhere}
+:is(.vd-what,.vd-line) small{font-size:14px;color:var(--grey);overflow-wrap:anywhere}
+.vd-what .km-avatar.km-xs{display:inline-block;width:16px;margin-right:6px;border-radius:5px;vertical-align:-3px}
+.vd-what .vd-live{color:#a3311f}
+.vd-line>.vd-note{grid-area:2/2/auto/-1;max-width:62ch;margin-top:-2px;padding-bottom:4px}
+.vd-when{font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vd-when-in{display:none}
+.vd-act{display:flex;align-items:center;justify-content:flex-end;gap:2px;grid-column:4}
+.vd-act form{display:flex}
+/* Timer and menu are icons until they matter: a running timer is the dark button of the bar, with its time. */
+:is(.vd-timer,.vd-more){min-width:44px;height:44px;min-height:44px;border-radius:99px;color:var(--grey);font-size:14px;white-space:nowrap}
+:is(.vd-timer,.vd-more) .i{width:20px;height:20px}
+button.vd-more{margin-right:-10px}
+@media(hover:hover){:is(.vd-timer,.vd-more):not(.is-running):hover{color:var(--ink);background:var(--plate)}}
+.vd-timer.is-running{gap:8px;height:40px;min-height:40px;margin-block:2px;padding:0 15px;color:var(--milk);background:var(--graphite);font-weight:var(--w-strong)}
+.vd-elapsed{font-variant-numeric:tabular-nums;font-weight:var(--w-text)}
+/* Naar project, Naar notitie: a way out of the list, not something to do here. */
+.vd-line .vd-go{min-height:44px;padding:0;color:var(--grey);background:none;box-shadow:none}
+@media(hover:hover){.vd-line .vd-go:hover{color:var(--ink)}}
+
+/* Te laat is the one warm area of the list: the first thing to pick up. */
+.vd-late{margin:var(--s-2) -14px var(--s-1);padding:2px 14px 4px;border-radius:var(--r-inner);background:var(--warm);scroll-margin-top:var(--oz-scroll-top,105px)}
+.vd-late .oz-subhead{color:var(--clay)}
+.vd-late .oz-count{color:var(--clay);background:#7245261f}
+.vd-late :is(.vd-what small,.vd-note,.vd-timer:not(.is-running),.vd-more,.vd-mark,.vd-go){color:#5d5148}
+.vd-late .vd-line :is(.vd-when,.vd-when-in){color:var(--clay);font-weight:var(--w-strong)}
+.vd-late .vd-lines>li+li{border-top-color:#7245261f}
+#voor-vandaag{scroll-margin-top:var(--oz-scroll-top,105px)}
+
+/* A line that is being ticked off, and the ones that are done: struck through and quiet. */
+.vd-line.is-busy .vd-box,.vd-line.is-done .vd-box{background:var(--teal);box-shadow:none;color:var(--milk)}
+.vd-line.is-busy .vd-box .i,.vd-line.is-done .vd-box .i{opacity:1}
+.vd-line:is(.is-busy,.is-done) .vd-what b{font-weight:var(--w-text);color:var(--grey);text-decoration:line-through;text-decoration-color:#797b84aa;text-decoration-thickness:1.5px}
+.vd-line.is-done .vd-box{opacity:.55}
+.vd-line.is-done .vd-act{gap:0 18px}
+.vd-line.is-done .inline{min-height:44px;font-size:14px}
+/* Back from a form without JavaScript (#cl-…): the box of the line it came to stands out. */
+.vd-line:target:not(.is-done) .vd-box{box-shadow:inset 0 0 0 2px var(--teal)}
+
+/* The menu of a line: the panel of the bar (.oz-pop) under its own button, and the sheet (.mp-sheet) where the tab bar is.
+   Without anchor positioning it opens in the middle. */
+.vd-menu{inset:0;height:max-content;min-width:290px;max-width:min(330px,calc(100vw - 24px));margin:auto}
+.vd-menu:not(:popover-open){display:none}
+@supports(top:anchor(bottom)){.vd-menu{position-anchor:auto;inset:auto;top:anchor(bottom);right:anchor(right);margin:4px 0;position-try-fallbacks:flip-block}}
+.vd-menu-title{display:grid;gap:1px;margin-bottom:4px;padding:8px 14px 10px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.3;color:var(--ink)}
+.vd-menu form{display:flex}
+.vd-menu-row{flex:1;width:100%;justify-content:flex-start;gap:12px;min-height:44px;padding:6px 14px;font-size:15px;text-align:left}
+.vd-menu-row .i{width:18px;height:18px;color:var(--grey)}
+.vd-menu small{font-size:13px;color:var(--grey)}
+@media(hover:hover){.vd-menu-row:hover{background:var(--plate)}}
+.vd-menu .vd-menu-move{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;margin:4px 0;padding:10px 14px 14px;border-block:1px solid var(--line)}
+.vd-menu .vd-menu-title+.vd-menu-move{margin-top:0;border-top:0}
+.vd-menu-move label{display:grid;gap:7px;margin:0;font-size:14px}
+.vd-menu-move input{height:44px;padding-block:0}
+.vd-menu-move .pill{min-height:44px;padding-inline:16px;border-radius:var(--r-pill);font-size:15px}
+@media(min-width:900px){.vd-menu>.mp-sheet-grip{display:none}}
+
+/* Quiet cards: what is good to know and what is done, folded. */
+.list.vd-quiet{padding-block:var(--s-2)}
+.vd-quiet>.oz-know{margin-top:0}
+.vd-quiet>.oz-know:first-child{border-top:0}
+.vd-next{display:flex;align-items:center;justify-content:flex-start;gap:16px;text-align:left;font-variant-numeric:tabular-nums}
+.vd-next>.i:first-child{width:24px;height:24px;color:var(--grey)}
+.vd-next>.i:last-child{width:17px;height:17px;margin-left:auto;color:var(--grey)}
+.vd-next .topic{display:grid;gap:2px}
+.vd-next b{font-size:16px}
+
+/* What a tick in the background did, with the way back. */
+.vd-toast-undo{display:contents}
+.vd-toast .inline{flex:none;min-height:44px;padding:0 6px;color:#fff;font-size:15px;text-decoration-color:#ffffff70;white-space:nowrap}
+
+@media(max-width:720px){
+ /* The title with its button, and the counts on a line of their own. */
+ #app>main>.heading:has(#vd-sum):not(#_){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px}
+ .heading:has(#vd-sum)>.title-stack{display:contents}
+ .heading:has(#vd-sum) h1{grid-area:2/1}
+ .heading:has(#vd-sum)>.pill{grid-area:2/2}
+ .heading:has(#vd-sum) small{grid-area:1/1/auto/-1}
+ .heading .oz-sum{grid-area:3/1/auto/-1}
+ .vd-add-line input{padding-inline:14px}
+ .vd-add-line .pill{padding-inline:15px}
+ .vd-add-fields{grid-template-columns:minmax(0,1fr)}
+ /* Rows: the word stands under the text; the whole row is the button. */
+ .vd-item:not(.is-calm){display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 12px;align-items:start;padding-block:12px}
+ .vd-item:not(.is-calm) .vd-go{grid-column:2;margin:0;justify-self:start;min-height:24px;padding:0;background:none;box-shadow:none}
+ .vd-item:not(.is-calm):hover .vd-go{color:inherit}
+ .vd-item.is-calm{gap:12px}
+ /* Lines: the day goes with the client, the note and the way out get the full width. */
+ .vd-line{grid-template-columns:36px minmax(0,1fr) auto;gap:0 10px}
+ .vd-line>:is(.vd-tick,.vd-check,.vd-mark,.vd-clock,.vd-act){align-self:start}
+ .vd-line>:is(.vd-mark,.vd-clock){margin-top:9px}
+ .vd-line>.vd-what{padding-block:10px 6px}
+ .vd-line>.vd-act{grid-column:3}
+ .vd-line>.vd-act.is-way{grid-area:3/2/auto/-1;justify-content:flex-start;margin-block:-10px -6px}
+ .vd-line .vd-go{margin:0}
+ .vd-line>.vd-note{margin-top:-4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .vd-fact,.vd-when{display:none}
+ .vd-when-in{display:inline}
+ /* The message over the full width, the way back under it. */
+ .vd-toast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+ .vd-toast>.toast-close{grid-area:1/2;align-self:start}
+ .vd-toast form{grid-area:2/1/auto/-1;justify-self:start;margin-top:-8px}
+ .vd-toast .inline{padding:0}
+}
+/* The narrowest phones, and a page zoomed in that far: the button under the counts, so the title stays one word. */
+@media(max-width:340px){.heading:has(#vd-sum)>.pill{grid-area:4/1/auto/-1;justify-self:start}}

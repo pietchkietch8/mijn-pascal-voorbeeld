@@ -1,0 +1,494 @@
+/* Mijn Pascal · shell. Loaded last (partials/head-assets), so where it repeats a selector of an earlier sheet it wins.
+   1 the page rhythm · 2 cards and stacks · 3 the glass chrome · 4 segments and the lens · 5 the app shell on phones and
+   tablets (below 900px): one-row bar with a large title that condenses into it, glass tab bar, Meer as a bottom sheet ·
+   6 motion states (motion.js) · 7 preferences and print. Tokens: basis.css :root. */
+
+/* ── 1 · Page rhythm ───────────────────────────────────────────────────────
+   main spaces its own blocks: --page-top above the first one, --rhythm between them, --rhythm-tight inside the page's
+   toolbar (title, sub-nav, filter chips). A block never sets its own outer margin; :not(#_) lifts this above the
+   one-off margins each page had (0 to 43 px), without !important. Fixed and absolute children (the toast) and closed
+   dialogs are not flex items, so they take no gap. Guest and error pages (main#entry) keep their own layout. A dialog
+   keeps its own margin: auto centres it on a desktop and puts the sheet at the bottom on a phone. */
+#app>main{display:flex;flex-direction:column;gap:var(--rhythm);padding-top:var(--page-top)}
+#app>main>:not(dialog):not(#_){margin-block:0}
+#app>main>.heading:not(#_){padding-block:0}
+#app>main>:is(.heading,noscript,.oz-subnav)+:is(.oz-subnav,.catalog-filters,.filters,.service-toolbar,.oz-pinned):not(#_),
+#app>main>.trail+:is(.oz-pinned,.heading):not(#_),
+#app>main>.oz-pinned+.heading:not(#_){margin-top:calc(var(--rhythm-tight) - var(--rhythm))}
+/* The trail is a quiet line above the title, not a block of its own. */
+#app>main>.trail{min-height:44px}
+/* Back (iOS): a page one level down names the page it came from, top left above the title (@section('back')), never a
+   pill where the page's own action belongs. 44 px tall; the title follows close under it. */
+#app>main>.mp-back{display:flex;justify-content:flex-start;align-self:stretch;min-height:44px;margin:0;padding:0;background:none;box-shadow:none}
+#app>main>.mp-back+.heading:not(#_){margin-top:calc(var(--s-1) - var(--rhythm))}
+#app>main>.trail+.mp-back:not(#_){margin-top:calc(var(--s-1) - var(--rhythm))}
+.mp-back>a:not(#_){flex:none;justify-content:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:-10px;padding:0 14px 0 8px;border-radius:var(--r-pill);font-size:16px;font-weight:var(--w-strong);color:var(--ink);transition:background-color var(--t-2) var(--ease-soft)}
+.mp-back>a .i{width:20px;height:20px}
+@media(hover:hover){.mp-back>a:hover{background:#ffffffa8}}
+/* On a phone one back arrow is enough: a page with its own back hides "Klanten" in Pascal's client bar (Klanten stays in the menu). */
+@media(max-width:720px){#app>main:has(>.mp-back)>.mp-trail:not(.mp-read)>.trail-back:not(#_){display:none}}
+/* Lists: the first row under a card title has no line above it; the title already separates it. */
+.list>.blockhead+:is(.line,.oz-item,a,div),.list>.blockhead+*>.line:first-child{border-top:0}
+/* A row of filter chips is part of the toolbar: no padding of its own, the gap places it. */
+#app>main>:is(.catalog-filters,.oz-subnav):not(#_){padding-block:0}
+
+/* ── 2 · Cards and stacks ────────────────────────────────────────────────── */
+/* One padding for every card and one gap between the cards of a column, a grid or a list of cards. */
+.list,.br-new{padding:var(--card-pad)}
+.duo,.pair,.oz-dossier,.oz-dossier-grid,.oz-main,.oz-side,.customer-dashboard,.oz-search-page,.oz-ctas,
+.projects,.requests,.agreements,.metrics,.ac-grid,.ac-column,.br-desk,.br-side,.br-updates,.sp-settings{gap:var(--rhythm)}
+.oz-welcome,.agreements,.metrics{margin-bottom:0}
+/* The grid's gap is the only space between its cards: a card beside another adds no margin of its own, so the cards of a
+   row share their top edge (the person page's Bedrijf koppelen started 20 px below Login, from .list+.list). */
+.ac-grid>*+*:not(#_){margin-top:0}
+/* Nested panels (a notice in a card, a pick, a checklist step) share one inner radius and padding. */
+:is(.oz-pick,.oz-checklist li,.mb-contact,.mb-bound,.rule-note,.review-msg){border-radius:var(--r-inner)}
+/* A card's title row: one gap to its content, also where a page had 4 px (Vandaag) or 6 px. */
+.list>.blockhead,.oz-todo .blockhead,.oz-open .blockhead,.oz-result-group .blockhead{margin-bottom:var(--head-gap)}
+/* ...and what follows the title row adds nothing to it (a dl had 26 px of its own, so Gegevens sat lower than Open). */
+.list>.blockhead+*:not(#_){margin-top:0}
+/* Card titles: one size per level. A page title is the h1; a card title is this, at every width. */
+.list>.blockhead h2,.oz-welcome h2{font-size:clamp(24px,1.95vw,30px);letter-spacing:-.045em;line-height:1.1}
+.blockhead{row-gap:var(--s-2)}
+
+/* The short column of two settles while the long one scrolls on (shell.js sets mp-settle and its top). */
+.mp-settle{position:sticky;top:var(--mp-settle-top,16px)}
+
+/* Notices (connection alerts, Moneybird, rule notes, form errors): the title, its explanation and its action each on
+   their own line, with air between them, and the card's title row a full --head-gap above. */
+.mp-alerts:not(#_){margin:0 0 var(--head-gap)}
+#app>main>.mp-alerts:not(#_){margin:0}
+.rule-note,.review-msg{padding:var(--s-4) var(--s-5);line-height:1.45}
+.flash-error{padding:var(--s-3) var(--s-4);border-radius:var(--r-control);line-height:1.4;text-wrap:balance}
+.mb-notice,.mb-stale{padding:var(--card-pad)}
+.list>.blockhead+:is(.rule-note,.mp-alerts,.flash-error,.mb-notice){margin-top:0}
+
+/* Separated runs ("a · b · c" as elements): a wrapped line never starts or ends with "·". Each item after the first draws
+   its dot in a gutter on its left; the run reaches one gutter left of its box and that strip is clipped, so the item that
+   starts a line loses its dot, and the one that ends a line has none to leave. Text joins bind the dot to both neighbours
+   instead (Format::keep). */
+:is(.mp-dots,.store-tags,.ac-bits):not(#_){--dot:16px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0;
+ margin-left:calc(-1 * var(--dot));clip-path:inset(-.6em -.6em -.6em var(--dot))}
+:is(.mp-dots,.store-tags,.ac-bits)>*{padding-left:var(--dot)}
+:is(.mp-dots,.store-tags,.ac-bits)>*+*::before{content:'·';content:'·'/'';display:inline-block;
+ width:var(--dot);margin-left:calc(-1 * var(--dot));text-align:center;font-weight:var(--w-text);color:#a3a4ab}
+:is(.store-tags li,.print-formats span,.ac-bits span):not(#_)::after{content:none}
+.print-formats>.mp-dots{flex:1 1 100%;row-gap:2px}
+.store-tags:not(#_){--dot:19px}
+
+/* Targets: 44 px where a finger lands. Dense rows (Gegevens, Kopieer on Facturen) keep their line: the link grows to 44 px
+   and a negative margin gives the extra height back, so only the hit area is larger. */
+.oz-facts dd .inline:not(#_){min-height:44px;margin-block:-6px}
+.kl-copy.inline:not(#_){min-height:44px;margin-block:-10px}
+.ws-task-actions .inline:not(#_),.sp-tabs button:not(#_),.trail :is(.trail-back,.switcher):not(#_){min-height:44px}
+@media(max-width:720px){.mp-move .circle:not(#_){width:44px;height:44px;min-height:44px}}
+
+/* Activiteit (signal cards, on /activiteit and in the dossier): one leading action, the others a compact row with Niet nu
+   and Afgehandeld at its end. */
+.act-actions .pill:not(#_){min-height:44px}
+.act-quiet .inline:not(#_){min-height:44px}
+.act-row{display:contents}
+@media(max-width:720px){
+ .act-card:not(#_){padding:var(--s-4)}
+ .act-actions:not(#_){gap:var(--s-2);margin-top:var(--s-4)}
+ .act-actions>form>.pill.primary:not(#_){flex:1 1 100%;min-height:48px;justify-content:center;font-size:15px}
+ .act-row:not(#_){display:flex;flex:1 1 100%;gap:var(--s-2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  margin-inline:calc(-1 * var(--s-4));padding:2px var(--s-4) 4px;scroll-padding-inline:var(--s-4)}
+ .act-row::-webkit-scrollbar{display:none}
+ .act-row form{display:contents}
+ .act-row .pill{flex:none}
+ .act-row .pill:not(#_){padding:0 12px;font-size:14px}
+ .act-quiet:not(#_){width:100%;margin:0;gap:var(--s-5);padding-inline:2px}
+}
+
+/* /uren and the timer: a field's label and its "Optioneel" share one line, so the fields of a row (Klant, Project,
+   Waaraan werk je?) have their labels on one height. */
+:is(.ur-clock-form,.ur-panel form,.ur-form)>label:not(.check-line){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:.4em;row-gap:7px}
+:is(.ur-clock-form,.ur-panel form,.ur-form)>label:not(.check-line)>:is(input,select,textarea){grid-column:1/-1}
+:is(.ur-clock-form,.ur-panel form,.ur-form)>label:not(.check-line)>small{justify-self:start;font-size:13px;color:var(--grey)}
+
+/* /uren: one calm toolbar. Week | Maand, the period between its arrows, then the jump to a month and the client filter
+   as 44 px controls on the same line, their labels for screen readers. Below 720px the two forms are a sheet behind
+   Filter (a popover: it opens without JavaScript too). The days without hours stay chips, as they were. */
+.ur-toolbar:not(#_){align-items:center;gap:var(--s-3) var(--s-5)}
+.ur-period:not(#_){gap:var(--s-3) var(--s-5)}
+.ur-tools-open,.ur-tools-head,.ur-tools>.mp-sheet-grip{display:none}
+.ur-tools[popover]{position:static;inset:auto;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:visible;background:none;color:inherit;
+ display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+.ur-tools :is(.ur-jump,.ur-filter):not(#_){align-items:center;gap:var(--s-2)}
+.ur-tools label:not(#_){min-width:0}
+.ur-tool-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ur-tools :is(input,select):not(#_){height:44px;padding-block:0;border-radius:var(--r-pill);padding-inline:16px}
+.ur-tools select:not(#_){padding-right:38px}
+.ur-tools .ur-jump input:not(#_){width:13em}
+.ur-tools .ur-filter select:not(#_){width:min(240px,26vw)}
+.ur-tools .pill:not(#_){min-height:44px}
+@media(max-width:720px){
+ .ur-toolbar:not(#_){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-3)}
+ .ur-period:not(#_){display:contents}
+ .ur-switch:not(#_){grid-column:1;grid-row:1;width:100%}
+ .ur-tools-open{display:inline-flex;grid-column:2;grid-row:1;min-height:48px;gap:8px;padding-inline:16px}
+ .ur-tools-open .oz-count{margin:0}
+ .ur-weeks:not(#_){grid-column:1/-1;grid-row:2}
+ .ur-tools[popover]:not(:popover-open){display:none}
+ .ur-tools[popover]:popover-open{position:fixed;inset:auto 8px var(--tabbar-gap,10px);width:auto;max-width:520px;max-height:min(82dvh,680px);margin:0 auto;padding:8px 16px 20px;overflow:auto;overscroll-behavior:contain;
+  flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:var(--s-4);color:var(--ink);border-radius:var(--r-sheet);background:var(--glass-sheet);
+  -webkit-backdrop-filter:blur(32px) saturate(165%) brightness(1.04);backdrop-filter:blur(32px) saturate(165%) brightness(1.04);box-shadow:var(--glass-rim),0 0 0 .5px #15181c1f,0 -10px 60px -20px #13152259}
+ .ur-tools[popover]::backdrop{background:var(--glass-veil)}
+ .ur-tools:popover-open>.mp-sheet-grip{display:block}
+ .ur-tools:popover-open>.ur-tools-head{display:flex}
+ .ur-tools:popover-open :is(.ur-jump,.ur-filter):not(#_){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s-2);width:100%}
+ .ur-tools:popover-open label:not(#_){display:flex;flex-direction:column;gap:7px}
+ .ur-tools:popover-open .ur-tool-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:15px}
+ .ur-tools:popover-open :is(input,select):not(#_){width:100%}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.ur-tools[popover]:popover-open{background:#f6f6f5;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Bedrijven en mailboxen. Mailboxen → Wie krijgt wat: the topics are one list, row against row (the form's own gap put
+   18 px under every row); the note and Opslaan keep their distance. "Alleen naar de mailbox" is a 44 px target on the
+   line of its topic; on a phone it stands under it, a step below "Gaat naar". */
+.mbx-routes form:not(#_){gap:0}
+.mbx-routes .mbx-note:not(#_){margin:var(--s-5) 0 0}
+.mbx-routes .actions:not(#_){margin-top:var(--s-5)}
+label.check-line.mbx-only:not(#_){min-height:44px;margin-block:-10px;padding-top:0;align-items:center}
+@media(max-width:720px){label.check-line.mbx-only:not(#_){margin-top:0}}
+/* Dossier → Verwante bedrijven: from the title row to the first line the same --head-gap as every card; a company with
+   its owner wraps as one piece, never "Vries / Vastgoed" over two lines. */
+.oz-related:not(#_){gap:var(--s-3)}
+.oz-related>.blockhead:not(#_){margin-bottom:calc(var(--head-gap) - var(--s-3))}
+.oz-related-item{display:inline-block;max-width:100%}
+.oz-related-item.km-run>.km-avatar:not(#_){margin-right:.15em}
+.oz-related-suggest:not(#_){gap:var(--s-3);margin-top:var(--s-1);padding-top:var(--s-4)}
+/* Koppel aan bestaande login: the actions a step below the form's own gap; on a phone the primary one full width and
+   first, Niet koppelen under it, as a sheet's actions. */
+.ac-offer .actions:not(#_){margin-top:var(--s-1)}
+@media(max-width:720px){
+ .ac-offer .actions:not(#_){display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--s-2)}
+ .ac-offer .actions>.pill{order:-1;width:100%;justify-content:center}
+}
+/* Klanten: the selection says which one is on (ink; the others step back to grey). On a phone one row that scrolls to
+   the card's edge, as the jump rows do. The group's name heads its companies with the same air as a card's rows. */
+.bh-scopes:has([aria-current]) .inline:not([aria-current]):not(#_){color:var(--grey)}
+.bh-scopes .inline[aria-current]:not(#_){color:var(--ink)}
+.oz-group-name:not(#_){margin:var(--s-5) 0 var(--s-1)}
+@media(max-width:720px){
+ .scope-links.bh-scopes:not(#_){margin-inline:calc(-1 * var(--card-pad));padding-inline:var(--card-pad);scroll-padding-inline:var(--card-pad);scrollbar-width:none}
+ .bh-scopes::-webkit-scrollbar{display:none}
+ /* Overzicht's welcome (a new client): its two actions one column of equal pills, not two widths stacked. */
+ .oz-welcome-actions:not(#_){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2)}
+ .oz-welcome-actions .pill:not(#_){justify-content:center}
+}
+/* Klantmerk. Dossier → Icoon and Huisstijl → Haal op van de website on the card tokens: the actions start where the text
+   starts (the one button sat at the card's right edge), the quiet links get air between them and a 44 px target, the
+   proposal's rows use the inner radius and padding of every nested panel. On a phone the actions are one column of
+   equal pills and each colour is a full row. */
+.km-card .km-row:not(#_){gap:var(--s-4)}
+.km-card .km-actions:not(#_),.km-proposal .km-actions:not(#_){gap:var(--s-2) var(--s-5);margin-top:var(--s-4);align-items:center}
+.km-proposal>.km-actions:not(#_){margin-top:var(--s-2)}
+.km-card .km-note:not(#_){margin-top:var(--s-3)}
+:is(.km-card,.km-proposal) .km-actions .inline:not(#_){min-height:44px}
+.km-proposal form>.pill:not(#_){align-self:flex-start}
+.km-proposal .km-lead:not(#_){margin-bottom:var(--s-4)}
+.km-items:not(#_){gap:var(--s-2)}
+.km-item:not(#_){padding:var(--s-3) var(--s-4);border-radius:var(--r-inner)}
+@media(max-width:720px){
+ .km-card .km-actions:not(#_){display:grid;grid-template-columns:minmax(0,1fr)}
+ .km-card .km-actions .pill{justify-content:center}
+ .km-card .km-actions .inline{justify-self:start}
+ .km-colour:not(#_){flex:1 1 100%}
+}
+/* A dialog that ends on a link (Wissel bedrijf → Je bedrijven): the link's 44 px target reaches into the padding, so the
+   space under its text is the dialog's padding, as at its sides. */
+.dialog-body>.inline:last-child:not(#_){margin-bottom:-10px}
+
+/* ── 3 · Glass chrome ──────────────────────────────────────────────────────
+   One material (basis.css --glass-*): only fixed chrome blurs. Cards in the page are opaque frost without a filter.
+   The blur is written out every time: Safari 18 skips a backdrop-filter that comes from a variable (WebKit bug 289149). */
+.bar{background:var(--glass-fill);-webkit-backdrop-filter:blur(21px) saturate(170%) brightness(1.06);backdrop-filter:blur(21px) saturate(170%) brightness(1.06);box-shadow:var(--glass-rim),var(--glass-lift)}
+.oz-pop,.ur-panel{background:var(--glass-sheet);-webkit-backdrop-filter:blur(32px) saturate(165%) brightness(1.04);backdrop-filter:blur(32px) saturate(165%) brightness(1.04);box-shadow:var(--glass-rim),0 0 0 .5px #15181c1f,0 24px 60px -24px #13152259,0 4px 12px -6px #1315221f}
+.oz-pop{border-radius:var(--r-inner);padding:6px}
+.oz-pop :is(a,button){border-radius:12px}
+dialog .dialog-body{background:var(--glass-sheet);-webkit-backdrop-filter:blur(32px) saturate(165%) brightness(1.04);backdrop-filter:blur(32px) saturate(165%) brightness(1.04);box-shadow:var(--glass-rim)}
+dialog{border-radius:var(--r-sheet)}
+/* The page behind a dialog: a veil with a light blur on the backdrop itself, instead of a filter over all of #app
+   (which repainted the whole page on every frame of the sheet on a phone). */
+html:has(dialog[open]) #app{filter:none}
+dialog::backdrop{background:var(--glass-veil);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+.toast{box-shadow:inset 0 1px 1px #ffffff40,0 18px 40px -16px #11111b80,0 2px 6px -2px #11111b33}
+
+/* ── 4 · Segments and the lens ─────────────────────────────────────────────
+   Sub-navs, filter chips and the tab bar mark the current item with a pill. motion.js puts one "lens" in the group and
+   glides it to the item you pick (class has-lens); without the script each current item keeps its own pill. */
+.mp-lens{position:absolute;z-index:0;top:0;left:0;width:0;height:0;border-radius:var(--r-pill);pointer-events:none;background:var(--graphite);box-shadow:var(--depth)}
+/* :where() keeps this at zero specificity: a group that is sticky or fixed (Aanbod's section bar, the tab bar) stays so;
+   only a static group becomes the lens's containing block. */
+:where(.has-lens){position:relative}
+.has-lens>:is(a,button,label){position:relative;z-index:1}
+.has-lens>[aria-current]:not(#_),.has-lens>.is-lensed:not(#_){background:transparent;box-shadow:none;color:var(--milk)}
+.has-lens>.is-unlensed:not(#_){color:var(--grey)}
+.has-lens>.is-unlensed:not(#_) .oz-count{color:var(--ink);background:#1a1b1d10}
+/* The sub-navs (Diensten, Instellingen) are one segmented control: a light track with the segments in
+   it, the current one an ink pill. The track is as wide as its segments; on a phone it scrolls sideways (overzicht.css). */
+#app>main>.oz-subnav:not(#_){align-self:flex-start;max-width:100%}
+.oz-subnav{display:flex;gap:2px;padding:3px;border-radius:var(--r-pill);background:#ffffff94;box-shadow:inset 0 0 0 .5px var(--glass-hairline),0 1px 2px #1213190a}
+.oz-subnav a{min-height:44px;padding:0 17px;color:var(--grey);background:transparent;box-shadow:none}
+@media(hover:hover){.oz-subnav a:not([aria-current]):hover{color:var(--ink);background:#ffffffb3}}
+.oz-subnav>.mp-lens,.bar nav>.mp-lens{background:var(--graphite);box-shadow:var(--depth)}
+.filters>.mp-lens{background:var(--graphite);box-shadow:var(--depth)}
+/* A ticket's Reactie / Interne notitie switch: the pill glides between the two. */
+.sp-tabs.has-lens>[aria-selected=true]:not(#_){background:transparent;box-shadow:none}
+.sp-tabs.has-lens>button{transition:color var(--t-2) var(--ease-soft)}
+/* Aanbod's section bar: the ink pill follows the section in view; the labels fade to white as it arrives. */
+.store-nav>.mp-lens{background:var(--ink);box-shadow:none}
+.store-nav.has-lens>a{transition:color var(--t-2) var(--ease-soft)}
+/* A segmented choice in a form (Gedaan / Inplannen, rates): the ink pill glides between the options. */
+.state-set>.mp-lens{background:var(--ink);box-shadow:var(--depth)}
+.state-set.has-lens input:checked+span:not(#_){background:transparent;box-shadow:none}
+.state-set.has-lens span{position:relative;z-index:1;transition:color var(--t-2) var(--ease-soft)}
+@media(max-width:900px){.oz-subnav{margin-inline:0;padding:3px}}
+@media(max-width:720px){
+ /* Two or three views share the track equally, as an iOS segmented control. */
+ #app>main>.oz-subnav:not(:has(>a:nth-of-type(4))):not(#_){align-self:stretch}
+ .oz-subnav:not(:has(>a:nth-of-type(4)))>a{flex:1 1 0;justify-content:center}
+ /* Four or more never fit a segmented control: one row of chips from edge to edge that scrolls sideways, fading out at
+    the right so the next one shows there is more (shell.js brings the current one into view). The facts after a label
+    (12 u over, 4 jan.) stay on Je diensten itself; here only a count that asks for action. */
+ #app>main>.oz-subnav:has(>a:nth-of-type(4)):not(#_){align-self:stretch;max-width:none;margin-inline:calc(-1 * var(--gutter));padding:3px var(--gutter);gap:8px;
+  border-radius:0;background:none;box-shadow:none;scroll-padding-inline:var(--gutter);
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+ .oz-subnav:has(>a:nth-of-type(4))>a:not([aria-current]):not(#_){background:#ffffffa8;box-shadow:inset 0 0 0 .5px var(--glass-hairline),0 1px 2px #1213190a;color:var(--ink)}
+ .oz-subnav:has(>a:nth-of-type(4))>a:last-of-type{margin-right:28px}
+ .oz-subnav a .kl-navnote:not(.is-action):not(#_){display:none}
+ /* One header action sits at the end of the title row, compact and secondary (glass): the page's one ink button lives in
+    the content, where the task is. Headers with more than one action keep their own rules below. */
+ #app>main>.heading:not(:has(#vd-sum)):has(>.title-stack+.pill:last-child):not(#_){flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:var(--s-3) var(--s-3)}
+ /* The button sits next to a title that fits on one line; otherwise it gets a line of its own. A word is never cut in two. */
+ #app>main>.heading:not(:has(#vd-sum)):has(>.title-stack+.pill:last-child)>.title-stack:not(#_){display:flex;flex-direction:column;flex:1 1 auto;min-width:auto}
+ #app>main>.heading:not(:has(#vd-sum)):has(>.title-stack+.pill:last-child) h1{overflow-wrap:break-word}
+ #app>main>.heading>.title-stack+.pill:last-child:not(#_){min-height:44px;padding:0 16px;gap:8px;font-size:15px;color:var(--ink);background:var(--glass);box-shadow:var(--edge),var(--depth)}
+ #app>main>.heading>.title-stack+.pill:last-child .i{width:18px;height:18px}
+}
+/* One focus ring colour everywhere (there were four). Offsets stay as each place set them. */
+:is(a,button,input,textarea,select,summary):focus-visible:not(#_),.state-set input:focus-visible+span:not(#_){outline-color:var(--focus)}
+/* Phones and tablets with the tab bar: a client's footer only repeated who is signed in (Meer says it). What stays are the links
+   to what Pascal wrote and to the privacy statement, once there are any. */
+@media(max-width:899px){#app.mp-app-tabs>footer.mp-foot-client:not(:has(a)),#app.mp-app-tabs>footer.mp-foot-client>span{display:none}}
+/* Tap targets: filter chips and the small text actions in a card title are 44 px everywhere (were 40 and 32). */
+.filters a:not(#_){min-height:44px}
+.blockhead .inline:not(#_){min-height:44px}
+
+/* Filter chips (Tickets, Aanvragen): each chip its own glass pill. With motion.js the ink pill of the current
+   chip glides over the row to the chip you pick, above the chips it passes and under the one it lands on. */
+.order-filters.has-lens{isolation:isolate}
+.order-filters.has-lens>.mp-lens{z-index:2;background:var(--ink);box-shadow:var(--depth)}
+.order-filters.has-lens>:is([aria-current],.is-lensed){z-index:3}
+.order-filters.has-lens>[aria-current].is-unlensed:not(#_){z-index:1;color:var(--ink);background:var(--glass);box-shadow:var(--edge),var(--depth)}
+.order-filters.has-lens>:is([aria-current],.is-lensed) span{color:inherit}
+/* On a phone the chips are one row that scrolls sideways under the page edge, as in an iOS app (not a grid of two). */
+@media(max-width:720px){
+ .order-filters:not(#_){display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  margin-inline:calc(-1 * var(--gutter));padding:2px var(--gutter) 6px;scroll-padding-inline:var(--gutter)}
+ .order-filters::-webkit-scrollbar{display:none}
+ .order-filters:not(#_) a.pill{flex:none;justify-content:center;gap:8px;padding-inline:15px}
+}
+
+/* Filter chips: a count of 0 is noise; the chip stays (it is a way to that filter) but steps back. */
+.catalog-filters .pill:not([aria-current]).is-zero{color:var(--quiet);background:transparent;box-shadow:inset 0 0 0 1px var(--glass-hairline)}
+.catalog-filters .pill.is-zero>span{display:none}
+
+/* ── 5 · The app shell: phones and tablets ─────────────────────────────────
+   Below 900px: the bar is one floating glass row (the logo, the page title once the large title has scrolled under it,
+   the timer and Zoeken); the sections are a glass tab bar at the bottom; Meer, the account and Uitloggen are a bottom
+   sheet. All of it is plain links, forms and a popover, so it works without JavaScript. Desktop: none of this shows. */
+.mp-tabbar,.mp-bar-title,.mp-logo-mark{display:none}
+.mp-sheet:not(:popover-open){display:none}
+/* Safari 16 (an iPhone 8 or X never gets a newer one) has no popovers: it drops the line above, and the sheet would lie open
+   over every page. The same panels and buttons, opened with a class (shell.js). The filter of Uren simply stays in the page. */
+@supports not selector(:popover-open){
+ [popover]:not(.is-open,.ur-tools){display:none}
+ [popover].is-open{z-index:13}
+}
+@media(max-width:899px){
+ #app.mp-app-tabs{--tabbar-h:64px;--tabbar-gap:max(10px,env(safe-area-inset-bottom,0px));padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:calc(var(--tabbar-h) + var(--tabbar-gap) + 20px)}
+ html:has(#app.mp-app-tabs){scroll-padding-bottom:calc(var(--tabbar-h) + 28px)}
+
+ /* The bar: one row, floating, the same capsule as the studio site's phone header. */
+ #app.mp-app-tabs>.bar{top:calc(env(safe-area-inset-top,0px) + 8px);width:calc(100% - 16px);min-height:56px;margin-inline:auto;padding:6px 6px 6px 14px;border-radius:28px;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;column-gap:8px;row-gap:4px}
+ #app.mp-app-tabs>.bar>:is(.logo,.oz-brand,.mp-context){grid-area:1/1;justify-self:start;min-width:0}
+ #app.mp-app-tabs>.bar>.mp-bar-title{grid-area:1/2}
+ #app.mp-app-tabs>.bar>#exit{grid-area:1/3;justify-self:end;gap:2px}
+ #app.mp-app-tabs>.bar>nav:not(#_){display:none}
+ /* What moved to the tab bar and its sheet: Pascal's nav and Meer, the Beheer sheet, the account button, Account and Uitloggen. */
+ #app.mp-app-tabs>.bar :is(.oz-avatar,.oz-menu,.oz-account,form[data-logout]){display:none}
+ /* The dossier keeps the client's tabs in the bar, on a second row that scrolls sideways. */
+ #app.mp-app-tabs>.bar.oz-dossier-bar{border-radius:26px;padding-bottom:6px}
+ #app.mp-app-tabs>.bar.oz-dossier-bar>nav.mp-dossier-links:not(#_){display:flex;grid-area:2/1/3/4;justify-content:flex-start;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -6px -6px -14px;padding:2px 6px 6px 10px;overscroll-behavior-x:contain}
+ #app.mp-app-tabs>.bar.oz-dossier-bar>nav.mp-dossier-links::-webkit-scrollbar{display:none}
+ #app.mp-app-tabs>.bar.oz-dossier-bar>nav.mp-dossier-links a{flex:none;min-height:44px;padding-inline:14px;font-size:14px}
+
+ /* Logo: the lockup at rest; the mark once the title sits in the bar, so the title has the room. */
+ #app.mp-app-tabs>.bar .logo{position:relative;font-size:24px}
+ #app.mp-app-tabs>.bar .mp-logo-mark{display:grid;place-items:center;position:absolute;left:-2px;top:50%;width:30px;height:30px;margin-top:-15px;opacity:0;transition:opacity var(--t-2) var(--ease-soft)}
+ #app.mp-app-tabs>.bar .mp-logo-mark svg{width:26px;height:26px}
+ #app.mp-app-tabs>.bar .pascal-lockup{transition:opacity var(--t-2) var(--ease-soft)}
+ #app.mp-app-tabs>.bar.mp-titled .pascal-lockup{opacity:0}
+ #app.mp-app-tabs>.bar.mp-titled .mp-logo-mark{opacity:1}
+ #app.mp-app-tabs>.bar .mp-bar-title{display:block;justify-self:center;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:16px;font-weight:var(--w-strong);letter-spacing:-.025em;
+  opacity:0;transform:translateY(6px);transition:opacity var(--t-2) var(--ease-soft),transform var(--t-2) var(--ease-out);pointer-events:none}
+ #app.mp-app-tabs>.bar.mp-titled .mp-bar-title{opacity:1;transform:none}
+ /* Zoeken: an icon in the bar, a 44 px target. */
+ #app.mp-app-tabs>.bar .oz-search-button{min-width:44px;padding:0;border-radius:var(--r-pill)}
+ #app.mp-app-tabs>.bar .oz-search-label,#app.mp-app-tabs>.bar .oz-kbd{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+ /* The tab bar: a glass capsule above the home indicator. */
+ #app .mp-tabbar{position:fixed;z-index:12;display:flex;align-items:stretch;gap:2px;
+  left:max(10px,calc(50% - 250px));right:max(10px,calc(50% - 250px));bottom:var(--tabbar-gap);height:var(--tabbar-h);padding:6px;border-radius:var(--r-pill);
+  background:var(--glass-fill);-webkit-backdrop-filter:blur(21px) saturate(170%) brightness(1.06);backdrop-filter:blur(21px) saturate(170%) brightness(1.06);
+  box-shadow:var(--glass-rim),var(--glass-lift),0 10px 34px -12px #1517223d}
+ #app .mp-tabbar>.mp-tab{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:0 2px;border-radius:var(--r-pill);font-size:11px;font-weight:var(--w-strong);letter-spacing:-.01em;line-height:1.1;color:var(--grey);background:none;box-shadow:none}
+ #app .mp-tabbar>.mp-tab:is([aria-current],.is-current){color:var(--ink);background:#ffffffc2;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px #15181c14,0 2px 6px -2px #1213191f}
+ #app .mp-tabbar.has-lens>.mp-tab:not(#_){background:none;box-shadow:none}
+ #app .mp-tabbar .mp-tab-lens{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:var(--r-pill);opacity:0;pointer-events:none;
+  background:#ffffffc2;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px #15181c14,0 2px 6px -2px #1213191f}
+ #app .mp-tabbar.has-lens .mp-tab-lens{opacity:1}
+ #app .mp-tabbar>.mp-tab.is-lensed:not(#_){color:var(--ink)}
+ #app .mp-tabbar>.mp-tab.is-unlensed:not(#_){color:var(--grey)}
+ .mp-tab-icon{position:relative;display:grid;place-items:center;width:30px;height:26px}
+ .mp-tab-icon>.i{width:24px;height:24px;stroke-width:1.6}
+ .mp-tab-label{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .mp-tab-badge{position:absolute;top:-4px;left:calc(50% + 5px);display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  font-size:11px;font-weight:var(--w-strong);letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums;color:#fff;background:var(--clay);box-shadow:0 0 0 2px #f7f8fb}
+ .mp-tab-badge.is-dot{top:1px;left:calc(50% + 9px);min-width:0;width:8px;height:8px;padding:0}
+ @media(hover:hover){#app .mp-tabbar>.mp-tab:not([aria-current],.is-current):hover{color:var(--ink)}}
+
+ /* Meer: a bottom sheet (a popover, so the browser opens and light-dismisses it), inset-grouped rows as on iOS. */
+ .mp-sheet{position:fixed;inset:auto 8px var(--tabbar-gap,10px);width:auto;max-width:520px;height:auto;max-height:min(82dvh,680px);margin:0 auto;padding:8px 16px 16px;border:0;overflow:auto;overscroll-behavior:contain;
+  color:var(--ink);border-radius:var(--r-sheet);background:var(--glass-sheet);-webkit-backdrop-filter:blur(32px) saturate(165%) brightness(1.04);backdrop-filter:blur(32px) saturate(165%) brightness(1.04);
+  box-shadow:var(--glass-rim),0 0 0 .5px #15181c1f,0 -10px 60px -20px #13152259}
+ .mp-sheet::backdrop{background:var(--glass-veil)}
+ .mp-sheet.is-open{box-shadow:var(--glass-rim),0 0 0 .5px #15181c1f,0 0 0 100vmax var(--glass-veil)}
+ .mp-sheet-grip{width:38px;height:5px;margin:0 auto 6px;border-radius:3px;background:#1a1b1d2e}
+ .mp-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px}
+ .mp-sheet-head h2{font-size:26px;letter-spacing:-.045em}
+ .mp-sheet-head .circle{background:#ffffffb3;box-shadow:inset 0 0 0 .5px #15181c1a}
+ .mp-sheet-list{margin:0;padding:0;list-style:none;border-radius:var(--r-inner);background:#ffffffa6;box-shadow:inset 0 0 0 .5px #15181c14;overflow:hidden}
+ .mp-sheet-list+.mp-sheet-who{margin-top:18px}
+ .mp-sheet-list li+li{box-shadow:inset 56px 1px 0 -1px #0000,inset 0 1px 0 #1a1b1d14}
+ .mp-sheet-list li{display:flex}
+ .mp-sheet-list form{display:flex;flex:1;gap:0}
+ .mp-sheet-list :is(a,button){flex:1;justify-content:flex-start;gap:14px;min-height:54px;padding:0 14px 0 12px;font-size:16px;text-align:left;color:var(--ink);border-radius:0}
+ .mp-sheet-list :is(a,button) .topic b{font-weight:var(--w-strong);font-size:16px}
+ .mp-sheet-list :is(a,button)>.i{width:16px;color:var(--quiet)}
+ .mp-sheet-list [aria-current]{background:#ffffffd9}
+ .mp-sheet-list [aria-current] .topic b{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+ .mp-sheet-list .oz-count{margin:0}
+ .mp-sheet-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:9px;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 .5px #15181c1f,0 1px 2px #1213190f}
+ .mp-sheet-icon .i{width:19px;height:19px}
+ .mp-sheet-who{margin:0 0 8px;padding:0 4px;font-size:13px;color:var(--grey)}
+ .mp-sheet-who b{color:var(--ink)}
+ @media(hover:hover){.mp-sheet-list :is(a,button):not([aria-current]):hover{background:#ffffffd9}}
+
+ /* The toast and the screen-reader signal sit above the tab bar. */
+ #app.mp-app-tabs .toast{bottom:calc(var(--tabbar-h) + var(--tabbar-gap) + 12px)}
+ #app.mp-app-tabs #signal{bottom:calc(var(--tabbar-h) + var(--tabbar-gap) + 12px)}
+ /* The footer is a quiet line above the tab bar. */
+ #app.mp-app-tabs>footer{margin-top:var(--s-8);padding-block:var(--s-5) 0}
+}
+/* Phones held sideways: a lower tab bar with the label beside the icon, and the bar scrolls away (portaal.css). */
+@media(max-width:899px) and (max-height:500px){
+ #app.mp-app-tabs{--tabbar-h:50px}
+ #app .mp-tabbar>.mp-tab{flex-direction:row;gap:6px;font-size:12px}
+ .mp-tab-icon{width:24px;height:22px}
+ .mp-tab-icon>.i{width:21px;height:21px}
+ /* The label stands next to the icon here: the count sits at the other side, so it covers no letter. */
+ .mp-tab-badge{left:auto;right:calc(50% + 3px)}
+ .mp-tab-badge.is-dot{top:-1px;left:calc(50% + 4px);right:auto}
+}
+
+/* Phones: the page title is the large title (iOS), the actions under it share one row. */
+@media(max-width:720px){
+ #app.mp-app-tabs>main>.heading{gap:var(--s-4)}
+ /* Three or more actions (the dossier): tiles of equal width, icon above the label, the primary one first. */
+ .heading .oz-quick:has(>.pill~.pill~.pill){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-2);width:100%}
+ .heading .oz-quick:has(>.pill~.pill~.pill)>.pill{flex-direction:column;gap:6px;min-height:68px;padding:10px 6px;border-radius:var(--r-inner);font-size:12.5px;line-height:1.15;text-align:center;white-space:normal}
+ .heading .oz-quick:has(>.pill~.pill~.pill)>.pill .i{width:20px;height:20px}
+ .heading .oz-quick>.pill.primary{order:-1}
+ .heading :is(.oz-quick,.ur-actions):not(:has(>.pill~.pill~.pill)):not(#_){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--s-2);width:100%}
+ .heading :is(.oz-quick,.ur-actions):not(:has(>.pill~.pill~.pill))>.pill{padding-inline:12px;font-size:15px}
+ .heading .ur-actions>.pill.primary{order:-1}
+ /* Toegang: Uitnodigen and Koppel aan bestaande login are too long to share a row; one column, Uitnodigen first. */
+ .heading .mp-invite-actions:has(>.pill~.pill):not(#_){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2);width:100%}
+ .heading .mp-invite-actions>.pill{justify-content:center}
+ .heading .mp-invite-actions>.pill.primary{order:-1}
+ /* The trail on a phone: back to Klanten and Bekijk als klant, both 44 px. On the dossier's own page the client's name
+    is the large title right under it, so the trail does not say it a second time. */
+ .trail :is(.trail-back,.switcher){min-height:44px}
+ .mp-trail.mp-trail-same>span{display:none}
+}
+
+/* ── 6 · Motion states (motion.js sets html.mp-motion when motion is allowed) ── */
+/* Before the first paint (motion-boot.js): the blocks of the page wait a few pixels low; motion.js lets them rise. */
+html.mp-enter #app>main>:not(dialog){transform:translateY(12px)}
+/* The CSS entrances of basis.css stand down: the page rises once, from motion.js. */
+html.mp-motion :is(.welcome,.duo,.wide,.single,.pair,.aside){animation:none}
+html.mp-motion dialog[open]{animation:none}
+html.mp-motion dialog.mp-closing::backdrop{opacity:0;transition:opacity .2s var(--ease-soft)}
+dialog[open]::backdrop{animation:mp-veil var(--t-2) var(--ease-soft)}
+@keyframes mp-veil{from{opacity:0}}
+/* A ghost: the picture of a popover or sheet that just closed, while it fades out (motion.js). Never interactive. */
+.mp-ghost{position:fixed!important;margin:0!important;z-index:2147483000;pointer-events:none!important}
+
+/* ── 7 · Preferences and print ──────────────────────────────────────────── */
+@media(prefers-reduced-motion:reduce){
+ #app.mp-app-tabs>.bar :is(.mp-bar-title,.pascal-lockup,.mp-logo-mark){transition:none}
+ #app.mp-app-tabs>.bar .mp-bar-title{transform:none}
+ dialog[open]::backdrop{animation:none}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ .bar,.oz-pop,.ur-panel,dialog .dialog-body,.mp-sheet,#app .mp-tabbar{background:#f6f6f5;-webkit-backdrop-filter:none;backdrop-filter:none}
+ dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+ .mp-sheet-list{background:#fff}
+}
+@media(forced-colors:active){
+ #app .mp-tabbar,.mp-sheet{border:1px solid CanvasText}
+ #app .mp-tabbar>.mp-tab:is([aria-current],.is-current){outline:2px solid Highlight;outline-offset:-4px}
+ .mp-lens,.mp-tab-lens{display:none}
+ .has-lens>[aria-current]:not(#_){color:inherit}
+}
+@media print{
+ .mp-tabbar,.mp-sheet,.mp-ghost{display:none!important}
+ #app.mp-app-tabs{padding-bottom:0}
+ #app>main{display:block}
+}
+
+/* Nieuw verzoek in the bar: a small dark pill next to Account; on phones and tablets a round + (the compose button). */
+#exit>.oz-ask:not(#_){position:relative;min-height:40px;gap:6px;padding:0 16px 0 12px;font-size:14px;white-space:nowrap}
+#exit>.oz-ask .i{width:18px;height:18px}
+/* Narrow desktops (900-1199 px): the label would run under the last menu item (Tickets), so it is the round + here too, and
+   the menu centres in the room the logo and the right-hand group leave instead of in the middle of the bar. */
+@media(min-width:900px) and (max-width:1199px){
+ .bar:has(#exit>.oz-ask){grid-template-columns:auto minmax(0,1fr) auto}
+ .bar:has(#exit>.oz-ask)>nav{justify-self:center}
+ #exit>.oz-ask:not(#_){width:40px;padding:0;justify-content:center;border-radius:50%}
+ #exit>.oz-ask .oz-ask-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* From 1200 px the label is there: the group on the right always gets its own width, so the menu moves over a little instead
+   of running under it. */
+@media(min-width:1200px){
+ .bar:not(.mp-multi,.oz-dossier-bar,.oz-preview):has(#exit>.oz-ask){grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
+}
+/* With several companies the bar also holds the switch: the round + comes sooner, and the name of the company shortens with
+   an ellipsis before anything runs under the menu. */
+@media(min-width:900px) and (max-width:1299px){
+ .bar.mp-multi:has(#exit>.oz-ask){grid-template-columns:minmax(0,auto) minmax(min-content,1fr) auto}
+ .bar.mp-multi:has(#exit>.oz-ask)>nav{justify-self:center}
+ .bar.mp-multi>#exit>.oz-ask:not(#_){width:40px;padding:0;justify-content:center;border-radius:50%}
+ .bar.mp-multi>#exit>.oz-ask .oz-ask-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:899px){
+ #app.mp-app-tabs>.bar #exit>.oz-ask:not(#_){width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}
+ #app.mp-app-tabs>.bar #exit>.oz-ask .i{width:20px;height:20px}
+ #app.mp-app-tabs>.bar #exit>.oz-ask .oz-ask-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

@@ -1,0 +1,289 @@
+/* Communicatie (cm-) · what the pages of this part share. Tokens, tones and the plain form styles come from basis.css; the page
+   rhythm from shell.css. Loaded only here (partials/head-assets). Each group of pages adds its own file:
+   communicatie-editor, -ontvangers, -automatisch, -sjablonen and -versturen. No inline styles anywhere: the CSP refuses them. */
+
+/* ── 1 · Page: one or two columns ─────────────────────────────────────────── */
+.cm-desk{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:var(--rhythm);align-items:start}
+.cm-main,.cm-side{display:flex;flex-direction:column;gap:var(--rhythm);min-width:0}
+/* The gap is the only space between the cards of a column (portaal.css gives .list+.list 20 px of its own). */
+:is(.cm-main,.cm-side)>*+*:not(#_){margin-top:0}
+@media(min-width:981px){.cm-side.is-sticky{position:sticky;top:calc(var(--oz-bar-bottom,84px) + 16px)}}
+.cm-actions{display:flex;flex-wrap:wrap;gap:var(--s-2);justify-content:flex-end}
+.cm-lead{max-width:62ch;margin-top:var(--s-2);font-size:17px}
+/* A card on this part: the list card with its content in a column. */
+.cm-card{display:flex;flex-direction:column;align-items:stretch;gap:var(--s-4);padding:var(--card-pad);min-width:0;overflow-wrap:anywhere}
+.cm-card>h2,.cm-card>.blockhead h2{font-size:clamp(22px,1.7vw,27px);letter-spacing:-.045em;line-height:1.12}
+/* A title row is as high as the link in it, so titles beside each other share a line, with or without a link. */
+.cm-card>.blockhead:not(#_){min-height:44px;margin-block:-6px}
+/* A row brings its own air: the first and the last one do not add it to that of the card. */
+.cm-card>.blockhead+.cm-rows:not(#_){margin-top:-6px}
+.cm-card>.cm-rows:last-child{margin-bottom:-14px}
+.cm-card p{font-size:16px}
+.cm-card h3{margin:0;font-size:16px;font-weight:var(--w-strong);letter-spacing:-.02em}
+.cm-card>.inline{align-self:flex-start}
+.cm-quiet{font-size:14px;color:var(--grey);line-height:1.45}
+
+/* ── 2 · Steps of one message: Inhoud, Ontvangers, Versturen ──────────────── */
+.cm-steps{display:flex;gap:2px;padding:4px;border-radius:var(--r-pill);background:#ffffff94;box-shadow:inset 0 0 0 .5px var(--glass-hairline),0 1px 2px #1213190a;align-self:flex-start;max-width:100%}
+.cm-steps :is(a,.cm-step){display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 8px;border-radius:var(--r-pill);font-size:15px;color:var(--grey);white-space:nowrap}
+.cm-step-no{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;font-size:14px;font-weight:var(--w-strong);font-variant-numeric:tabular-nums;color:var(--ink);background:#1a1b1d10}
+.cm-step-no .i{width:15px;height:15px;stroke-width:2.2}
+.cm-steps .is-ready .cm-step-no{color:#1d563d;background:#e5efdf}
+.cm-steps .is-open .cm-step-no{color:var(--clay);background:var(--warm)}
+.cm-steps :is(a,span.cm-step)[aria-current]{color:var(--milk);background:var(--graphite);box-shadow:var(--depth)}
+.cm-steps [aria-current] .cm-step-no{color:var(--ink);background:var(--milk)}
+.cm-steps.has-lens>[aria-current]:not(#_){background:transparent}
+@media(max-width:720px){
+ .cm-steps{align-self:stretch}
+ .cm-steps :is(a,.cm-step){flex:1 1 auto;justify-content:center;gap:7px;padding:0 10px 0 7px;font-size:14px}
+ .cm-step-no{width:24px;height:24px;font-size:13px}
+}
+@media(max-width:374px){.cm-steps :is(a,.cm-step){padding-inline:6px}.cm-steps :not([aria-current])>.cm-step-no{display:none}}
+
+/* ── 3 · Lists: one row, one destination ──────────────────────────────────── */
+.cm-rows{list-style:none;margin:0;padding:0}
+.cm-rows>li+li{border-top:1px solid var(--line)}
+.cm-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto 18px;align-items:center;gap:4px 18px;width:100%;min-height:78px;padding:14px 0;text-align:left;font-variant-numeric:tabular-nums}
+.cm-row .topic b{font-size:clamp(16px,1.1vw,18px);line-height:1.3}
+.cm-row .topic small{margin-top:3px;font-size:14px}
+.cm-whole{white-space:nowrap}
+.cm-row>.i{width:17px;height:17px;color:var(--grey)}
+.cm-row .cm-when{font-size:14px;color:var(--grey);text-align:right;line-height:1.35}
+.cm-when small{margin-top:2px;font-size:13px;color:var(--quiet)}
+.cm-row .l-status{justify-self:end}
+@media(max-width:720px){
+ .cm-row{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;min-height:0;padding:16px 0}
+ .cm-row .topic{grid-column:2/-1}
+ .cm-row .cm-when{grid-column:2;text-align:left}
+ .cm-row .l-status{grid-column:3;font-size:13px;padding:5px 10px}
+ .cm-row>.i{display:none}
+ .cm-row>.cm-icon{align-self:start;grid-row:1/3}
+}
+/* Beside the main list: a name with one line under it. */
+.is-compact .cm-row{grid-template-columns:minmax(0,1fr) auto;min-height:64px;padding:11px 0}
+.is-compact .cm-row .topic{grid-column:1}
+.is-compact .cm-row .topic b{font-size:16px}
+.is-compact .cm-row .topic small{font-size:14px}
+.is-compact .cm-row :is(.l-status,.cm-chip){grid-column:2;grid-row:1}
+.is-compact .cm-row>.i{display:block}
+.cm-rows form{display:flex}
+/* A day as a small calendar leaf, for lists in order of time (components/cm-day). */
+.cm-day{display:grid;justify-items:center;align-content:center;flex:none;width:48px;min-height:52px;padding:5px 2px 6px;border-radius:var(--r-control);background:var(--tint);box-shadow:inset 0 0 0 1px #183f4212;line-height:1;font-variant-numeric:tabular-nums}
+.cm-day b{font-size:20px;font-weight:var(--w-strong);letter-spacing:-.03em;color:var(--teal)}
+.cm-day small{margin-top:4px;font-size:13px;color:var(--grey)}
+.cm-day span{margin-top:4px;font-size:12px;color:var(--quiet)}
+@media(max-width:720px){.cm-row>.cm-day{align-self:start;grid-row:1/3}}
+/* The kind of thing a row or a card is: always the same quiet tile, so colour keeps meaning state. */
+.cm-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:var(--r-control);color:var(--teal);background:var(--tint);box-shadow:inset 0 0 0 1px #183f4212}
+.cm-icon .i{width:21px;height:21px}
+.cm-icon.is-small{width:34px;height:34px;border-radius:11px}
+.cm-icon.is-small .i{width:17px;height:17px}
+@media(max-width:720px){.cm-row>.cm-icon{width:38px;height:38px;border-radius:12px}}
+/* Where a message goes: mail, Mijn Pascal or both, as two small signs with words for a screen reader. */
+.cm-ways{display:inline-flex;align-items:center;gap:6px;color:var(--grey)}
+.cm-ways .i{width:16px;height:16px}
+/* Figures in a card: value above its words. Only what was really counted. */
+.cm-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:var(--s-4) var(--s-5);margin:0}
+.cm-figures>div,.cm-figures>div:last-child{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;min-width:0;padding:0;border:0}
+.cm-figures dt{font-size:14px;color:var(--grey);line-height:1.35}
+.cm-figures dd{font-size:clamp(28px,2.4vw,38px);font-weight:var(--w-display);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.cm-figures dd small{display:inline;font-size:14px;font-weight:var(--w-text);letter-spacing:-.01em}
+/* Label and value under each other, for what is set. */
+.cm-facts{margin:0}
+.cm-facts>div{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.cm-facts>div:first-child{border-top:0;padding-top:0}
+.cm-facts>div:last-child{border-bottom:0;padding-bottom:0}
+.cm-facts dt{font-size:14px;color:var(--grey)}
+.cm-facts dd{font-size:15px;overflow-wrap:anywhere}
+
+/* ── 4 · Choices: a card you pick (radio or checkbox), and a switch ───────── */
+.cm-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--s-3);border:0;margin:0;padding:0;min-width:0}
+/* A legend only for a screen reader stays out of this: as wide as the page and out of sight it would make the page scroll sideways. */
+:is(.cm-choices,.cm-set)>legend:not(.sr-only){float:left;width:100%;margin-bottom:var(--s-3);padding:0;font-size:17px;font-weight:var(--w-strong);letter-spacing:-.02em}
+.cm-choices>legend:not(.sr-only){grid-column:1/-1}
+label.cm-choice{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:3px 12px;padding:16px;border-radius:var(--r-inner);background:#ffffff8c;box-shadow:inset 0 0 0 1px #1a1b1d14;font-size:16px;cursor:pointer;transition:box-shadow var(--t-1) var(--ease-soft),background-color var(--t-1) var(--ease-soft)}
+.cm-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.cm-choice .cm-icon{grid-row:1/3}
+.cm-choice b{align-self:end;line-height:1.3}
+.cm-choice small{font-size:14px;line-height:1.4}
+.cm-choice>:is(b,small):only-of-type{align-self:center}
+.cm-choice:has(input:checked){background:var(--milk);box-shadow:inset 0 0 0 2px var(--ink)}
+.cm-choice:has(input:checked) .cm-icon{color:var(--milk);background:var(--graphite);box-shadow:none}
+.cm-choice:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.cm-choice:has(input:disabled){opacity:.5;cursor:not-allowed}
+@media(hover:hover){.cm-choice:not(:has(input:checked,input:disabled)):hover{background:#ffffffd9;box-shadow:inset 0 0 0 1px #1a1b1d33}}
+label.cm-switch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 18px;min-height:44px;font-size:16px;cursor:pointer}
+.cm-switch small{grid-column:1;font-size:14px}
+.cm-switch input[type=checkbox]{appearance:none;-webkit-appearance:none;grid-column:2;grid-row:1/3;position:relative;width:50px;height:30px;margin:0;padding:0;border:0;border-radius:var(--r-pill);background:#c9cac8;box-shadow:inset 0 1px 2px #1a1b1d1f;cursor:pointer;transition:background-color var(--t-2) var(--ease-soft)}
+.cm-switch input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--milk);box-shadow:0 2px 5px -1px #1a1b1d59;transition:transform var(--t-2) var(--ease-spring)}
+.cm-switch input:checked{background:#2f6b4f}
+.cm-switch input:checked::after{transform:translateX(20px)}
+.cm-switch input:disabled{opacity:.5;cursor:not-allowed}
+
+/* ── 5 · Fields ───────────────────────────────────────────────────────────── */
+.cm-form{display:flex;flex-direction:column;gap:var(--s-5)}
+.cm-set{display:flex;flex-direction:column;gap:var(--s-3);border:0;margin:0;padding:0;min-width:0}
+.cm-set+.cm-set{padding-top:var(--s-5);border-top:1px solid var(--line)}
+.cm-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--s-4)}
+.cm-field{display:flex;flex-direction:column;gap:7px;font-size:15px;min-width:0}
+.cm-field>small{font-size:13.5px}
+.cm-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cm-label small{font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.cm-label small.is-over{color:var(--clay);font-weight:var(--w-strong)}
+:is(.cm-form,.cm-card) [aria-invalid=true]{border-color:var(--alert);box-shadow:0 0 0 1px var(--alert)}
+.cm-error{font-size:14px;color:var(--alert);font-weight:var(--w-strong)}
+.cm-check{display:flex;flex-direction:row;align-items:flex-start;gap:12px;min-height:44px;padding:9px 0;font-size:16px;cursor:pointer}
+.cm-check input{flex:none;width:20px;height:20px;margin:1px 0 0;padding:0;accent-color:#222327;cursor:pointer}
+.cm-check small{margin-top:3px;font-size:14px}
+/* What to do with the page: stays in view while a long form scrolls. */
+.cm-savebar{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 18px;padding:10px 10px 10px 24px;border-radius:var(--r-pill);background:#ffffffe6;box-shadow:var(--edge),var(--depth);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.cm-savebar>:is(small,.cm-saved){margin-right:auto;font-size:14px;color:var(--grey)}
+html:has(.cm-savebar){scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(max-width:899px){#app.mp-app-tabs .cm-savebar{bottom:calc(var(--tabbar-h) + var(--tabbar-gap) + 8px)}}
+@media(max-width:720px){.cm-savebar{border-radius:28px;padding:8px}.cm-savebar>:is(small,.cm-saved){flex:1 1 100%;margin:0;padding:4px 12px 0}.cm-savebar>.pill{flex:1 1 auto}}
+/* The word that it is saved stands above that bar, never on its buttons. */
+body:has(.cm-savebar) .toast{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 80px)}
+@media(max-width:899px){#app.mp-app-tabs:has(.cm-savebar) .toast{bottom:calc(var(--tabbar-h) + var(--tabbar-gap) + 88px)}}
+@media(max-width:720px){#app.mp-app-tabs:has(.cm-savebar) .toast{bottom:calc(var(--tabbar-h) + var(--tabbar-gap) + 138px)}}
+
+/* ── 6 · Chips, labels and small signs ────────────────────────────────────── */
+.cm-chips{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;margin:0;padding:0}
+.cm-chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 13px;border-radius:var(--r-pill);font-size:14px;line-height:1.3;color:var(--ink);background:#ffffffa8;box-shadow:inset 0 0 0 1px #1a1b1d17}
+.cm-chip .i{width:14px;height:14px}
+:is(a,button).cm-chip{min-height:44px;padding-inline:17px;cursor:pointer}
+/* What is shown is outlined, not dark: that is for the tab above it and for the one button that starts something. */
+.cm-chip.is-on{color:var(--ink);background:var(--milk);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cm-chip>button{min-height:28px;min-width:28px;margin:-4px -9px -4px 0;border-radius:50%}
+@media(hover:hover){:is(a,button).cm-chip:not(.is-on):hover{background:var(--milk);box-shadow:inset 0 0 0 1px #1a1b1d40}}
+
+/* ── 7 · What to choose from: a grid of cards with a small picture of the mail ─ */
+.cm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:var(--rhythm);list-style:none;margin:0;padding:0}
+.cm-cards>li,.cm-cards form{display:flex;flex-direction:row;align-items:stretch;gap:0;min-width:0;width:100%}
+.cm-card>.cm-cards{gap:var(--s-3)}
+.cm-card>.cm-cards .cm-tile{background:#ffffff8c;box-shadow:inset 0 0 0 1px #1a1b1d14}
+.cm-tile{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px;width:100%;padding:12px 12px 18px;border-radius:24px;text-align:left;background:var(--glass);box-shadow:var(--edge),var(--depth);transition:box-shadow var(--t-2) var(--ease-soft),transform var(--t-2) var(--ease-out)}
+.cm-tile>.topic{padding:0 8px;flex:1}
+.cm-tile .topic b{font-size:17px;line-height:1.25}
+.cm-tile .topic small{margin-top:5px;font-size:14px;line-height:1.42}
+.cm-tile-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:0 8px;font-size:13px;color:var(--grey)}
+.cm-tile-foot .i{width:14px;height:14px}
+.cm-tile-foot>span{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:560px){
+ /* On a phone a card is a row: the picture beside the words, so a library stays short. */
+ .cm-cards{gap:var(--s-3)}
+ .cm-tile{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;padding:10px;border-radius:20px}
+ .cm-tile>.cm-mini{grid-row:1/3;height:112px}
+ .cm-tile>.topic{padding:6px 6px 0 0}
+ .cm-tile-foot{padding:0 6px 4px 0}
+}
+/* The small picture: what the message is made of (components/cm-mini), never a real mail. */
+.cm-mini{position:relative;display:flex;flex-direction:column;gap:7px;height:176px;padding:18px 18px 0;border-radius:16px;overflow:hidden;background:linear-gradient(#f1f2f0,#e9ebe6);box-shadow:inset 0 0 0 1px #1a1b1d0a}
+.cm-mini-page{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;padding:14px 14px 0;border-radius:11px 11px 0 0;background:var(--milk);box-shadow:0 8px 18px -10px #13141a47,0 0 0 .5px #13141a12;overflow:hidden}
+.cm-mini i{display:block;flex:none;height:4px;border-radius:2px;background:#1a1b1d17}
+.cm-mini .m-logo{width:26px;height:6px;margin-bottom:3px;border-radius:3px;background:var(--ink)}
+.cm-mini .m-title{width:78%;height:9px;border-radius:4px;background:#1a1b1dcc}
+.cm-mini .m-head{width:46%;height:6px;margin-top:3px;border-radius:3px;background:#1a1b1d9e}
+.cm-mini .m-line:nth-of-type(3n){width:88%}
+.cm-mini .m-end{width:54%}
+.cm-mini .m-sign{width:30%;background:#1a1b1d3d}
+.cm-mini .m-button{width:64px;height:15px;margin:2px 0;border-radius:8px;background:var(--ink)}
+.cm-mini .m-image{height:44px;border-radius:8px;background:linear-gradient(130deg,var(--lime),var(--cream))}
+.cm-mini .m-rule{height:1px;background:#1a1b1d1f}
+.cm-mini .m-box{display:flex;flex-direction:column;gap:6px;flex:none;padding:10px;border-radius:9px;background:#f3f5ef}
+.cm-mini .m-box.is-line{background:none;box-shadow:inset 0 0 0 1px #1a1b1d1a}
+.cm-mini .m-row{display:grid;grid-template-columns:9px minmax(0,1fr);align-items:center;gap:7px;flex:none}
+.cm-mini .m-row>i:first-child{width:9px;height:9px;border-radius:50%;background:#cfe09a}
+.cm-mini .m-row>i:last-child{width:74%}
+.cm-mini .m-row:nth-child(odd)>i:last-child{width:58%}
+.cm-mini .m-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:none}
+.cm-mini .m-figs i{height:22px;border-radius:7px;background:#e9efd6}
+@media(max-width:560px){.cm-mini{padding:9px 9px 0;border-radius:13px}.cm-mini-page{gap:6px;padding:9px 9px 0;border-radius:8px 8px 0 0}.cm-mini .m-logo{width:20px;height:5px;margin-bottom:1px}.cm-mini .m-title{height:7px}.cm-mini .m-button{width:44px;height:11px}.cm-mini .m-box{padding:7px}.cm-mini .m-image{height:26px}}
+
+/* ── 8 · Nothing here yet ─────────────────────────────────────────────────── */
+.cm-empty{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3);padding:var(--s-3) 0 var(--s-2)}
+.cm-empty b{font-size:18px}
+.cm-empty p{max-width:56ch;font-size:16px}
+.cm-empty .pill{margin-top:var(--s-1)}
+
+/* What keeps mail from going out (partials/cm-notes): calm, unless nothing goes at all. */
+.cm-notes{display:flex;flex-direction:column;gap:var(--s-2)}
+.cm-note{display:flex;gap:12px;padding:13px 18px;border-radius:var(--r-inner);font-size:16px;color:var(--ink);background:#ffffff94;box-shadow:inset 0 0 0 1px var(--line)}
+.cm-note>.i{flex:none;width:19px;height:19px;margin-top:2px;color:var(--teal)}
+.cm-note.is-stop{background:var(--warm);box-shadow:none}
+.cm-note.is-stop>.i{color:var(--clay)}
+.cm-note.has-button{flex-flow:row wrap;align-items:center;gap:10px 14px;margin:0}
+.cm-note.has-button>.i{margin-top:0}
+.cm-note.has-button>span{flex:1 1 240px;min-width:0}
+
+/* ── 9 · The preview: the real mail or page in a frame (partials/cm-preview) ─ */
+.cm-preview{display:flex;flex-direction:column;gap:var(--s-3);min-width:0;container-type:inline-size}
+form.cm-preview-tools{display:flex;flex-flow:row wrap;align-items:center;gap:var(--s-2) var(--s-3)}
+/* The choice who takes a line of its own when the longest name does not fit beside the rest; what you look at and how wide stay together. */
+.cm-preview-tools label{flex:99 1 auto;min-width:0}
+.cm-views{display:flex;flex:1 0 auto;justify-content:space-between;gap:var(--s-3);max-width:100%}
+/* How wide the mail is shown is a small matter: two signs, so the choices stay on one line. The words are still there for a screen reader. */
+.cm-preview-tools [data-cm-widths] button{gap:0;padding:0 13px;font-size:0}
+.cm-preview-tools select{min-height:44px;padding-block:0;border-radius:var(--r-pill)}
+/* In a narrow column the three views go without their signs: then they and the two widths share a line. */
+@container (max-width:460px){.cm-preview-tools [name=vorm] .i{display:none}.cm-preview-tools .cm-seg:not([data-cm-widths]) button{padding:0 11px}}
+@container (max-width:370px){.cm-preview-tools .cm-seg:not([data-cm-widths]) button{padding:0 8px;font-size:13px}.cm-preview-tools [data-cm-widths] button{padding:0 9px}}
+@container (max-width:320px){.cm-views{gap:var(--s-2)}.cm-preview-tools .cm-seg:not([data-cm-widths]) button{padding:0 6px}.cm-preview-tools [data-cm-widths] button{padding:0 7px}}
+.cm-seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r-pill);background:#1a1b1d0d}
+.cm-seg button{white-space:nowrap;min-height:40px;padding:0 14px;border-radius:var(--r-pill);font-size:14px;color:var(--grey);gap:7px}
+.cm-seg button .i{width:17px;height:17px}
+.cm-seg [aria-pressed=true]{color:var(--ink);background:var(--milk);box-shadow:0 1px 3px #1a1b1d24}
+.cm-screen{display:flex;justify-content:center;border-radius:20px;background:#f2f3f5;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.cm-frame{display:block;width:100%;height:760px;border:0;background:#f2f3f5}
+.cm-screen.is-scaled{justify-content:flex-start}
+.is-scaled>.cm-frame{flex:none;transform-origin:0 0}
+.cm-screen.is-narrow{padding:22px 12px}
+.cm-screen.is-narrow .cm-frame{width:min(100%,375px);height:690px;border-radius:34px;box-shadow:0 0 0 8px #1b1c20,0 24px 50px -24px #13141a80}
+/* How it looks in an inbox: the sender, the subject and the first words. */
+.cm-inbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding:14px 16px;border-radius:var(--r-inner);background:#ffffffb3;box-shadow:inset 0 0 0 1px var(--line)}
+.cm-inbox>.cm-icon{display:grid;grid-row:1/4}
+.cm-inbox :is(b,span,small){display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px;line-height:1.4}
+.cm-inbox small{font-size:14px}
+
+/* ── 10 · Progress of a message that is going out ─────────────────────────── */
+progress.cm-progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:8px;border:0;border-radius:4px;overflow:hidden;background:#1a1b1d12}
+.cm-progress::-webkit-progress-bar{background:#1a1b1d12}
+.cm-progress::-webkit-progress-value{background:#2f6b4f;border-radius:4px}
+.cm-progress::-moz-progress-bar{background:#2f6b4f;border-radius:4px}
+
+/* ── 11 · "Meer": a small menu that opens without JavaScript ──────────────── */
+.cm-menu{position:relative}
+.cm-menu>summary{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;list-style:none;cursor:pointer;background:var(--glass);box-shadow:var(--edge),var(--depth)}
+.cm-menu>summary::-webkit-details-marker{display:none}
+.cm-menu>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.cm-menu>summary .i{width:20px;height:20px}
+/* Alone beside a title it adds no height: the title stands where it stands on the other steps. */
+.heading>.cm-actions:has(>.cm-menu:only-child){margin-block:-8px}
+.cm-menu-panel{position:absolute;z-index:6;top:calc(100% + 8px);right:0;display:grid;gap:2px;width:max-content;min-width:210px;max-width:min(300px,86vw);padding:6px;border-radius:var(--r-inner);background:#fbfbfa;box-shadow:0 0 0 .5px #15181c1f,0 24px 60px -24px #13152259,0 4px 12px -6px #1315221f}
+.cm-menu-panel form{display:flex}
+.cm-menu-panel :is(a,button){width:100%;justify-content:flex-start;gap:12px;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px;text-align:left}
+.cm-menu-panel .i{width:17px;height:17px;color:var(--grey)}
+.cm-menu-panel .is-danger{color:var(--alert)}
+.cm-menu-panel .is-danger .i{color:inherit}
+@media(hover:hover){.cm-menu-panel :is(a,button):hover{background:var(--plate)}}
+
+@media(max-width:980px){.cm-desk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ /* On a phone the three views stand beside each other without their signs, and how wide the mail is, is not a question there. */
+ .cm-views,.cm-views>.cm-seg{flex:1 1 100%}
+ .cm-preview-tools .cm-seg button{flex:1 1 auto;justify-content:center;padding:0 10px}
+ .cm-preview-tools .cm-seg .i,.cm-preview-tools [data-cm-widths]{display:none}
+ /* The buttons begin at the left here, and so does the menu: under its own button it would run off the screen. */
+ .cm-actions{position:relative;justify-content:flex-start}
+ .cm-actions .cm-menu{position:static}
+ .cm-actions .cm-menu-panel{inset-inline:0 auto}
+ /* Alone it needs no line of its own: it stands at the right, beside the way back. */
+ .mp-back+.heading:has(>.cm-actions>.cm-menu:only-child):not(#_){position:relative}
+ .mp-back+.heading>.cm-actions:has(>.cm-menu:only-child):not(#_){position:absolute;bottom:100%;right:0;width:auto;margin:0}
+ .cm-actions:has(>.cm-menu:only-child) .cm-menu-panel{inset-inline:auto 0}
+ .cm-frame{height:640px}
+ .cm-screen.is-narrow{padding:0;background:none;box-shadow:none}
+ .cm-screen.is-narrow .cm-frame{border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+ .cm-facts>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.cm-switch input[type=checkbox]::after{transition:none}}
+@media(forced-colors:active){.cm-choice:has(input:checked){outline:2px solid Highlight}.cm-switch input{border:1px solid ButtonText}.cm-switch input[type=checkbox]::after{background:ButtonText}}

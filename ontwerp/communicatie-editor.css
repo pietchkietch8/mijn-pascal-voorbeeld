@@ -1,0 +1,448 @@
+/* Communicatie · the editor (ce-, communicatie/editor). The letter has the measures of the mail, so what stands here is what
+   arrives; the classes of its pieces (mb-) are those of the page in Mijn Pascal, whose sheet (bericht.css) is not loaded here.
+   Everything around the letter is the portal's own look. Mostly direct manipulation: what belongs to a block shows
+   when the block is chosen, or pointed at. */
+
+/* ── 1 · Page ─────────────────────────────────────────────────────────────── */
+.ce,.ce-plain{display:flex;flex-direction:column;gap:var(--rhythm);min-width:0}
+.ce-desk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--rhythm);align-items:start}
+.ce-desk:has(.ce-side.is-away){grid-template-columns:minmax(0,1fr)}
+.ce-paper{position:relative;min-width:0;padding:8px 8px 8px}
+.ce-steps{display:flex}
+.ce-notice{flex-wrap:wrap;align-items:center}
+.ce-notice>.i{margin-top:0}
+.ce-notice>span:nth-of-type(1){flex:1 1 280px}
+.ce-notice-ways{display:flex;flex-wrap:wrap;gap:0 20px}
+.ce-phone{display:none}
+
+/* ── 2 · What stands in the inbox ─────────────────────────────────────────── */
+.ce-head{padding:4px calc(var(--card-pad) - 8px) 10px}
+.ce-line-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:52px;border-bottom:1px solid var(--line);font-size:16px;transition:border-color var(--t-1) var(--ease-soft)}
+.ce-line-row>span:first-child{font-size:14px;color:var(--grey)}
+.ce-line-row>small{font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ce-line-row>small.is-over{color:var(--clay)}
+.ce-line-row:focus-within{border-color:var(--ink)}
+.ce-line{padding:13px 0;line-height:1.5;overflow-wrap:anywhere}
+.ce-line-row :is(input,select){grid-column:2/-1;min-height:50px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:0;font-size:16px}
+.ce-line-row select{padding-right:28px;cursor:pointer}
+.ce-line-row.is-wrong select{color:var(--clay)}
+.ce-line-row.ce-to{align-items:baseline;align-content:center;color:var(--ink);text-decoration:none}
+.ce-to>span+span{min-width:0;padding:9px 0;line-height:1.4;overflow-wrap:anywhere}
+.ce-to :is(b,em){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-style:normal;font-weight:var(--w-strong)}
+.ce-to em{color:var(--clay)}
+.ce-to small{display:block;font-size:14px;color:var(--grey)}
+.ce-to>.i{align-self:center;width:18px;height:18px;color:var(--quiet)}
+[data-ce-line=subject],.ce-line-row input{font-weight:var(--w-strong)}
+
+/* ── 3 · Everything that is typed in place ────────────────────────────────── */
+.ce [contenteditable=true]{outline:0;white-space:pre-wrap;cursor:text;-webkit-user-modify:read-write}
+.ce [contenteditable=true].is-empty{position:relative}
+.ce [contenteditable=true].is-empty::before{content:attr(data-ce-hint);position:absolute;inset:auto 0 auto 0;font-weight:inherit;color:#1a1b1d61;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ce-line.is-empty::before{font-weight:var(--w-text)}
+/* A fact about the client, and a place to fill in: each one thing, that is chosen as a whole. */
+.ce-chip,.ce-spot{display:inline;padding:.06em .4em .1em;border-radius:7px;font-size:.94em;white-space:nowrap;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ce-chip{color:#2c4a1d;background:#e4edc8}
+.ce-spot{color:var(--clay);background:#f8e4cd;white-space:normal}
+.ce-spot::before{content:'\2022\00a0';color:#c77a35}
+@media(hover:hover){.ce-chip:hover{background:#d7e5ad}.ce-spot:hover{background:#f3d6b4}}
+.ce :is(.ce-chip,.ce-spot)::selection{background:#1a1b1d2e}
+
+/* ── 4 · The bar ──────────────────────────────────────────────────────────── */
+.ce-bar{position:sticky;top:calc(var(--oz-bar-bottom,84px) + 6px);z-index:3;display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:5px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--milk) 92%,transparent);box-shadow:var(--edge),var(--depth);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.ce-bar [role=group]{display:inline-flex;align-items:center;gap:2px}
+.ce-tools-text{margin-left:4px;padding-left:8px;border-left:1px solid var(--line)}
+.ce-tools-back{margin-left:auto}
+.ce-bar :is(.ce-tools-text,.ce-tools-back) button{min-width:42px;min-height:42px;border-radius:12px;font-size:15px;color:var(--ink)}
+.ce-bar b{font-size:17px;font-weight:700;letter-spacing:0}
+.ce-bar .i{width:19px;height:19px}
+.ce-bar button:disabled{color:#1a1b1d52;cursor:default}
+.ce-bar .ce-var{gap:7px;padding:0 13px 0 10px}
+.ce-bar .is-redo .i{transform:scaleX(-1)}
+.ce-tools-text [aria-pressed=true]{background:#1a1b1d14}
+@media(hover:hover){.ce-bar :is(.ce-tools-text,.ce-tools-back) button:not(:disabled):hover{background:var(--plate)}}
+
+/* ── 5 · The letter ── The measures of the mail: mail.kaart, mail.hoofd, mail.omslag and mail.deel. The colours of a cover come
+   from omslag.css, by data-omslag on the letter and on every title with a drawing (dress() in the script). */
+.ce-stage,.ce-look{border-radius:20px;background:#efeeeb}
+.ce-stage{padding:34px 20px 18px}
+.ce-mail,.ce-foot{max-width:600px;margin:0 auto;font:400 17px/1.62 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:0;color:#3a3b40;overflow-wrap:anywhere}
+.ce-mail{--side:44px;position:relative;padding:38px 0 34px;border-radius:28px;background:#fff url("mail/brief.svg") 100% 0/212px auto no-repeat;box-shadow:0 24px 48px -36px #1a1b1d80}
+.ce-mail.has-cover{padding-top:8px;background:#fff}
+.ce-logo{display:block;width:130px;height:30px;margin:0 var(--side) 60px calc(var(--side) - 3px)}
+.has-cover>.ce-logo{display:none}
+.ce-blocks{list-style:none;margin:0;padding:0;min-height:12px}
+.ce-blocks.is-over{box-shadow:inset 0 0 0 2px #8ba04b;border-radius:16px}
+.ce-block{position:relative;scroll-margin:150px 0 130px}
+.ce-view{padding:10px var(--side) 26px}
+/* The frame of a block: its own layer, so nothing in the letter moves for it. */
+.ce-block::before{content:'';position:absolute;inset:0 14px;border-radius:14px;box-shadow:inset 0 0 0 1px transparent;pointer-events:none;transition:box-shadow var(--t-1) var(--ease-soft)}
+.ce-block.is-on::before{box-shadow:inset 0 0 0 1.5px #1a1b1d9c}
+@media(hover:hover){.ce-block:not(.is-on):hover::before{box-shadow:inset 0 0 0 1px #1a1b1d26}}
+.ce-block:is(.is-spot,.is-after,.is-before)::after{content:'';position:absolute;z-index:1;left:26px;right:26px;height:3px;border-radius:2px;background:#8ba04b;pointer-events:none}
+.ce-block:is(.is-spot,.is-after)::after{bottom:-1.5px}
+.ce-block.is-before::after{top:-1.5px}
+.ce-block.is-held{opacity:.35}
+/* Not everywhere: said at the block, it is easily forgotten. */
+.ce-block:is([data-show=mail],[data-show=portal]) .ce-view::before{display:block;width:max-content;margin:0 0 8px;padding:3px 10px;border-radius:99px;font:var(--w-strong) 12.5px/1.4 Instrument,Arial,sans-serif;letter-spacing:-.01em;color:#3c4b57;background:#e6edf2}
+.ce-block[data-show=mail] .ce-view::before{content:'Alleen in de e-mail'}
+.ce-block[data-show=portal] .ce-view::before{content:'Alleen in Mijn Pascal'}
+/* Something that is wrong is no part of the letter: a strip of the page's own, in its own type. */
+.ce-mail .ce-wrong:not(#_,[hidden]){display:flex;align-items:flex-start;gap:9px;margin:-6px calc(var(--side) - 14px) 0;padding:10px 14px;border-radius:12px;font:var(--w-strong) 14px/1.4 Instrument,Arial,sans-serif;letter-spacing:-.015em;color:var(--clay);background:var(--warm)}
+.ce-mail .ce-wrong .i{flex:none;width:17px;height:17px;margin-top:1px}
+.ce-mail>.ce-wrong:not(#_,[hidden]){margin-top:14px}
+.ce-block:has(>.ce-wrong:not([hidden])){padding-bottom:18px}
+.ce-block:has(>.ce-wrong:not([hidden])):has(.ce-more){padding-bottom:34px}
+
+/* Text, titles and pictures. */
+.ce-mail :is(p,h1,h2,ul,ol,dl,dd,dt,small,b,em,i){margin:0;padding:0;border:0;font:inherit;letter-spacing:inherit;color:inherit;text-wrap:wrap}
+.ce-mail :is(.mb-text,.mb-callout) :is(p,ul){margin-bottom:18px}
+.ce-mail :is(.mb-text,.mb-callout) ul{padding-left:20px;list-style:disc}
+.ce-mail :is(.mb-text,.mb-callout) li{margin-bottom:7px}
+.ce-mail :is(.mb-text,.mb-callout) :is(strong,b){font-weight:700;color:#1a1b1d}
+.is-lead .mb-text>p{font-size:19px;line-height:1.55;letter-spacing:-.01em;color:#1a1b1d}
+.ce-mail a{display:inline;min-height:0;color:#1a1b1d;text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+.ce-block[data-type=text] .ce-view{padding-block:6px 2px}
+.ce-block[data-type=heading] .ce-view{padding-block:24px 10px}
+.ce-block[data-size=title] .ce-view{padding-block:28px 18px}
+.ce-block.is-first .ce-view{padding-top:18px}
+.ce-mail :is(.mb-kicker,.mb-heading>small){display:block;margin-bottom:6px;font-size:13px;line-height:1.4;color:#66686b}
+.ce-block[data-size=title] .mb-kicker{margin-bottom:10px;font-size:14px}
+.ce-mail :is(.mb-title,.mb-heading h2,.mb-card h2){font-size:24px;line-height:1.24;letter-spacing:-.025em;color:#1a1b1d}
+.ce-block[data-size=title] .mb-title{font-size:40px;line-height:1.08;letter-spacing:-.04em}
+.mb-image img{display:block;width:100%;height:auto;border-radius:18px}
+.ce-block[data-width=half] :is(.mb-image img,.ce-drop){width:min(100%,256px)}
+/* The picture reaches further than the words: the frame goes around it. */
+.ce-block[data-width=wide]::before{inset:0 2px;border-radius:26px}
+.ce-block[data-width=wide] .ce-view{padding-inline:8px}
+.ce-block[data-width=wide] .mb-image img{border-radius:21px}
+.ce-alt{margin-top:8px;font-size:13px;line-height:1.5;color:#66686b}
+.ce-block[data-width=wide] .ce-alt{margin-inline:calc(var(--side) - 8px)}
+.ce-drop{flex-direction:column;gap:6px;width:100%;min-height:180px;border:1.5px dashed #1a1b1d38;border-radius:18px;font:var(--w-strong) 16px/1.4 Instrument,Arial,sans-serif;letter-spacing:-.02em;color:#1a1b1d;background:#f8f8f6}
+.ce-mail .ce-drop small{font-size:14px;color:#66686b}
+.ce-drop .i{width:26px;height:26px;margin-bottom:4px;color:#66686b}
+.ce-block[data-type=image].is-waiting .ce-view{opacity:.5}
+
+/* A title on a cover. */
+.ce-cover-logo,.ce-block:not([data-omslag]) .om-art{display:none}
+.ce-block[data-omslag] .ce-view{padding:22px 8px 14px}
+.ce-block.is-first[data-omslag] .ce-view{padding:0 8px 18px}
+.ce-block[data-omslag] .mb-heading{display:grid;grid-template-columns:auto minmax(0,1fr);border-radius:21px;overflow:hidden;color:var(--om-text);background:var(--om-paper)}
+.is-first[data-omslag] .ce-cover-logo{display:block;width:130px;height:30px;margin:30px 0 0 33px;background:var(--om-logo) 0 0/130px 30px no-repeat}
+.ce-block[data-omslag] .mb-kicker{grid-column:1/-1;margin:28px 36px 0;color:inherit}
+.is-first[data-omslag] .mb-kicker{grid-column:2;align-self:center;margin:30px 36px 0 18px;text-align:right}
+.ce-block[data-omslag] .mb-title{grid-column:1/-1;margin:34px 36px 6px;font-size:46px;line-height:1.06;color:inherit}
+.ce-block[data-omslag] .mb-kicker:not([hidden])+.mb-title{margin-top:10px}
+.ce-block.is-first[data-omslag] .mb-title:not(#_){margin-top:50px}
+.ce-block[data-omslag][data-long=wat] .mb-title{font-size:40px}
+.ce-block[data-omslag][data-long=ja] .mb-title{font-size:34px}
+.ce-block[data-omslag] .om-art{grid-column:1/-1;aspect-ratio:584/212}
+.ce-block[data-omslag=zand] .om-art{display:none}
+.ce-block[data-omslag=zand] .mb-title{margin-bottom:40px}
+.ce-block[data-omslag] .is-empty::before{color:inherit;opacity:.5}
+.ce-block[data-omslag] .ce-chip{color:inherit;background:#ffffff4d}
+.ce-block[data-omslag]::before{inset:18px 3px 9px;border-radius:26px}
+.ce-block.is-first[data-omslag]::before{inset:-5px 3px 13px}
+.ce-block[data-omslag]:is([data-show=mail],[data-show=portal]) .ce-view::before{margin:10px 36px 10px}
+
+/* Buttons, coloured boxes and cards. */
+.ce-face{display:inline-flex;align-items:center;max-width:100%;border-radius:28px;font-size:16px;line-height:1.25;color:#fff;background:var(--om-button)}
+.ce-face:has(>[hidden]){display:none}
+.ce-button{min-width:44px;padding:16px 0 16px 28px;caret-color:currentColor}
+.ce-face>i{flex:none;padding:16px 28px 16px 9px}
+.ce-block[data-type=button][data-style=light] .ce-face{color:var(--om-button);background:var(--om-mark)}
+.ce [contenteditable].ce-button.is-empty::before{position:static;color:inherit;opacity:.65}
+.ce-button .ce-chip{color:inherit;background:#ffffff38}
+.ce-mail .ce-goal{display:block;margin-top:8px;font:13px/1.4 Instrument,Arial,sans-serif;letter-spacing:-.01em;color:#66686b}
+.ce-mail .ce-goal.is-open{color:var(--clay)}
+.mb-callout{display:flex;gap:14px;padding:24px 26px 8px;border-radius:20px;background:var(--om-tint)}
+.mb-callout>div{flex:1;min-width:0}
+.ce-mail .mb-callout>:is(.mb-no,.i){margin:-2px 0 0 -2px}
+.ce-block[data-tone=calm] .mb-callout>.mb-no,.ce-block[data-tone=good] .mb-no>i,.ce-block[data-tone=attention] .mb-no>.i{display:none}
+.ce-mail :is([data-tone=attention] .mb-callout,.mb-callout.is-attention){background:#fcf1e4}
+.ce-mail :is([data-tone=attention] .mb-callout,.mb-callout.is-attention)>.mb-no{color:#4b2c14;background:#f3d3b0}
+.ce-block[data-type=card] .ce-view,.ce-block[data-type=offer] .ce-view{padding-block:8px 18px}
+.ce-mail .mb-card{padding:26px 26px 8px;border-radius:20px;background:var(--om-tint)}
+.ce-mail .mb-logo{display:grid;place-items:center;margin:-18px -18px 26px;padding:32px 24px;border-radius:14px;background:#fff}
+.ce-mail .mb-logo img{display:block;width:auto;height:auto;max-width:168px;max-height:36px}
+.ce-mail :is(.mb-card>.mb-kicker,.mb-tag){display:block;width:max-content;max-width:100%;margin-bottom:14px;padding:4px 12px;border-radius:14px;font-size:13px;line-height:1.5;color:var(--om-button);background:var(--om-mark)}
+.ce-mail .mb-card>[hidden]{display:none}
+.ce-mail .mb-card :is(.mb-title,h2){margin-bottom:10px}
+.ce-mail .mb-card .mb-button{padding-bottom:18px}
+.ce-mail .mb-card .mb-button:not(:has([data-ce-spare]:not([hidden]),.ce-goal:not([hidden]),a)){display:none}
+.ce-mail .mb-button .pill{display:inline-block;min-height:0;padding:16px 28px;border-radius:28px;font-size:16px;font-weight:400;line-height:1.25;text-decoration:none;color:#fff;background:var(--om-button);box-shadow:none}
+.ce-mail .mb-button .pill .i{display:none}
+.ce-mail .mb-button .pill::after{content:'\00a0\00a0\2192'}
+
+/* Rows, facts, figures and how far something is. */
+.ce-block[data-type=points] .ce-view{padding-top:2px}
+.ce-mail .mb-list{list-style:none}
+.ce-mail :is(.mb-list>li,.mb-list>.ce-row){position:relative;display:flex;align-items:flex-start;gap:16px;padding:15px 0;border-top:1px solid #e8e8e6;font-size:17px;line-height:1.5;color:#1a1b1d}
+.ce-mail :is(.mb-list>li,.mb-list>.ce-row):first-child{border-top:0}
+.ce-mail :is(.mb-list>li>span:not(.mb-no),.mb-list>.ce-row>div){flex:1;min-width:0}
+.ce-mail :is(.mb-list small,.mb-more){display:block;font-size:15px;line-height:1.5;color:#66686b}
+.ce-mail .mb-list em{flex:none;width:108px;padding-top:2px;font-size:14px;text-align:right;color:#66686b;font-variant-numeric:tabular-nums}
+.ce-mail :is(.mb-list>li>.i,.mb-callout>.i,.mb-list .mb-no,.mb-callout .mb-no){flex:none;display:grid;place-items:center;width:28px;height:28px;margin-top:-1px;border-radius:50%;color:var(--om-button);background:var(--om-mark)}
+.ce-mail :is(.mb-list>li,.mb-callout)>.i{padding:8px;stroke-width:2.6}
+.ce-mail .mb-no{font-size:14px;line-height:1}
+.ce-mail .mb-no .i{width:12px;height:12px;stroke-width:2.6}
+.ce-mail .mb-list>.is-open>.mb-no{background:#ededea}
+.ce-mail .mb-card>.mb-list{margin:2px 0 18px}
+.ce-mail .mb-card .mb-list li{gap:12px;padding:4px 0;border:0;font-size:16px;color:#3a3b40}
+.ce-mail .mb-card .mb-list li>.i{width:16px;height:24px;margin:0;padding:4px 0;border-radius:0;background:none}
+.ce-block[data-type=points] .mb-list{counter-reset:punt}
+.ce-block[data-type=points] .ce-row{counter-increment:punt}
+.ce-block[data-type=points][data-style=points] .mb-no{display:none}
+.ce-block[data-type=points][data-style=steps] .mb-no .i{display:none}
+.ce-block[data-type=points][data-style=steps] .mb-no::before{content:counter(punt)}
+.ce-mail .mb-facts>div{display:grid;grid-template-columns:38% minmax(0,1fr);gap:0 14px;padding:13px 0;border:0;border-top:1px solid #e8e8e6;font-size:15px;line-height:1.5}
+.ce-mail .mb-facts>div:first-child{border-top:0}
+.ce-mail .mb-facts dt{color:#66686b}
+.ce-mail .mb-facts dd{font-size:16px;line-height:1.45;color:#1a1b1d}
+/* One to three beside each other, four as two rows of two. */
+.ce-mail .mb-figures{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.ce-mail .mb-figures>div{position:relative;display:flex;flex-direction:column;grid-column:span 2;gap:10px;min-width:0;padding:22px 20px 20px;border:0;border-radius:20px;background:var(--om-tint)}
+.ce-mail .mb-figures>div:only-child{grid-column:span 6}
+.ce-mail .mb-figures>div:first-child:is(:nth-last-child(2),:nth-last-child(4)),.ce-mail .mb-figures>div:first-child:is(:nth-last-child(2),:nth-last-child(4))~div{grid-column:span 3}
+.ce-mail dl.mb-figures>div{flex-direction:column-reverse;justify-content:flex-end}
+.ce-mail :is(.mb-figures dd,.mb-value){font-size:44px;line-height:1;letter-spacing:-.045em;color:var(--om-button);font-variant-numeric:tabular-nums}
+.ce-block[data-long=wat] :is(.mb-figures dd,.mb-value){font-size:34px}
+.ce-block[data-long=ja] :is(.mb-figures dd,.mb-value){font-size:26px}
+.ce-mail :is(.mb-figures dt,.mb-what){font-size:14px;line-height:1.4;color:#66686b}
+.ce-mail .mb-note{margin-top:12px;font-size:13px;line-height:1.5;color:#66686b}
+.ce-mail .mb-bar{padding:24px 26px 26px;border-radius:20px;background:var(--om-tint)}
+.ce-mail .mb-bar p{font-size:16px;line-height:1.5;color:#66686b}
+.ce-mail .mb-bar b{margin-right:3px;font-size:36px;line-height:1.1;letter-spacing:-.04em;color:var(--om-button)}
+.ce-mail .mb-bar small{display:block;margin-top:14px;font-size:14px;line-height:1.5;color:#66686b}
+.mb-bar progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:10px;margin-top:16px;border:0;border-radius:5px;overflow:hidden;background:#dededb}
+.mb-bar ::-webkit-progress-bar{background:#dededb}
+.mb-bar ::-webkit-progress-value{border-radius:5px;background:var(--om-button)}
+.mb-bar ::-moz-progress-bar{border-radius:5px;background:var(--om-button)}
+
+/* A line, and the closing words. */
+.ce-block[data-type=divider] .ce-view{padding-block:14px 18px}
+.ce-mail .mb-rule{width:100%;height:1px;margin:0;border:0;background:#e8e8e6}
+.ce-block[data-type=divider] .mb-rule{margin:8px 0}
+.ce-block[data-type=signature] .ce-view{padding-block:12px 14px}
+.ce-mail .mb-sign{line-height:1.5}
+.ce-mail :is(.mb-name,.mb-sign b){margin-top:4px;font-size:28px;line-height:1.2;letter-spacing:-.035em;color:#1a1b1d}
+.ce-mail .mb-reach{display:none;margin-top:16px;font-size:15px;line-height:1.7;color:#66686b}
+.ce-block[data-reach=true] .mb-reach{display:block}
+.mb-reach>span{display:block}
+
+/* What the server fills in for the client you look at. */
+.ce-block:has(.ce-live)>.ce-view{padding-block:22px 26px}
+.ce-block:has(.ce-live) .mb-heading{margin-bottom:10px}
+.ce-block:has(.mb-figures,.mb-bar) .mb-heading{margin-bottom:16px}
+.ce-live{transition:opacity var(--t-1) var(--ease-soft)}
+.ce-mail .ce-live>*+*{margin-top:28px}
+.ce-mail .ce-live>.mb-text+*{margin-top:12px}
+.ce-mail .ce-live>.mb-heading+*{margin-top:0}
+.is-waiting .ce-live{min-height:44px;opacity:.4}
+.ce-mail .ce-nothing{padding:12px 16px;border-radius:14px;font:15px/1.45 Instrument,Arial,sans-serif;letter-spacing:-.015em;color:#55575b;background:#f5f5f3}
+.ce-foot{padding:26px 44px 12px;font-size:13px;line-height:1.6}
+.ce-foot p{margin:0 0 10px;font-size:13px;line-height:1.6;color:#66686b}
+.ce-foot u+u{margin-left:14px}
+
+/* ── 6 · Around a block: hold, move, add ──────────────────────────────────── */
+.ce-grip{position:absolute;z-index:2;top:50%;left:0;width:32px;min-height:52px;margin-top:-26px;border-radius:10px;color:#1a1b1d9c;opacity:0;cursor:grab;touch-action:none;transition:opacity var(--t-1) var(--ease-soft)}
+.ce-grip:active{cursor:grabbing}
+.ce-grip .i{width:20px;height:20px;fill:currentColor;stroke:none;padding:4px 7px;box-sizing:content-box;margin:0 -7px;border-radius:9px;background:#fff;width:14px}
+.ce-block:is(.is-on,:focus-within)>.ce-grip,.ce-grip:focus-visible{opacity:1}
+/* The tools of a block never lie on its own words: above it, or beside the letter where there is room, along with a long block. */
+.ce-tools{position:absolute;z-index:3;top:-40px;right:22px}
+.ce-tools>span{display:flex;padding:3px;border-radius:var(--r-pill);background:#fff;box-shadow:0 0 0 .5px #15181c2b,0 10px 24px -12px #1315226b,0 2px 5px -2px #1315222e}
+.ce-tools button{min-width:36px;min-height:36px;border-radius:50%;color:#1a1b1d}
+.ce-tools .i{width:17px;height:17px}
+.ce-tools button:disabled{color:#1a1b1d40;cursor:default}
+.is-first[data-omslag]>.ce-tools{top:-28px}
+@media(min-width:1240px){
+ .ce-tools,.is-first[data-omslag]>.ce-tools{top:0;bottom:0;right:auto;left:calc(100% + 14px);pointer-events:none}
+ .ce-tools>span{flex-direction:column;position:sticky;top:calc(var(--oz-bar-bottom,84px) + 78px);border-radius:22px;pointer-events:auto}
+}
+/* In the white under a block, so it does not lie over the first line of the next one. */
+.ce-plus{position:absolute;z-index:2;bottom:-4px;left:50%;width:28px;min-height:28px;margin-left:-14px;border-radius:50%;color:#fff;background:#1a1b1d;opacity:0;transform:scale(.7);transition:opacity var(--t-1) var(--ease-soft),transform var(--t-2) var(--ease-spring)}
+.ce-plus::before{content:'';position:absolute;inset:-8px -8px -6px}
+.ce-block[data-type=heading]:not([data-omslag])>.ce-plus{bottom:-12px}
+.ce-plus .i{width:15px;height:15px;stroke-width:2}
+.ce-block:is(.is-on,.is-spot)>.ce-plus,.ce-plus:focus-visible{opacity:1;transform:none}
+@media(hover:hover){
+ .ce-block:hover>.ce-grip,.ce-block:hover>.ce-plus{opacity:1;transform:none}
+ .ce-grip:hover{color:#1a1b1d}
+ .ce-tools button:not(:disabled):hover{background:var(--plate)}
+ .ce-tools [data-ce-do=remove]:hover{color:var(--alert)}
+}
+/* Only what can be reached takes clicks: a hidden plus over the edge of a block would catch the caret. */
+.ce-block:not(.is-on,.is-spot,:hover,:focus-within)>:is(.ce-plus,.ce-grip){pointer-events:none}
+/* In the same white and on the same line as the plus. */
+.ce-more{position:absolute;z-index:2;left:var(--side);bottom:-4px;min-height:28px;padding:0 13px 0 9px;gap:6px;border-radius:99px;font:var(--w-strong) 13.5px/1 Instrument,Arial,sans-serif;letter-spacing:-.015em;color:#1a1b1d;background:#fff;box-shadow:0 0 0 .5px #15181c2b,0 6px 14px -8px #13152266;visibility:hidden}
+.ce-more::before{content:'';position:absolute;inset:-7px 0}
+.ce-more .i{width:14px;height:14px}
+.ce-block.is-on .ce-more{visibility:visible}
+.ce-row-tools{position:absolute;top:7px;right:-29px;display:grid;opacity:0;transition:opacity var(--t-1) var(--ease-soft)}
+.ce-row-tools button{width:28px;min-height:30px;border-radius:9px;color:#1a1b1d8f}
+.ce-row-tools .i{width:14px;height:14px}
+.ce-row:first-child [data-ce-do=rowup]{visibility:hidden}
+.ce-block.is-on .ce-row:is(:hover,:focus-within) .ce-row-tools{opacity:1}
+.ce-block:not(.is-on) .ce-row-tools{pointer-events:none}
+.mb-figures .ce-row-tools{top:-14px;right:-8px;display:flex;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px #15181c2b}
+.mb-figures .ce-row-tools [data-ce-do=rowup] .i{transform:rotate(-90deg)}
+@media(hover:hover){.ce-row-tools button:hover{color:#1a1b1d;background:var(--plate)}}
+.ce-end{display:flex;width:calc(100% - 2*var(--side));margin:22px var(--side) 0;min-height:48px;gap:9px;border:1.5px dashed #1a1b1d2b;border-radius:14px;font:var(--w-strong) 15px/1.2 Instrument,Arial,sans-serif;letter-spacing:-.02em;color:#55575b}
+.ce-end .i{width:16px;height:16px}
+@media(hover:hover){.ce-end:hover,.ce-drop:hover{border-color:#1a1b1d75;color:#1a1b1d}}
+.ce-ghost{position:fixed;z-index:20;display:flex;align-items:center;min-height:40px;padding:0 18px;border-radius:99px;font-size:15px;font-weight:var(--w-strong);color:var(--milk);background:var(--graphite);box-shadow:0 18px 34px -14px #13141a99;pointer-events:none}
+
+/* ── 7 · The column beside the letter ─────────────────────────────────────── */
+.ce-side{display:flex;flex-direction:column;gap:var(--rhythm);min-width:0}
+.ce-side.is-away{display:none}
+.ce-side>*+*:not(#_){margin-top:0}
+@media(min-width:981px){.ce-side{position:sticky;top:calc(var(--oz-bar-bottom,84px) + 6px);max-height:calc(100svh - var(--oz-bar-bottom,84px) - 102px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:-6px -14px -30px;padding:6px 14px 30px;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),#0000);mask-image:linear-gradient(#000 calc(100% - 30px),#0000)}
+.ce-side.is-rolled{-webkit-mask-image:linear-gradient(#0000,#000 28px,#000 calc(100% - 30px),#0000);mask-image:linear-gradient(#0000,#000 28px,#000 calc(100% - 30px),#0000)}}
+.ce-set,.ce-add{padding:20px 22px 22px;gap:var(--s-3)}
+.ce :is(.ce-set,.ce-add)>.blockhead h2,.ce-sheet :is(.ce-set,.ce-add)>.blockhead h2{font-size:20px;letter-spacing:-.035em}
+[data-ce-fields]{display:flex;flex-direction:column;gap:var(--s-4)}
+.ce-set :is(input:not([type=checkbox],[type=radio]),select,textarea){min-height:46px;font-size:15px}
+.ce-set .cm-check{min-height:0;padding:0;font-size:15px}
+.ce-set .cm-check small{font-size:13.5px;line-height:1.4}
+.ce-set .cm-field>input[data-ce-goalweb]{margin-top:1px}
+.ce-pick{border:0;margin:0;padding:0;min-width:0}
+.ce-pick>legend{float:left;width:100%;margin-bottom:7px;padding:0;font-size:15px}
+.ce-seg{clear:both;display:flex;gap:2px;padding:3px;border-radius:15px;background:#1a1b1d0d}
+.ce-seg label{position:relative;display:grid;flex:1 1 auto;place-items:center;min-height:40px;padding:4px 10px;border-radius:12px;font-size:14px;line-height:1.2;text-align:center;color:var(--grey);cursor:pointer}
+.ce-seg input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.ce-seg label:has(input:checked){color:var(--ink);background:var(--milk);box-shadow:0 1px 3px #1a1b1d24}
+.ce-seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:1px}
+/* The drawings of a title. */
+.ce-covers{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ce-covers label{position:relative;display:grid;place-items:center;min-height:0;aspect-ratio:584/330;border-radius:12px;font-size:14px;color:var(--grey);background:var(--om-paper,#1a1b1d0d);cursor:pointer}
+.ce-covers label .om-art{position:absolute;inset:16% 0 0;aspect-ratio:auto;border-radius:0 0 12px 12px;background-position:76% 0;background-size:230% auto}
+.ce-covers input{position:absolute;z-index:1;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.ce-covers label::after{content:'';position:absolute;inset:-4px;border-radius:16px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow var(--t-1) var(--ease-soft);pointer-events:none}
+.ce-covers label:has(input:checked)::after{box-shadow:inset 0 0 0 2px var(--ink)}
+.ce-covers label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:5px}
+@media(hover:hover){.ce-covers label:not(:has(input:checked)):hover::after{box-shadow:inset 0 0 0 2px #1a1b1d2e}}
+.ce-who{padding-top:var(--s-4);border-top:1px solid var(--line)}
+.ce-set-foot{display:flex;padding-top:var(--s-1);margin-bottom:-10px}
+.ce-set-foot .i{width:16px;height:16px}
+.ce-group{display:flex;flex-direction:column;gap:6px}
+.ce-group+.ce-group{padding-top:var(--s-3);border-top:1px solid var(--line)}
+.ce-group>h3,.ce-vars>h3{margin:0;font-size:13.5px;font-weight:var(--w-text);letter-spacing:-.01em;color:var(--grey)}
+.ce-group ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;margin:0 -8px;padding:0}
+.ce-group li{display:flex;min-width:0}
+.ce-group :is([data-ce-type],[data-ce-cover],[data-ce-kept]){flex:1;justify-content:flex-start;gap:9px;min-width:0;min-height:44px;padding:5px 8px;border-radius:12px;font-size:14.5px;line-height:1.2;text-align:left}
+.ce-group button>span{min-width:0;overflow-wrap:anywhere}
+.ce-group .i{width:18px;height:18px;color:var(--teal)}
+[data-ce-saved] ul{grid-template-columns:minmax(0,1fr)}
+.ce-forget{min-width:36px;border-radius:10px;opacity:.6}
+.ce-group .ce-forget .i{width:13px;height:13px;color:var(--grey)}
+.ce-add.is-asking{animation:ce-ask .9s var(--ease-soft)}
+@keyframes ce-ask{30%{box-shadow:var(--edge),0 0 0 3px #8ba04b9c}}
+@media(hover:hover){.ce-group button:hover{background:var(--plate)}}
+
+/* ── 8 · The small window for a link or a fact ────────────────────────────── */
+.ce-pop{position:absolute;z-index:6;width:min(330px,calc(100% - 24px));max-height:min(440px,62svh);overflow:auto;overscroll-behavior:contain;border-radius:20px;background:#fbfbfa;box-shadow:0 0 0 .5px #15181c26,0 26px 60px -24px #13152273,0 5px 14px -6px #13152230}
+.ce-pop-body{display:flex;flex-direction:column;gap:var(--s-3);padding:18px}
+.ce-pop .cm-field input{min-height:46px}
+.ce-pop-body>p b{display:block;color:var(--ink)}
+.ce-pop-body>p{font-size:15px}
+.ce-pop-ways{display:flex;align-items:center;justify-content:flex-end;gap:16px}
+.ce-pop-ways .inline{margin-right:auto}
+.ce-pop-ways .pill{min-height:44px}
+.ce-vars{display:flex;flex-direction:column;gap:4px}
+.ce-find{position:relative;display:block}
+.ce-find .i{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--grey);pointer-events:none}
+.ce-pop .ce-find input{width:100%;min-height:44px;padding:0 14px 0 40px;border-radius:var(--r-pill)}
+.ce-find input::placeholder{color:var(--quiet);opacity:1}
+.ce-vars ul{list-style:none;margin:0 -10px;padding:0}
+.ce-vars button{display:grid;justify-content:start;justify-items:start;gap:1px;width:100%;min-height:44px;padding:6px 10px;border-radius:11px;font-size:15px;line-height:1.3;text-align:left}
+.ce-vars small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+@media(hover:hover){.ce-vars button:hover{background:var(--plate)}}
+
+/* ── 9 · Looking at it, and the test ──────────────────────────────────────── */
+.ce-look{padding:0;background:none}
+.ce-look .cm-preview-tools{padding:4px 8px}
+form.ce-test{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:18px 14px 10px}
+.ce-test p{flex:1 1 300px;font-size:15px}
+
+/* ── 10 · Without JavaScript ──────────────────────────────────────────────── */
+.ce-plain fieldset.list{border:0;margin:0}
+.ce-thumb{max-width:min(100%,260px);border-radius:var(--r-control)}
+.ce-plain code{font-size:13px;overflow-wrap:anywhere}
+
+/* ── 11 · Tablets and phones: the letter gets the whole width, the rest comes up as a sheet ─ */
+@media(max-width:980px){
+ .ce-desk{grid-template-columns:minmax(0,1fr)}
+ .ce-side{display:none}
+ .ce-phone{display:inline-flex}
+ .ce-tools button{min-width:44px;min-height:44px}
+ .ce-tools{top:-48px}
+ .is-first[data-omslag]>.ce-tools{top:-34px}
+ dialog.ce-sheet{width:100%;max-width:620px;max-height:min(74svh,640px);margin:auto auto 0;border-radius:var(--r-sheet) var(--r-sheet) 0 0}
+ .ce-sheet .dialog-body{padding:16px 20px calc(24px + env(safe-area-inset-bottom))}
+ .ce-sheet .cap{margin-bottom:8px}
+ .ce-sheet .cap small{font-size:19px;font-weight:var(--w-strong);letter-spacing:-.03em;color:var(--ink)}
+ .ce-sheet :is(.ce-set,.ce-add):not(#_){padding:0;background:none;box-shadow:none}
+ .ce-sheet :is(.ce-set,.ce-add)>.blockhead{display:none}
+ .ce-sheet .ce-group button{font-size:16px}
+ .ce-sheet .ce-set :is(input:not([type=checkbox],[type=radio]),select,textarea){font-size:16px}
+}
+/* The block that changes stays in view behind the sheet. */
+dialog.ce-sheet:not(#_)::backdrop{background:#12131c24;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(max-width:899px){.ce:has([contenteditable=true]:focus) .cm-savebar{display:none}}
+@media(max-width:720px){
+ .ce-paper{padding:4px;border-radius:24px}
+ .ce-head{padding:4px 14px 8px}
+ .ce-line-row{grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:8px 0 0}
+ .ce-line-row>span:first-child{font-size:13px;grid-column:1}
+ .ce-line-row>small{grid-column:2;grid-row:1}
+ .ce-line{grid-column:1/-1;padding:3px 0 10px}
+ .ce-line-row :is(input,select){grid-column:1/-1;min-height:40px}
+ .ce-line-row.ce-to{grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;padding:0}
+ .ce-bar{gap:2px;padding:4px;margin-bottom:4px;border-radius:20px}
+ .ce-bar .cm-seg{padding:2px;background:none}
+ .ce-bar .cm-seg button{min-width:42px;min-height:42px;padding:0 10px}
+ .ce-bar .cm-seg button>span,.ce-bar .ce-var>span{display:none}
+ .ce-bar .ce-var{padding:0}
+ .ce-bar .cm-seg button[aria-pressed=true]{background:#1a1b1d12;box-shadow:none}
+ .ce-tools-text{margin-left:2px;padding-left:4px}
+ .ce-stage{padding:10px 6px 12px;border-radius:20px}
+ .ce-foot{padding:20px 24px 8px}
+ .ce-block::before{inset:0 6px}
+ .ce-block:is(.is-spot,.is-after,.is-before)::after{left:14px;right:14px}
+ .ce-grip{left:-7px}
+ .ce-tools{right:10px}
+ .ce-row-tools{top:4px;right:-19px}
+ .ce-row-tools button{width:26px}
+ .ce-row:focus-within>div:not(.mb-value,.mb-what){margin-right:8px}
+ .ce-pop{left:12px!important;width:calc(100% - 24px)}
+ .ce-look .cm-screen{border-radius:18px}
+}
+/* The phone measures of the mail (mail.kaart, mail.bericht). */
+@media(max-width:560px){
+ .ce-mail{--side:24px;padding:26px 0 24px;border-radius:24px;background-size:148px auto}
+ .ce-logo{margin-bottom:32px}
+ .ce-block[data-size=title] .mb-title,.ce-block[data-omslag][data-long=wat] .mb-title{font-size:32px}
+ .ce-block[data-omslag] .mb-title{margin-inline:16px;font-size:35px}
+ .ce-block[data-omslag][data-long=ja] .mb-title{font-size:28px}
+ .ce-block.is-first[data-omslag] .mb-title:not(#_){margin-top:36px}
+ .ce-block[data-omslag] .mb-kicker{margin-inline:16px}
+ .is-first[data-omslag] .ce-cover-logo{margin-left:14px}
+ .ce-mail :is(.mb-callout,.mb-bar){padding-inline:18px}
+ .ce-mail .mb-card{padding-inline:18px}
+ .ce-mail .mb-logo{margin-inline:-10px}
+ .ce-mail .mb-list>li:not(#_){display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}
+ .ce-mail .mb-list>li>:is(.i,.mb-no){margin-right:16px}
+ .ce-mail .mb-list>li>:is(span:not(.mb-no),em){grid-column:2}
+ .ce-mail .mb-list em{width:auto;padding-top:0;font-size:15px;text-align:left}
+ .ce-mail .mb-figures>div{padding:18px 14px 16px}
+ .ce-mail :is(.mb-figures dd,.mb-value),.ce-block[data-long=wat] :is(.mb-figures dd,.mb-value){font-size:29px}
+ .ce-block[data-long=ja] :is(.mb-figures dd,.mb-value){font-size:26px}
+ .ce-block:is([data-long=wat],[data-long=ja]) .mb-figures>div:first-child:nth-last-child(3),.ce-block:is([data-long=wat],[data-long=ja]) .mb-figures>div:first-child:nth-last-child(3)~div{grid-column:span 6}
+}
+@media(max-width:430px){.ce-bar :is(.ce-tools-text,.ce-tools-back) button{min-width:38px}.ce-bar .cm-seg button{min-width:38px;padding:0 8px}}
+/* The smallest phones: what was undone comes back with a keyboard only, and adding a block is a plus beside the next step. */
+@media(max-width:350px){.ce-bar .is-redo{display:none}.ce .cm-savebar{flex-wrap:wrap}.ce .cm-savebar .ce-phone{flex:none;gap:0;width:52px;padding:0;font-size:0}}
+@media(min-width:981px) and (max-width:1140px){.ce-bar .ce-var{gap:0;padding:0}.ce-bar .ce-var>span{display:none}}
+@media(hover:none){.ce-block:not(.is-on)>.ce-plus{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ce-add.is-asking{animation:none;outline:3px solid #8ba04b;outline-offset:2px}.ce-plus{transition:none}}
+@media(forced-colors:active){.ce-block.is-on{outline:2px solid Highlight;outline-offset:-6px}.ce-chip,.ce-spot{outline:1px solid CanvasText}.ce-seg label:has(input:checked){outline:2px solid Highlight}.ce-block:is(.is-spot,.is-after,.is-before)::after{background:Highlight}}

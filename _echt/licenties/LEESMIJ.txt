@@ -1,0 +1,3 @@
+Het werkende voorbeeld van Mijn Pascal draait PHP 8.4 in je browser met php-wasm van het WordPress Playground-project
+(https://github.com/WordPress/wordpress-playground, GPL-2.0-or-later; de broncode staat daar). In de WebAssembly-build
+zitten ook PHP (PHP License) en zijn bibliotheken, zoals SQLite (publiek domein), OpenSSL (Apache-2.0) en libzip (BSD).

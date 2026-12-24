@@ -1,0 +1,159 @@
+/* Communicatie · the step Versturen, the report, Verzonden and Instellingen. Prefix cv-. Shared pieces: communicatie.css. */
+
+/* ── 1 · Shared by these pages ────────────────────────────────────────────── */
+/* A piece the script draws again: its content behaves as if it stood in the card, or between the cards, itself. */
+.cv-part{display:flex;flex-direction:column;gap:var(--s-5);min-width:0}
+.cv-cards{gap:var(--rhythm)}
+.cv-cards:not(:has(>*)){display:none}
+:is(.cv-part,.cv-cards)>*+*:not(#_){margin-top:0}
+.cv-line{display:block}
+.cv-line+.cv-line{margin-top:5px}
+:is(.cm-facts dd)>small{margin-top:3px}
+/* No single word on the last line: "om 09:00" and "Mijn Pascal" stay together. */
+.cm-facts dd,.cm-figures dt,.cv-moments :is(b,small){text-wrap:pretty}
+/* A row that does something or leads to one place: a sign, the words and an arrow. */
+.cv-do,.cv-todo{grid-template-columns:auto minmax(0,1fr) 18px;font-weight:var(--w-text)}
+@media(max-width:720px){.cv-do,.cv-todo{grid-template-columns:auto minmax(0,1fr)}:is(.cv-do,.cv-todo).cm-row{align-items:center}:is(.cv-do,.cv-todo).cm-row>.cm-icon{grid-row:auto;align-self:start}}
+.cv-act:not(#_){align-self:flex-start;margin-top:0}
+form.cv-act{display:flex;flex-flow:row wrap;gap:var(--s-2)}
+form.cv-act .pill{align-self:auto}
+.cv-ways{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.cv-ways>form{margin:0}
+.cv-notes{display:grid;gap:var(--s-3);list-style:none;margin:0;padding:0}
+.cv-notes>li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.5;color:var(--grey)}
+.cv-notes .i{width:18px;height:18px;margin-top:2px;color:var(--teal)}
+/* Something that stays folded until it is asked for. */
+.cv-fold{border-top:1px solid var(--line)}
+.cv-fold>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 0;cursor:pointer;list-style:none;border-radius:12px}
+.cv-fold>summary::-webkit-details-marker{display:none}
+.cv-fold>summary>b{font-size:17px;letter-spacing:-.02em}
+.cv-fold>summary>small{margin-left:auto;font-size:14px}
+.cv-fold>summary>.i{flex:none;width:17px;height:17px;color:var(--grey);transition:rotate .25s var(--easing)}
+.cv-fold[open]>summary>.i{rotate:180deg}
+.cv-fold>div{display:flex;flex-direction:column;gap:var(--s-3);padding-bottom:var(--s-2)}
+
+/* ── 2 · Versturen: a concept ─────────────────────────────────────────────── */
+form.cv-form{align-items:stretch}
+.cv-measure{margin-bottom:-14px}
+.cv-topic{max-width:380px}
+.cv-topic small{color:var(--grey)}
+.cv-ink{color:var(--ink)}
+.cv-save:not(#_){align-self:flex-start}
+/* What a choice makes useless is not on the page: a mailbox and counting without a mail, a mailbox for news. */
+.cv-form:has([name=kanaal][value=portaal]:checked) :is(.cv-topic,.cv-measure),.cv-kind:not(:has([name=soort][value=dienst]:checked)) .cv-topic{display:none}
+/* Nobody has to choose what a page in Mijn Pascal is: that is only about who may get a mail. The button to save without JavaScript stands in here too. */
+@media(scripting:enabled){.cv-form:has([name=kanaal][value=portaal]:checked) .cv-kind{display:none}}
+.cv-moments{grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr))}
+.dialog-body .cv-moments{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cv-moments .cm-choice{grid-template-columns:minmax(0,1fr);align-content:center}
+/* Two narrow columns: three choices under each other and four in a square, so none of them stands alone on a line. */
+@media(min-width:981px) and (max-width:1240px){.cv-form>.cm-card>.cm-choices{grid-template-columns:minmax(0,1fr)}.cv-form>.cm-card>.cv-moments{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@supports selector(:has(*)){.cv-form:not(:has([name=wanneer][value=zelf]:checked)) .cv-own{display:none}}
+.cv-own{max-width:420px}
+/* The dark button says what it does, also without JavaScript. */
+.cv-go>span:not(.cv-go-now),.cv-form:has([name=kanaal][value=portaal]:checked) .cv-go-now,.cv-form:has([name=wanneer]:not([value=nu]):checked) :is(.cv-go-now,.cv-go-page):not(#_){display:none}
+.cv-form:has([name=kanaal][value=portaal]:checked) .cv-go-page,.cv-form:has([name=wanneer]:not([value=nu]):checked) .cv-go-plan{display:inline}
+.cv-go[disabled]{color:var(--quiet);background:#e4e5e3;box-shadow:none;cursor:not-allowed}
+.cv-bar b{color:var(--ink)}
+.cv-bar.is-busy{opacity:.72}
+/* The test beside it. The bar stays one line, with fewer words where it is narrow; on a phone the dark button has a line of its own. */
+#cv-test{display:none}
+.cv-bar{flex-wrap:nowrap}
+.cv-bar>small{flex:1 1 auto;min-width:0;text-wrap:pretty}
+.cv-bar>.pill{flex:none}
+.cv-try>span:last-child{display:none}
+@media(max-width:1380px){.cv-try>span{display:none}.cv-try>span:last-child{display:inline}}
+@media(min-width:981px) and (max-width:1199px){.cv-go-plan>span{display:none}}
+@media(max-width:720px){.cv-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.cv-bar>small{align-self:center;padding:0 0 0 12px}.cv-bar>.cv-go{grid-column:1/-1}}
+@media(max-width:360px){.cv-bar .pill>.i{display:none}}
+body:has([data-cv-test][aria-busy=true]) :is(.cv-try,.cv-look>.cv-act){opacity:.55;cursor:progress}
+
+/* The report shows only the forms the message had; one form is no choice, except for the button that loads it without JavaScript. */
+.cv-look.is-page .cm-seg>[name=vorm]:not([value=portaal]),.cv-look.is-mail .cm-seg>[value=portaal]{display:none}
+@media(scripting:enabled){.cv-look.is-page .cm-seg:has([name=vorm]){display:none}}
+
+/* The last question: label and value on one line, also on a phone. */
+.cv-ask>div:not(#_){grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:4px 16px}
+
+/* ── 3 · Versturen: planned ───────────────────────────────────────────────── */
+.cv-moment{flex-wrap:nowrap;justify-content:flex-start}
+.cv-moment>h2{min-width:0;margin-right:auto}
+.cv-moment>.l-status{flex:none}
+@media(max-width:560px){.cv-moment{flex-wrap:wrap}.cv-moment>h2{flex:1 1 60%}}
+
+
+/* ── 4 · The report of a message that went out ────────────────────────────── */
+.cv-lead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:var(--s-3) 0 var(--s-2)}
+.cv-lead>.cm-lead:not(#_){flex:1 1 320px;margin:0}
+.cv-progress{display:flex;flex-direction:column;gap:12px}
+.cv-progress>p{font-size:17px;color:var(--grey);font-variant-numeric:tabular-nums}
+.cv-progress b{margin-right:2px;font-size:clamp(30px,2.6vw,40px);font-weight:var(--w-display);letter-spacing:-.05em;line-height:1;color:var(--ink)}
+/* The page looks again by itself; without JavaScript this does it. */
+@media(scripting:enabled){.cv-again:not(#_){display:none}}
+.cv-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5)}
+.cv-buttons form{display:flex}
+/* Up to five figures stand on one line; more of them in rows that fill up, and four in a square where the column is narrow. */
+.cv-figures:has(>:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s-5)}
+.cv-figures:has(>:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:981px) and (max-width:1240px){.cv-figures:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.cv-figures:has(>:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* An address with what became of it: the name and the reason, and its state beside it. */
+.cv-address{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.cv-address .cv-why:not(#_){margin-top:6px;color:var(--ink)}
+/* Two columns inside a list: who, and what became of them. */
+.cv-people>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);align-items:start;gap:6px 24px;padding:14px 0}
+:is(.cv-people ul,.cv-missed){display:grid;gap:10px;list-style:none;margin:0;padding:0}
+:is(.cv-people ul,.cv-missed)>li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2px 18px;font-size:15px;line-height:1.4}
+:is(.cv-people,.cv-missed) small{display:block;margin-top:1px;font-size:14px;color:var(--grey)}
+.cv-client{display:flex;align-items:center;justify-self:start;min-height:44px;margin-block:-11px;font-size:16px;font-weight:var(--w-strong);letter-spacing:-.02em;line-height:1.35}
+.cv-state{color:var(--grey)}
+.cv-fold>.cv-missed{gap:14px;padding-bottom:var(--s-4)}
+.cv-folds{display:flex;flex-direction:column}
+.cv-folds>.cv-fold:first-child{border-top:0}
+.cv-folds:not(#_){margin:-14px 0 -10px}
+@media(hover:hover){a.cv-client:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}}
+@media(max-width:720px){
+ .cv-address.cm-row{grid-template-columns:minmax(0,1fr);gap:10px}
+ .cv-address.cm-row>:is(.topic,.l-status){grid-column:1;justify-self:start}
+ .cv-people>li{grid-template-columns:minmax(0,1fr)}
+ :is(.cv-people ul,.cv-missed)>li{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:14px}
+}
+/* Two buttons beside the title stay on one line on a phone. */
+@media(max-width:560px){.cv-tools .pill>.i{display:none}}
+
+/* ── 5 · Verzonden ────────────────────────────────────────────────────────── */
+.cv-listhead{flex-wrap:wrap;gap:var(--s-3)}
+/* Only what needs a look has a state here, so it stands before the day and the days stay in line. */
+.cv-sent>.cm-when{grid-column:4}
+.cv-sent>.i{grid-column:5}
+@media(max-width:720px){.cv-sent.cm-row>.cm-when{grid-area:2/2}.cv-sent.cm-row>.l-status{grid-area:2/3}}
+
+/* ── 6 · Instellingen ─────────────────────────────────────────────────────── */
+form.cv-settings{align-items:stretch}
+/* The pause stops everything, so it reads as the title of its card and is warm while it is on. */
+.cv-pause .cm-switch{gap:8px 24px}
+.cv-pause .cm-switch>span{font-size:clamp(22px,1.7vw,27px);letter-spacing:-.045em;line-height:1.12}
+.cv-pause .cm-switch>small{font-size:16px;line-height:1.5}
+.cv-pause .cm-switch>input[type=checkbox]{align-self:start}
+.cv-pause .cm-switch>input:checked{background:var(--clay)}
+.cv-pause.frost:has(input:checked){background:var(--warm)}
+.cv-pause>.cv-part{gap:0}
+/* What is asked, one line about it, and then the field: the same for one field and for two. */
+.cv-settings :is(.cm-field>b,.cm-set>legend){margin:0;font-size:17px;font-weight:var(--w-strong);letter-spacing:-.02em;line-height:1.3}
+.cv-settings :is(.cm-field,.cm-set)>small{font-size:14px;line-height:1.5;color:var(--grey)}
+.cv-settings .cm-set{gap:7px}
+.cv-settings .cm-field>:is(textarea,input):not(:first-child){margin-top:var(--s-2)}
+/* Safari puts the legend of a flex fieldset on its border, so the line between two of them is gone. As a block it is the same everywhere. */
+.cv-settings fieldset.cm-set{display:block}
+.cv-settings fieldset.cm-set>:is(small,.cm-error){display:block;clear:both;padding-top:7px}
+.cv-settings .cm-fields{margin-top:calc(7px + var(--s-2))}
+.cv-settings .cm-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* The dark button says it when saving would stop or start all mail. */
+.cv-keep>:is(.cv-stop,.cv-start){display:none}
+.cv-settings:not(.is-paused):has(.cv-pause input:checked) .cv-as,.cv-settings.is-paused:not(:has(.cv-pause input:checked)) .cv-as{display:none}
+.cv-settings:not(.is-paused):has(.cv-pause input:checked) .cv-stop,.cv-settings.is-paused:not(:has(.cv-pause input:checked)) .cv-start{display:inline}
+.cv-status progress{margin-top:10px}
+.cv-status small{margin-top:6px}
+/* A link of 44 px high that takes no more room than its line. */
+.cv-status .text-link{display:flex;align-items:center;width:max-content;max-width:100%;margin-block:-4px -14px;font-size:14px}
+@media(max-width:720px){.cv-settings>.cm-savebar>small{display:none}}

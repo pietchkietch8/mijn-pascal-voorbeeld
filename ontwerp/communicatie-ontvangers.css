@@ -1,0 +1,283 @@
+/* Communicatie (co-) · who gets it: the step Ontvangers, the groups, the addresses and the page Communicatie in a dossier.
+   Shared pieces: communicatie.css. Which part of a form shows follows what is ticked (:has), so it works without JavaScript; a
+   browser that does not know :has shows every part. */
+
+/* ── 1 · The form: the two columns of the page, and the bar with the number that stays in view ─ */
+form.co-form{display:flex;flex-direction:column;gap:var(--rhythm)}
+.co-form .pill,form.co-reopen .pill{align-self:auto}
+form.co-reopen{align-items:flex-start}
+/* What Enter in a field presses: nobody sees it or gets the focus on it. */
+:is(.co-form,.co-labels)>.co-default{position:absolute;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none}
+.co-panel{display:flex;flex-direction:column;gap:var(--s-4)}
+.co-form:has(input[name=mode]:checked:not([value=filter])) [data-co-panel=filter],
+.co-form:has(input[name=mode]:checked:not([value=chosen])) [data-co-panel=chosen],
+.co-form:has(input[name=mode][value=all]:checked) .co-again{display:none}
+/* Nothing chosen yet is nothing to keep, and one condition is nothing to combine. */
+.co-form:has(input[name=mode][value=filter]:checked):not(:has([data-co-rows=rules]>.co-rule)) .co-again,
+.co-form:not(:has(input[name=mode][value=filter]:checked)):not(:has([data-co-panel=chosen] input:checked)) .co-again,
+.co-panel:not(:has([data-co-rows=rules]>.co-rule+.co-rule)) .co-match{display:none}
+/* People picked one by one get it whatever their role is. */
+.co-form:has(input[name=mode][value=chosen]:is(:checked,[type=hidden])):has(input[name='people[]']:checked):not(:has(input[name='clients[]']:checked)) .co-whom{display:none}
+/* All of them side by side, or all below each other: never one alone on a second row. */
+.co-modes{--co-room:430px;display:flex;flex-wrap:wrap;margin-bottom:var(--s-1)}
+.co-modes:has(>.cm-choice:nth-of-type(3)){--co-room:624px}
+.co-modes>.cm-choice{flex:1 1 calc((var(--co-room) - 100%)*999);min-width:0}
+.co-modes small{text-wrap:balance}
+.co-again .text-link{min-height:44px;margin-block:-12px}
+a.co-jump{justify-content:flex-start;gap:8px;min-height:44px;font-variant-numeric:tabular-nums}
+.co-jump .i{width:14px;height:14px}
+@media(min-width:981px){a.co-jump{pointer-events:none}.co-jump .i{display:none}}
+
+/* ── 2 · A condition: one row that says what it is about, with its values to tick ─ */
+.co-rules{display:flex;flex-direction:column;gap:30px}
+.co-rules:not(:has(>.co-rule)){display:none}
+.co-rule{position:relative;display:flex;flex-direction:column;gap:var(--s-3);min-width:0;padding:12px 10px 16px 18px;border-radius:var(--r-inner);background:#ffffff8c;box-shadow:inset 0 0 0 1px #1a1b1d14}
+/* How this one goes with the one above it. */
+.co-rule+.co-rule::before{content:'en';position:absolute;top:-26px;left:18px;font-size:14px;color:var(--grey)}
+.co-form:has(input[name=match][value=any]:checked) [data-co-rows=rules]>.co-rule+.co-rule::before,[data-co-rows=except]>.co-rule+.co-rule::before{content:'of'}
+.co-rule-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 8px}
+.co-rule-head>b{font-size:16px;line-height:1.35}
+.co-rule>.co-values,.co-rule>.co-search,.co-rule>.co-within,.co-rule>.cm-error{margin-right:8px}
+.co-is{display:inline-flex;padding:3px;border-radius:var(--r-pill);background:#1a1b1d0d}
+.co-is label{position:relative;display:grid;place-items:center;min-height:38px;padding:0 14px;border-radius:var(--r-pill);font-size:14px;color:var(--grey);cursor:pointer}
+.co-is input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.co-is label:has(input:checked){color:var(--ink);background:var(--milk);box-shadow:0 1px 3px #1a1b1d24}
+.co-is label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.co-drop{width:44px;border-radius:50%;color:var(--grey)}
+.co-drop .i{width:15px;height:15px}
+@media(hover:hover){.co-drop:hover{color:var(--ink);background:var(--plate)}}
+.co-values{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.co-values.is-long{max-height:234px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-block:-4px;padding-block:4px 20px;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),#0000);mask-image:linear-gradient(#000 calc(100% - 26px),#0000)}
+/* A chip to tick keeps its width: the check takes the place of the air around the word. */
+label.co-tick{position:relative;flex-direction:row;gap:6px;min-height:44px;padding:0 20px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--t-1) var(--ease-soft)}
+.co-tick input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.co-tick .i{display:none;flex:none;stroke-width:2}
+label.co-tick:has(input:checked){padding:0 10px;color:var(--milk);background:var(--ink);box-shadow:none}
+.co-tick:has(input:checked) .i{display:block}
+.co-tick:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+@media(hover:hover){.co-tick:not(:has(input:checked)):hover{background:var(--milk);box-shadow:inset 0 0 0 1px #1a1b1d40}}
+.co-days{white-space:nowrap}
+label.co-days{font-weight:var(--w-text);flex-direction:row;align-items:center;gap:8px;font-size:15px;color:var(--grey)}
+.co-days input{width:68px;margin:0 3px;min-height:40px;padding:0 6px;border-radius:12px;text-align:center;font-variant-numeric:tabular-nums}
+.co-days input::-webkit-inner-spin-button{display:none}
+.co-match{align-self:flex-start}
+.co-match label{white-space:nowrap}
+/* What there is to add: every condition, in groups, to find by typing. */
+.co-add>summary{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;list-style:none;cursor:pointer}
+.co-add>summary::-webkit-details-marker{display:none}
+.co-add>summary .i{width:17px;height:17px;transition:transform var(--t-2) var(--ease-soft)}
+.co-add[open]>summary .i{transform:rotate(45deg)}
+.co-add-panel{display:flex;flex-direction:column;gap:var(--s-4);margin-top:var(--s-3);padding:18px;border-radius:var(--r-inner);background:#ffffff8c;box-shadow:inset 0 0 0 1px #1a1b1d14}
+.co-add-panel>div{display:flex;flex-direction:column;gap:var(--s-4)}
+.co-add-group{display:flex;flex-direction:column;gap:var(--s-2)}
+.co-quick{display:flex;flex-direction:column;gap:var(--s-2)}
+.co-add-group>small,.co-quick>small{font-size:14px}
+label.co-search{position:relative;display:block}
+.co-search .i{position:absolute;top:14px;left:16px;width:17px;height:17px;color:var(--grey);pointer-events:none}
+.co-search input{min-height:46px;padding:0 16px 0 43px;border-color:#1a1b1d2e;border-radius:var(--r-pill)}
+.co-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+
+/* ── 3 · Clients picked by hand ───────────────────────────────────────────── */
+.co-pick{display:flex;flex-direction:column;gap:var(--s-3)}
+.co-clients{list-style:none;margin:0;padding:0;max-height:min(560px,64svh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:var(--r-inner);background:#ffffff8c;box-shadow:inset 0 0 0 1px #1a1b1d14}
+.co-client{position:relative;padding:0 18px}
+.co-client+.co-client{border-top:1px solid var(--line)}
+label.co-client-name{flex-direction:row;align-items:center;gap:14px;min-height:66px;padding:9px 0;cursor:pointer}
+.co-client-name>input,.co-people .cm-check input{flex:none;width:20px;height:20px;margin:0;padding:0;accent-color:#222327;cursor:pointer}
+.co-client-name .topic b{font-size:16px;line-height:1.3}
+.co-client-name .topic small{margin-top:2px;font-size:14px}
+.co-client:has(>.co-people) .co-client-name{padding-right:148px}
+.co-people>summary{position:absolute;top:11px;right:10px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:var(--r-pill);font-size:14px;color:var(--grey);list-style:none;cursor:pointer}
+.co-people>summary::-webkit-details-marker{display:none}
+.co-people>summary .i{width:14px;height:14px;transition:transform var(--t-2) var(--ease-soft)}
+.co-people[open]>summary .i{transform:rotate(180deg)}
+@media(hover:hover){.co-people>summary:hover{color:var(--ink);background:var(--plate)}}
+.co-people>div{padding:0 0 10px 34px}
+.co-people .cm-check{align-items:center;padding:4px 0;font-size:15px}
+.co-people .cm-check small{display:inline;margin:0 0 0 8px;font-size:14px}
+/* A client that is ticked as a whole goes before the people in it. */
+.co-people p{display:none;padding-bottom:4px}
+.co-client:has(input[name='clients[]']:checked) .co-people p{display:block}
+.co-client:has(input[name='clients[]']:checked) .co-people .cm-check{color:var(--grey)}
+
+/* ── 4 · What the choice leads to: the number, who gets it, and who does not ─ */
+.co-reach{gap:var(--s-3);transition:opacity var(--t-1) var(--ease-soft)}
+.co-reach[aria-busy=true]{opacity:.62}
+.co-reach h2:focus{outline:none}
+.co-reach>.blockhead:not(#_){margin-bottom:-6px}
+.cm-card .co-total{display:flex;align-items:baseline;gap:12px;padding-block:2px;color:var(--ink)}
+.co-total b{font-size:clamp(50px,4.3vw,66px);font-weight:var(--w-display);letter-spacing:-.06em;line-height:.92;font-variant-numeric:tabular-nums}
+.co-total span{font-size:17px;line-height:1.35;color:var(--grey)}
+.co-total.is-empty span{font-size:20px;color:var(--ink)}
+.co-ways{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--grey)}
+.co-ways li{display:inline-flex;align-items:center;gap:8px}
+.co-ways .i{width:16px;height:16px}
+.co-problem{display:flex;gap:10px;color:var(--clay)}
+.cm-card .co-problem{font-size:15px;color:var(--clay)}
+.co-problem .i{flex:none;width:18px;height:18px;margin-top:2px}
+/* Who gets it, or who does not: one of the two at a time, both numbers always in view. */
+.co-views{display:grid;grid-template-columns:1fr 1fr;margin-top:var(--s-1)}
+.co-views em{margin-left:3px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.co-reach:has(input[name=bekijk][value=wel]:checked) .co-no,.co-reach:has(input[name=bekijk][value=niet]:checked) .co-yes{display:none}
+.co-lists{min-width:0}
+.co-people-list{list-style:none;margin:0;padding:0}
+.co-people-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:58px;padding:7px 0;border-top:1px solid var(--line)}
+.co-yes>.co-people-list>li:first-child{border-top:0}
+.co-people-list .topic :is(b,a){font-size:15px;line-height:1.35}
+.co-people-list .topic small{margin-top:1px;font-size:14px}
+.co-leave{min-height:44px;margin-right:-10px;padding:0 10px;border-radius:var(--r-pill);font-size:14px;color:var(--grey)}
+@media(hover:hover){.co-leave:hover{color:var(--ink);background:var(--plate)}}
+/* Beside the form the names scroll in the card, so there all of them are in it; below it the first ones, and a button for the rest. */
+.co-all{display:none}
+@media(max-width:980px){
+ .co-reach:has([data-co-all]:not(:checked)) .co-rest{display:none}
+ .co-all{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:-8px;cursor:pointer}
+ .co-all:has(:checked),.co-reach:has(input[name=bekijk][value=niet]:checked) .co-all{display:none}
+ .co-all:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+}
+.co-more{display:flex;flex-direction:column}
+.co-more>summary{display:inline-flex;align-items:center;min-height:48px;width:max-content;list-style:none;cursor:pointer}
+.co-more>summary::-webkit-details-marker{display:none}
+.co-more[open] .co-shut,.co-more:not([open]) .co-opened{display:none}
+:is(.co-no,.co-folds) details+details{border-top:1px solid var(--line)}
+:is(.co-no,.co-folds) summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:center;gap:12px;min-height:50px;font-size:15px;list-style:none;cursor:pointer}
+:is(.co-no,.co-folds) summary::-webkit-details-marker{display:none}
+:is(.co-no,.co-folds) summary em{color:var(--grey);font-variant-numeric:tabular-nums}
+:is(.co-no,.co-folds) summary .i{width:14px;height:14px;color:var(--grey);transition:transform var(--t-2) var(--ease-soft)}
+:is(.co-no,.co-folds) details[open]>summary .i{transform:rotate(180deg)}
+:is(.co-no,.co-folds) .co-people-list{padding:0 0 8px 0}
+:is(.co-no,.co-folds) .co-people-list li:first-child{border-top:0}
+.co-notes{display:flex;flex-direction:column;gap:6px;padding-top:var(--s-4);border-top:1px solid var(--line)}
+.co-notes .cm-quiet,.co-panel .cm-quiet,.co-card>.cm-quiet{font-size:14px}
+@media(min-width:981px){
+ /* The card fits the window above the bar, so the number stays in view and only the names scroll. */
+ .cm-side.is-sticky>.co-reach{max-height:calc(100svh - var(--oz-bar-bottom,84px) - 112px)}
+ .cm-side.is-sticky>.co-reach.is-fixed{max-height:calc(100svh - var(--oz-bar-bottom,84px) - 40px)}
+ .cm-side.is-sticky>.co-reach>:not(.co-lists){flex:none}
+ .cm-side.is-sticky>.co-reach>.co-lists{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:0 -14px -12px 0;padding:0 14px 12px 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),#0000);mask-image:linear-gradient(#000 calc(100% - 22px),#0000)}
+}
+@media(max-width:560px){
+ .co-rule-head{grid-template-columns:minmax(0,1fr) auto}
+ .co-rule-head>.co-drop{grid-column:2;grid-row:1}
+ .co-rule-head>.co-is{grid-column:1/-1;grid-row:2;justify-self:start}
+ .co-client-name>.km-avatar{display:none}
+ .co-client:has(>.co-people) .co-client-name{padding-right:46px}
+ .co-people>summary>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .co-people>summary{justify-content:center;width:44px;padding:0}
+}
+/* The smallest phones: both buttons of the bar on one row. */
+@media(max-width:400px){
+ .co-form .cm-savebar>.pill{padding-inline:16px}
+ .co-form .cm-savebar>.pill+.pill .i{display:none}
+ .co-match label{padding:0 9px}
+ .co-more-words{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+
+/* ── 5 · Groups: the choices Pascal keeps ─────────────────────────────────── */
+.co-group{grid-template-columns:auto minmax(0,1fr) auto 18px}
+.co-group .cm-when{font-size:15px;color:var(--ink)}
+.cm-card .co-lead{max-width:62ch}
+.cm-card .blockhead label{display:inline;font:inherit;letter-spacing:inherit;color:inherit}
+.cm-card>input.co-name{min-height:54px;font-size:18px}
+/* A list that is the whole card: its first and last row bring the air. */
+.cm-card>.cm-rows.co-first:not(#_){margin-top:-14px}
+.co-form:has([data-co-rule=groep]) .co-again{display:none}
+@media(max-width:720px){.co-group{grid-template-columns:auto minmax(0,1fr)}.co-group>.cm-icon{grid-row:1/3}.co-group .cm-when{font-size:14px;color:var(--grey)}}
+
+/* ── 6 · Addresses that get no news or no mail ────────────────────────────── */
+form.co-find{display:flex;flex-direction:row;align-items:center;gap:var(--s-2)}
+.co-find .co-search{flex:1;min-width:0}
+.co-find .pill{align-self:auto;min-height:46px}
+nav.co-kinds{justify-content:flex-start}
+.co-kinds>a.cm-chip{flex:none;white-space:nowrap}
+.co-addresses+.pages{margin-top:0}
+.co-address{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:6px 24px;padding:14px 0}
+.co-address .topic b{font-size:16px;line-height:1.35}
+.co-address .topic small{margin-top:2px;font-size:14px;line-height:1.5}
+.co-fill{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;font-size:15px;line-height:1.35}
+.co-fill a{display:inline-flex;align-items:center;min-height:44px}
+.co-notes-of{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.co-notes-of>li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:44px}
+.co-notes-of li>span{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.co-notes-of small{font-size:14px;color:var(--grey);line-height:1.4}
+.co-notes-of form{display:flex}
+form.co-address-form .pill{align-self:flex-start}
+.co-address-form .cm-choices{grid-template-columns:minmax(0,1fr)}
+.co-address-form:has(input[name=wat][value=nieuws]:checked) .co-why{display:none}
+@media(max-width:720px){.co-address{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0}}
+
+/* ── 7 · The page Communicatie in a dossier ───────────────────────────────── */
+/* One message: the title is the link and covers the row, so what happened per person is not read out as its name. */
+.co-post{position:relative;display:grid;grid-template:auto 1fr/auto minmax(0,1fr) auto 18px;align-items:center;gap:0 18px;padding:15px 0}
+.co-post>.cm-day{grid-row:1/3;align-self:start}
+.co-post>a{justify-self:start;min-height:0;max-width:100%;padding:4px 0}
+.co-post>a::after{content:'';position:absolute;inset:0}
+.co-post>a:focus-visible{outline:none}
+.co-post:has(>a:focus-visible){outline:2px solid var(--focus);outline-offset:3px;border-radius:12px}
+.co-post>a b{font-size:clamp(16px,1.1vw,18px);line-height:1.3}
+.co-post-side{display:inline-flex;align-items:center;gap:14px;min-height:31px}
+.co-post>.i{width:17px;height:17px;color:var(--grey);transition:transform .3s var(--easing)}
+.co-post-people{grid-column:2/-1;align-self:start;font-size:14px;line-height:1.5;color:var(--grey)}
+.co-post-people ul{display:flex;flex-direction:column;gap:2px;list-style:none;margin:0;padding:0}
+.co-post-people b{margin-right:3px;font-weight:var(--w-text);color:var(--ink)}
+.co-post-people .co-more{position:relative;z-index:1;width:max-content;max-width:100%}
+.co-post-people .co-more>summary{min-height:44px;margin-bottom:-8px;font-size:14px}
+:is(.co-post-people li,.topic small).co-bad{color:var(--alert)}
+/* From an earlier year: the leaf only has a day and a month. */
+.co-year{padding:22px 0 8px;font-size:15px;font-weight:var(--w-strong);font-variant-numeric:tabular-nums}
+.co-year+.co-post{border-top:0}
+.co-folds>div{margin-top:-6px}
+.co-folds:last-child>div{margin-bottom:-14px}
+.co-folds .co-people-list li>small{font-size:14px;color:var(--grey);white-space:nowrap}
+.co-folds .inline{margin-bottom:12px}
+/* Who gets mail: a name with the address, and under it what stands in the way. */
+.co-reachable>li{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:14px 0}
+:is(.co-reachable,.co-advices) .topic b{font-size:16px;line-height:1.35}
+:is(.co-reachable,.co-advices) .topic small{margin-top:2px;font-size:14px;line-height:1.45}
+.co-note-of{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.co-note-of small{font-size:14px;color:var(--grey);line-height:1.4}
+small.co-gets{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--grey)}
+.co-gets .i{flex:none;width:14px;height:14px;color:#2f6b4f}
+form.co-news{display:flex;flex-direction:column;align-items:stretch;gap:var(--s-2)}
+.co-news .pill{align-self:flex-start}
+/* Labels and advice. */
+form.co-labels{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:var(--s-3)}
+.co-labels .cm-chip .i{width:11px;height:11px;color:var(--grey)}
+.co-labels .cm-chip>button{position:relative}
+.co-labels .cm-chip>button::after{content:'';position:absolute;inset:-8px -6px}
+@media(hover:hover){.co-labels .cm-chip>button:hover{background:var(--plate)}}
+.co-label-add{display:flex;gap:var(--s-2)}
+.co-label-add input{flex:1;min-width:0;min-height:46px;padding:0 18px;border-color:#1a1b1d2e;border-radius:var(--r-pill)}
+.co-label-add .pill{flex:none;align-self:auto;min-height:46px}
+.co-advices>li{display:flex;flex-direction:column;gap:2px;padding:14px 0 6px}
+.co-advices .topic b{margin-top:1px}
+.co-advice-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
+.co-advice-do{display:flex;flex-wrap:wrap;gap:0 20px}
+.co-advice-do form{display:flex}
+.co-advice-do .inline{font-size:15px}
+.co-advice-do .i{width:14px;height:14px}
+.cm-card>.co-folds{border-top:1px solid var(--line);margin-bottom:-14px}
+.cm-card>.co-folds form{display:flex}
+/* The mail or the page as this client has it, in a window. */
+#co-letter{width:min(94%,860px)}
+#co-letter h2{margin-bottom:var(--s-4);font-size:clamp(24px,2.2vw,32px);letter-spacing:-.045em;line-height:1.12}
+.co-letter{display:flex;flex-direction:column;gap:var(--s-4)}
+.co-letter-tools{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}
+.co-letter-tools:not(:has(>:not([hidden]))){display:none}
+.co-letter .cm-seg{flex-wrap:wrap;border-radius:23px}
+.co-letter .cm-screen{transition:opacity var(--t-1) var(--ease-soft)}
+.co-letter .cm-screen[aria-busy=true]{opacity:.5}
+.co-letter .cm-frame{height:62svh}
+.co-letter>.inline{align-self:flex-start}
+@media(max-width:720px){
+ .co-post{grid-template:auto auto 1fr/auto minmax(0,1fr);gap:0 14px}
+ .co-post>.cm-day{grid-row:1/4}
+ .co-post>.i{display:none}
+ .co-post-side{grid-column:2;grid-row:3;margin-top:6px}
+ .co-post-people{grid-column:2}
+ .co-post-people ul{gap:6px}
+ .co-post-people b{display:block;margin:0}
+ .co-post-side .l-status{font-size:13px;padding:5px 10px}
+}
+@media(prefers-reduced-motion:reduce){.co-add>summary .i,.co-people>summary .i,:is(.co-no,.co-folds) summary .i,.co-reach,.co-post>.i,.co-letter .cm-screen{transition:none}}
+@media(forced-colors:active){.co-tick:has(input:checked),.co-is label:has(input:checked){outline:2px solid Highlight}}

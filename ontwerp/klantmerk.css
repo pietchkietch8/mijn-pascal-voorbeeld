@@ -1,0 +1,62 @@
+/* Klantmerk. <x-client-avatar> is .mp-swatch (identiteit.css) with an image on top: Pascal's own icon, the favicon or
+   the Huisstijl image, centred on a calm plate tinted with the client's cover colour. Without an image the pattern stays. */
+.km-avatar{flex:none}
+.km-avatar.km-xs{width:22px;border-radius:7px}
+.km-avatar.km-sm{width:32px;border-radius:10px}
+.km-avatar.km-lg{width:64px;border-radius:18px}
+.km-avatar.km-image{background:color-mix(in oklab,var(--paper-color) 22%,#fffefb);box-shadow:inset 0 0 0 1px #1c1c2a17}
+.km-avatar.km-image[data-plate="dark"]{background:color-mix(in oklab,var(--paint) 82%,#0d0d12)}
+.km-avatar.km-image::before{content:none}
+/* .client-line img and .customer img (portaal.css, basis.css) give images a lime tile of their own: not here. */
+.km-avatar.km-image>img{display:block;width:100%;height:100%;margin:0;box-sizing:border-box;padding:17%;object-fit:contain;background:none;border-radius:0}
+.km-avatar.km-xs.km-image>img{padding:13%}
+.km-avatar.km-image[data-fit="wide"]>img{padding:7%}
+.km-avatar.km-image[data-fit="full"]>img{padding:0;object-fit:cover}
+@media(forced-colors:active){
+ .km-avatar.km-image{display:block;border:1px solid CanvasText}
+}
+
+/* Next to a name in a heading or a group title. */
+.km-inline{display:inline-flex;align-items:center;gap:.5em;min-width:0}
+.km-inline>.km-avatar{align-self:center}
+/* In running text (Verwante bedrijven): the tile sits on the line and stays with the name after it. */
+.km-run{white-space:nowrap}
+.km-run>.km-avatar{display:inline-block;vertical-align:-.4em;margin-right:.3em}
+.km-run>a{white-space:normal}
+/* Dossier header: the largest tile, next to the client's name (which may wrap). */
+.title-stack h1:has(>.km-title-mark){display:flex;align-items:center;gap:.3em}
+.km-title-mark{flex:none}
+@media(max-width:720px){.km-title-mark.km-lg{width:52px;border-radius:15px}}
+
+/* Dossier: Klantmerk card. */
+.km-card .km-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.km-card .km-row p{margin:0;flex:1 1 220px}
+.km-card .km-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.km-card .km-actions form{display:contents}
+.km-card .km-note{color:var(--muted,#5d5d6a);font-size:.92em;margin:10px 0 0}
+
+/* Huisstijl editor: Voorstel van de website. */
+.km-proposal{margin-block:18px}
+.km-proposal h2{margin:0 0 4px}
+.km-proposal .km-lead{margin:0 0 14px;color:var(--muted,#5d5d6a)}
+.km-proposal .rule-note{margin:0 0 10px}
+.km-items{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.km-item{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:12px 14px;border-radius:14px;background:#ffffff9e;box-shadow:inset 0 0 0 1px #1c1c2a12}
+.km-item>input{margin-top:3px;width:18px;height:18px}
+.km-item>label{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 8px;font-weight:600;cursor:pointer}
+.km-item>label small{flex-basis:100%}
+.km-item small{display:block;color:var(--muted,#5d5d6a);font-weight:400;overflow-wrap:anywhere}
+.km-has{display:inline-block;padding:1px 8px;border-radius:99px;background:#1c1c2a0f;font-size:.82em;font-weight:500;white-space:nowrap}
+.km-item .km-preview{grid-column:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.km-item .km-image-preview{display:block;max-width:220px;max-height:84px;width:auto;height:auto;padding:8px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #1c1c2a14;object-fit:contain}
+.km-item:has(.km-colours){grid-template-columns:1fr}
+.km-colours-title small{display:block}
+.km-colours{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;margin:0;padding:0;list-style:none}
+.km-colour{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 8px;border-radius:12px;background:#ffffffb0;box-shadow:inset 0 0 0 1px #1c1c2a12}
+.km-colour .km-chip{flex:none;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px #00000018}
+.km-colour label{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:500;cursor:pointer}
+.km-colour label:has(:disabled){cursor:default}
+.km-colour input{flex:none;width:18px;height:18px;margin:0}
+.km-colour small{display:block;color:var(--muted,#5d5d6a);font-size:.8em}
+.km-proposal .km-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.km-failure{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff3f0;color:#6b2316;box-shadow:inset 0 0 0 1px #6b231620}
