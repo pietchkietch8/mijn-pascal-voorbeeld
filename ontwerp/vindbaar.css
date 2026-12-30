@@ -1,0 +1,338 @@
+/* Vindbaarheid: a website that AI and search engines can read, understand and show (GEO). The panel in the Aanbod, the check on the
+   page of the website, and Pascal's overview of every website. The drawing and its colours: offer-art and aanraders.css, where the
+   meter lives too. */
+
+/* ── The panel in the Aanbod: the one dark card of the shop, with its own night and light ── */
+.geo-panel{container:geo/inline-size;overflow:clip;border-radius:var(--radius);color:#fff;background:var(--lk-card);box-shadow:var(--depth)}
+.geo-top{display:grid}
+.geo-words{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:2px clamp(22px,4.4cqi,52px) 0}
+.geo-name{margin:0;font-size:15px;font-weight:var(--w-strong);letter-spacing:-.02em;line-height:1.3;color:#ffffffc9}
+.geo-goal{margin:8px 0 0;font-size:clamp(31px,3.1vw,48px);font-weight:var(--w-display);letter-spacing:-.052em;line-height:1.03;color:#fff;text-wrap:balance}
+.geo-lede{margin:14px 0 0;max-width:46ch;font-size:clamp(16px,1.2vw,18px);line-height:1.45;color:#ffffffc9;text-wrap:pretty}
+.geo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px}
+.geo-actions>.store-cta.primary{color:var(--ink);background:#fff;box-shadow:0 12px 26px -14px #000}
+.geo-actions>.store-cta:not(.primary){color:#fff;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff4d}
+.geo-actions>.inline{min-height:44px;color:#fff;text-decoration-color:#ffffff59}
+.geo-actions .store-price,.geo-actions .store-price .store-from,.geo-actions .store-price small{color:#ffffffb8}
+.geo-actions .store-price b{color:#fff}
+/* On a phone the picture comes first, as on an aanrader. */
+.geo-art{--lk-height:clamp(180px,50cqi,250px);order:-1;position:relative;height:var(--lk-height)}
+.geo-art>.oa{position:absolute;inset:0 auto auto 50%;width:min(100%,calc(var(--lk-height)*2.05));height:100%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(0deg,transparent,#000 11%);mask-image:linear-gradient(0deg,transparent,#000 11%)}
+
+.geo-look{padding:30px clamp(22px,4.4cqi,52px) 0}
+.geo-look h4{margin:0 0 12px;font-size:14.5px;font-weight:var(--w-strong);letter-spacing:-.015em;line-height:1.35;color:#ffffffc9}
+.geo-score{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:16px}
+.geo-score h4{margin:0;font-size:19px;letter-spacing:-.03em;color:#fff;overflow-wrap:anywhere}
+.geo-score small{color:#ffffffb8}
+.geo-score .vb-meter{max-width:340px}
+.geo-points{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.geo-points li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:2px 14px;padding:14px 16px;border-radius:var(--r-inner);background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff17}
+.geo-sign{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffffff17}
+.geo-sign .i{width:19px;height:19px}
+.geo-point{min-width:0;display:grid;gap:3px}
+.geo-points b{font-size:16px;letter-spacing:-.025em;line-height:1.25}
+.geo-points small{font-size:14px;line-height:1.4;color:#ffffffb8;text-wrap:pretty}
+.geo-state{grid-column:2/-1;display:inline-flex;align-items:center;gap:6px;width:max-content;margin-top:6px;padding:3px 11px;border-radius:99px;font-size:13px;font-weight:var(--w-strong);line-height:1.5}
+.geo-points .is-ok .geo-state{padding-inline:0;color:var(--lime)}
+.geo-points .is-ok .geo-sign{color:var(--lime)}
+.geo-points .is-fix{background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff2b}
+.geo-points .is-fix .geo-state{color:#4a2a10;background:#f8d3a6}
+.geo-state .i{width:15px;height:15px;stroke-width:2.4}
+/* Still open: it says what it is about and steps back. */
+.geo-points .is-unknown{background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff12}
+.geo-points .is-unknown .geo-sign{background:#ffffff0d;color:#ffffffb8}
+.geo-points .is-unknown b{color:#ffffffde}
+.geo-points .is-unknown .geo-state{padding-inline:0;color:#ffffffb8}
+
+/* How it goes: three words with a line each, on the floor of the panel. */
+.geo-steps{list-style:none;margin:26px 0 0;padding:20px clamp(22px,4.4cqi,52px) 24px;display:grid;gap:14px;counter-reset:geo;border-top:1px solid #ffffff17;background:#ffffff0a}
+.geo-steps li{counter-increment:geo;display:grid;grid-template-columns:26px minmax(0,1fr);align-content:start;gap:1px 12px}
+.geo-steps li::before{content:counter(geo);grid-row:1/3;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:12.5px;font-weight:var(--w-strong);font-variant-numeric:tabular-nums;background:#ffffff1f}
+.geo-steps b{font-size:15.5px;letter-spacing:-.02em}
+.geo-steps span{font-size:14px;line-height:1.4;color:#ffffffb8;text-wrap:pretty}
+.geo-note{margin:14px 0 0;max-width:120ch;font-size:13.5px;line-height:1.45;color:var(--quiet)}
+
+/* On a phone what is in order takes one line, and what is still open two: only what can be better explains itself. */
+@container (max-width:559px){
+ .geo-points li[class]{padding:13px 14px;column-gap:12px}
+ .geo-points .is-ok,.geo-points .is-unknown{align-items:center}
+ .geo-points .is-ok small,.geo-points .is-unknown small{display:none}
+ .geo-points .is-ok .geo-state{grid-area:1/3;margin:0}
+ .geo-points .is-unknown{row-gap:0}
+ .geo-points .is-unknown .geo-sign{grid-row:1/3}
+ .geo-points .is-unknown .geo-point{align-self:end}
+ .geo-points .is-unknown .geo-state{align-self:start;margin:0;padding-block:0}
+}
+@container geo (min-width:560px){
+ /* The picture is narrower than the panel here: its rings end softly on both sides, and above the words. */
+ .geo-art>.oa{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(0deg,transparent,#000 11%);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(0deg,transparent,#000 11%);-webkit-mask-composite:source-in;mask-composite:intersect}
+ .geo-points{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .geo-points li{grid-column:span 2;grid-template:auto 1fr auto/minmax(0,1fr);gap:12px;padding:16px 17px}
+ .geo-points li:nth-child(n+4){grid-column:span 3}
+ .geo-state{grid-column:1;margin-top:0}
+ .geo-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+ .geo-score{grid-template-columns:minmax(0,auto) minmax(140px,1fr);align-items:center;gap:6px 20px}
+ .geo-score small{grid-column:1/-1}
+}
+@container geo (min-width:840px){
+ .geo-score{grid-template-columns:minmax(0,auto) minmax(140px,1fr) auto}
+ .geo-score small{grid-column:auto}
+ .geo-top{grid-template:"words art" minmax(290px,auto)/minmax(0,1fr) min(47%,620px)}
+ .geo-words{grid-area:words;justify-content:center;padding-block:clamp(30px,4cqi,50px) 8px;padding-right:12px}
+ .geo-art{grid-area:art;height:auto;container-type:size;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%)}
+ .geo-panel[data-art] .geo-art{--oa-foot:11%}
+ .geo-art>.oa{inset:auto auto var(--oa-base) 50%;width:var(--oa-width);height:auto;aspect-ratio:2;-webkit-mask-image:var(--oa-mask);mask-image:var(--oa-mask);-webkit-mask-composite:source-over;mask-composite:add}
+ .geo-points{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+ .geo-points li:nth-child(n){grid-column:auto}
+}
+@media(forced-colors:active){
+ .geo-panel,.geo-points li{border:1px solid CanvasText}
+}
+
+/* ── Klanten → Vindbaarheid: GEO and the three Google tools over all websites, each in the colours of its drawing ── */
+.vb-run{display:flex;flex-direction:row;align-items:center;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end}
+.vb-tiles{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vb-tile{--vb-ok:#4f9f78;--vb-better:#e9cd86;--vb-fix:#e3a15f;--vb-told:#a29ad6;--vb-rest:#1a1b1d26;container-type:inline-size;display:flex;flex-direction:column;min-width:0;padding:18px 20px;border-radius:var(--radius);color:var(--lk-text);background:var(--lk-card);box-shadow:var(--edge),var(--depth)}
+.vb-tile[data-art=geo]{--vb-ok:var(--lime);--vb-fix:#f0b57a;--vb-rest:#ffffff40;box-shadow:var(--depth)}
+.vb-tile[data-art=analytics]{--vb-fix:#cf7a2c}
+.vb-tile-name{display:flex;align-items:center;gap:11px}
+.vb-tile h2{min-width:0;font-size:15.5px;font-weight:var(--w-strong);letter-spacing:-.025em;line-height:1.22;text-wrap:balance}
+.vb-sign{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;color:var(--grey);background:#1a1b1d0b}
+.vb-sign .i{width:18px;height:18px}
+.vb-tile .vb-sign{color:var(--lk-text);background:#ffffff8f}
+.vb-tile[data-art=geo] .vb-sign{background:#ffffff1f}
+.vb-tile-count{display:flex;align-items:flex-end;gap:9px;min-height:54px;margin:14px 0 13px;font-size:15px;line-height:1.22;color:var(--lk-soft)}
+.vb-tile-count b{font-size:clamp(46px,3.75vw,56px);font-weight:var(--w-display);letter-spacing:-.065em;line-height:.86;color:var(--lk-text);font-variant-numeric:tabular-nums}
+.vb-tile-count span{max-width:12ch}
+.vb-tile-count.is-calm{align-items:center;gap:10px;font-size:20px;letter-spacing:-.035em;color:var(--lk-text)}
+.vb-tile-count.is-calm span{max-width:none}
+.vb-tile-count .i{flex:none;width:20px;height:20px;stroke-width:2.2}
+.vb-split{display:block;width:100%;height:6px;border-radius:99px;background:var(--vb-rest)}
+.vb-split .is-ok{fill:var(--vb-ok)}
+.vb-split .is-better{fill:var(--vb-better)}
+.vb-split .is-fix{fill:var(--vb-fix)}
+.vb-split .is-told{fill:var(--vb-told)}
+/* What the bar shows beside the number above it, each with its colour in the bar. */
+.vb-tile-rest{display:flex;flex-wrap:wrap;gap:1px 13px;min-height:20px;margin:9px 0 0;font-size:13.5px;line-height:1.45;color:var(--lk-soft)}
+.vb-tile-rest span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.vb-tile-rest span::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--vb-rest)}
+.vb-tile-rest .is-ok::before{background:var(--vb-ok)}
+.vb-tile-rest .is-better::before{background:var(--vb-better)}
+.vb-tile-rest .is-told::before{background:var(--vb-told)}
+.vb-tile-foot{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin-top:auto;padding-top:14px;min-height:58px}
+.vb-tile-foot .pill{min-height:44px;padding-inline:18px;font-size:15px;color:var(--lk-ink);background:#fff;box-shadow:0 8px 18px -12px color-mix(in srgb,var(--lk-ink) 60%,transparent),inset 0 0 0 1px #1a1b1d0d}
+.vb-tile-foot small{font-size:13.5px;color:var(--lk-soft)}
+@container (max-width:200px){
+ .vb-tile-count{flex-direction:column;align-items:flex-start;gap:7px;min-height:82px}
+ .vb-tile-count.is-calm{flex-direction:row;align-items:center;font-size:17px;line-height:1.15}
+ .vb-roomy{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(min-width:1081px){.vb-tiles{gap:var(--rhythm);grid-template-columns:repeat(4,minmax(0,1fr))}.vb-tile{padding:20px 22px}}
+@media(max-width:464px){.vb-tile{padding:15px 15px 13px;border-radius:24px}.vb-tile-name{gap:9px}.vb-tile h2{font-size:14.5px}.vb-tile .vb-sign{width:32px;height:32px;border-radius:10px}.vb-tile-count{margin-top:12px}}
+
+/* Which clients: the picture of each beside its name. */
+.vb-who-list .check-line{align-items:center;gap:13px;padding:10px 0}
+.vb-who-list .check-line>span:last-child{min-width:0;overflow-wrap:anywhere}
+.vb-along{padding:14px 16px;border-radius:var(--r-inner);background:#1a1b1d08}
+
+/* ── One line per website: whose it is, how it stands, what is missing. What is in order is quiet ── */
+.vb-list{--vb-cols:minmax(220px,1.3fr) minmax(200px,1.12fr) repeat(3,minmax(112px,.6fr)) 20px;container-type:inline-size;gap:0}
+.vb-list>.blockhead:not(#_){justify-content:flex-start;gap:10px 14px;margin-block:-6px 8px}
+.vb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.vb-chips a{gap:7px;min-height:44px;padding:0 15px;border-radius:var(--r-pill);font-size:14.5px;white-space:nowrap;background:#ffffff80;box-shadow:inset 0 0 0 1px #1a1b1d14;transition:background-color .22s,box-shadow .22s}
+.vb-chips a span{font-size:13px;color:var(--grey);font-variant-numeric:tabular-nums}
+.vb-chips [aria-current]{color:var(--milk);background:var(--graphite);box-shadow:var(--depth)}
+.vb-chips [aria-current] span{color:#ffffffb8}
+.vb-chips .is-fix:not([aria-current]) span{color:var(--clay);font-weight:var(--w-strong)}
+.vb-heads,.vb-row{display:grid;grid-template-columns:var(--vb-cols);align-items:center;gap:18px}
+.vb-heads{min-height:34px;font-size:13.5px;color:var(--quiet)}
+.vb-site{border-top:1px solid var(--line)}
+.vb-group{margin:0;padding:22px 0 9px;font-size:15px;font-weight:var(--w-strong);letter-spacing:-.02em;color:var(--grey)}
+.vb-group:first-child{padding-top:10px}
+.vb-group.is-fix{color:var(--clay)}
+.vb-row.is-ok b{font-weight:var(--w-text);color:var(--grey)}
+.vb-row{min-height:74px;padding:11px 0;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vb-row::-webkit-details-marker{display:none}
+.vb-row>.i{width:17px;height:17px;color:var(--quiet);transition:transform .36s var(--ease-out)}
+.vb-site[open]>.vb-row>.i{transform:rotate(180deg)}
+.vb-who{display:flex;align-items:center;gap:14px;min-width:0}
+.vb-who b{font-size:16.5px;overflow-wrap:anywhere}
+.vb-cell{min-width:0;font-size:14.5px;line-height:1.3;color:var(--quiet)}
+.vb-says{display:flex;align-items:center;gap:7px;width:max-content;max-width:100%}
+.vb-says .i{flex:none;width:15px;height:15px;stroke-width:2.4;color:#3f8a65}
+.vb-cell.is-ok{color:var(--grey)}
+.vb-cell.is-fix:not(.vb-cell-geo) .vb-says{padding:4px 12px;border-radius:99px;font-weight:var(--w-strong);font-size:14px;color:var(--clay);background:var(--warm)}
+/* It is there, but it can be better: the yellow of that answer in the check, lighter than what is missing. */
+.vb-cell.is-better .vb-says{padding:4px 12px;border-radius:99px;font-size:14px;color:var(--honey-ink);background:var(--honey)}
+.vb-cell.is-told:not(.vb-cell-geo) .vb-says{padding:4px 12px;border-radius:99px;font-size:14px;color:#4b4670;background:#ebe9f6}
+.vb-cell-geo{display:grid;gap:8px}
+.vb-cell-geo .vb-meter{max-width:176px}
+.vb-cell-geo.is-fix .vb-says,.vb-cell-geo.is-told .vb-says{color:var(--ink)}
+.vb-cell-geo i:not([class]){font-style:normal;padding:2px 9px;border-radius:99px;font-size:13px;color:#4b4670;background:#ebe9f6}
+.vb-of{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vb-set{display:contents}
+.vb-foot{max-width:104ch;margin:0;padding-inline:4px;font-size:13.5px;line-height:1.5;color:var(--quiet);text-wrap:pretty}
+/* Where the columns don't fit: the name with its website, then GEO, then only what is missing. */
+@container (max-width:899px){
+ .vb-heads{display:none}
+ .vb-row{display:flex;flex-wrap:wrap;gap:10px 7px;padding:15px 0}
+ .vb-who{flex:1 1 calc(100% - 40px)}
+ .vb-row>.i{order:1}
+ .vb-cell-geo{order:2;flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-left:var(--vb-in,60px)}
+ .vb-cell-geo .vb-meter{flex:0 0 clamp(70px,20cqi,112px)}
+ .vb-cell-geo .vb-says{white-space:nowrap}
+ .vb-set{order:3;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;padding-left:var(--vb-in,60px)}
+ .vb-set:not(:has(.is-fix,.is-better,.is-told)),.vb-set>.vb-cell:not(.is-fix,.is-better,.is-told){display:none}
+ .vb-of{position:static;width:auto;height:auto;clip-path:none}
+ .vb-set>.vb-cell:is(.is-fix,.is-better,.is-told){display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:99px;font-size:13.5px;color:var(--clay);background:var(--warm)}
+ .vb-set>.vb-cell.is-better{color:var(--honey-ink);background:var(--honey)}
+ .vb-set>.vb-cell.is-told{color:#4b4670;background:#ebe9f6}
+ .vb-set>.vb-cell .vb-says.vb-says{padding:0;background:none;box-shadow:none;font-size:inherit;font-weight:inherit;text-transform:lowercase}
+}
+@media(max-width:720px){
+ .vb-list>.blockhead:not(#_){gap:8px 12px}
+ .vb-chips{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--card-pad));padding:2px var(--card-pad)}
+ .vb-chips::-webkit-scrollbar{display:none}
+ .vb-chips a{flex:none}
+}
+
+/* ── The whole check of one website, under its line and on the page of the website ── */
+.vb-fold{container-type:inline-size;margin:0 -10px 16px;padding:22px 24px 14px;border-radius:22px;background:#ffffff8a;box-shadow:inset 0 0 0 1px #1a1b1d0d}
+.vb-trouble{display:flex;gap:11px;margin:0 0 18px;padding:12px 16px;border-radius:16px;font-size:15px;line-height:1.45;color:var(--clay);background:var(--warm)}
+.vb-trouble .i{flex:none;width:18px;height:18px;margin-top:2px}
+.vb-cols{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+.vb-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.vb-part{min-width:0}
+.vb-part-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.vb-part :is(h3,h4){margin:0;font-size:18px;font-weight:var(--w-strong);letter-spacing:-.035em;line-height:1.25}
+.vb-part-head small{font-size:14px;color:var(--grey);white-space:nowrap}
+.vb-points{list-style:none;margin:0;padding:0}
+.vb-point{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:0 14px;padding:12px 0}
+.vb-point+.vb-point{border-top:1px solid #1a1b1d12}
+.vb-point>.vb-sign{align-self:start;margin-top:1px}
+.vb-point>.vb-sign[data-art]{color:var(--lk-ink);background:var(--lk-paper)}
+.vb-point.is-ok>.vb-sign:not([data-art]){color:#1f5a3e;background:#e3efe2}
+.vb-point.is-fix>.vb-sign:not([data-art]){color:var(--clay);background:var(--warm)}
+.vb-point b{font-size:16px;letter-spacing:-.025em;line-height:1.3}
+.vb-point .topic{min-width:0}
+.vb-point .topic small{display:block;margin-top:2px;font-size:14px;line-height:1.42;color:var(--grey);overflow-wrap:anywhere;text-wrap:pretty}
+.vb-point .topic small :is(.text-link,.vb-code){white-space:nowrap}
+.vb-does{display:flex;flex-direction:column;align-items:flex-end;gap:7px;min-width:0}
+.vb-does .inline{min-height:32px;font-size:14px;color:var(--grey)}
+.vb-point .topic>b{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px}
+.vb-state{display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:1.35;color:var(--quiet);white-space:nowrap}
+.vb-state .i{width:15px;height:15px;stroke-width:2.4;color:#3f8a65}
+.is-ok .vb-state{color:var(--grey)}
+.is-fix .vb-state{padding:4px 12px;border-radius:99px;font-weight:var(--w-strong);color:var(--clay);background:var(--warm)}
+.is-better .vb-state{padding:4px 12px;border-radius:99px;color:var(--honey-ink);background:var(--honey)}
+.vb-why{max-width:22ch;font-size:13.5px;line-height:1.35;color:var(--quiet);text-align:right;text-wrap:balance}
+.vb-raad.pill{min-height:40px;padding-inline:17px;font-size:14.5px}
+/* What Pascal can say with one tap: the answers beside each other, the one that counts in its colour. */
+.vb-say{display:inline-flex;flex-direction:row;gap:2px;padding:3px;border-radius:var(--r-pill);background:#1a1b1d0f}
+.vb-say button{min-height:40px;padding:0 15px;border-radius:var(--r-pill);font-size:14.5px;white-space:nowrap;color:var(--grey);transition:color .22s,background-color .28s,box-shadow .28s}
+.vb-say button:focus-visible{position:relative;z-index:1}
+.vb-say .is-ok[aria-pressed=true]{color:#fff;background:#2f6b4f;box-shadow:0 5px 12px -7px #2f6b4f}
+.vb-say .is-better[aria-pressed=true]{color:#463608;background:#f4dfa3;box-shadow:0 5px 12px -7px #a98a34}
+.vb-say .is-fix[aria-pressed=true]{color:#4a2a10;background:#f3c795;box-shadow:0 5px 12px -7px #b0733a}
+/* A Google tool: how it stands under what the website says, with recommending it at the end of that line, and what can be better under both. */
+.vb-tool{container:tool/inline-size;grid-template-columns:36px minmax(0,1fr)}
+.vb-tool>.vb-sign{grid-area:1/1/3/2}
+.vb-tool>.vb-does{grid-column:2;flex-flow:row wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.vb-next{margin-left:auto}
+.vb-better{order:1;flex:1 1 100%;display:grid;gap:9px;min-width:0;margin-top:4px}
+.vb-tips{display:flex;flex-flow:row wrap;align-items:center;gap:6px}
+.vb-tips>span{flex:1 1 100%;margin-bottom:1px;font-size:14px;color:var(--grey)}
+.vb-tips button{gap:7px;min-height:40px;padding:0 15px 0 11px;border-radius:var(--r-pill);font-size:14px;letter-spacing:-.015em;white-space:nowrap;color:var(--grey);background:#ffffffb3;box-shadow:inset 0 0 0 1px #1a1b1d1c;transition:color .22s,background-color .28s,box-shadow .28s}
+.vb-tips .i{width:14px;height:14px;stroke-width:2.2}
+.vb-tips [aria-pressed=true]{color:#463608;background:var(--honey);box-shadow:inset 0 0 0 1.5px #dcc277}
+.vb-tips :is([aria-pressed=true] .i-plus,[aria-pressed=false] .i-check){display:none}
+.vb-better>small{font-size:14px;line-height:1.42;color:var(--grey);text-wrap:pretty}
+/* That it stands on the dashboard, or why it can't, takes more room than the button to recommend it. */
+@container tool (max-width:499px){
+ .vb-next:not(form){order:2;margin-left:0;text-align:left}
+}
+/* No room for both on one line: first what can be better, then recommending it. */
+@container tool (max-width:469px){
+ .vb-better{order:0}
+ .vb-next{margin-left:0;text-align:left}
+}
+@container tool (max-width:389px){
+ .vb-tool .vb-say{flex:1 1 100%}
+ .vb-tool .vb-say button{flex:1 1 auto;padding-inline:6px}
+}
+@container tool (max-width:289px){
+ .vb-tool>.vb-sign{grid-row-end:2}
+ .vb-tool>.vb-does{grid-column:1/-1}
+}
+/* GEO on the dashboard, in the night of its own card. */
+.vb-offer{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:13px 14px 13px 20px;border-radius:var(--r-inner);color:#fff;background:var(--lk-card)}
+.vb-offer p{min-width:0;margin:0;display:grid;gap:2px;color:inherit}
+.vb-offer b{font-size:15.5px;letter-spacing:-.025em}
+.vb-offer small{font-size:14px;line-height:1.4;color:#ffffffc9;text-wrap:balance}
+.vb-offer .pill{flex:none;color:var(--ink);background:#fff;box-shadow:0 10px 22px -12px #000}
+.vb-share{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 16px 10px 20px;border-radius:var(--r-inner);background:#1a1b1d09}
+.vb-share b{font-size:15.5px;letter-spacing:-.025em}
+.vb-share small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--grey);text-wrap:balance}
+.vb-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px;padding-top:14px;border-top:1px solid #1a1b1d12}
+.vb-tools form{display:flex}
+.vb-when{font-size:14px;color:var(--grey)}
+.vb-links{display:flex;flex-wrap:wrap;gap:0 20px;margin-left:auto}
+.vb-links .inline{font-size:14.5px}
+.vb-links .i{width:14px;height:14px}
+.vb-hand>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;color:var(--grey);cursor:pointer;list-style:none}
+.vb-hand>summary::-webkit-details-marker{display:none}
+.vb-hand>summary .i{width:14px;height:14px;transition:transform .36s var(--ease-out)}
+.vb-hand[open]>summary .i{transform:rotate(180deg)}
+.vb-hand form{display:grid;gap:14px;padding:4px 0 12px}
+.vb-hand-fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.vb-hand label{font-size:14.5px}
+.vb-hand .pill{justify-self:start}
+@container (min-width:900px){
+ .vb-cols:not(.is-one){grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px clamp(30px,4cqi,56px)}
+ /* The tools take as much room as they need; whether the client reads it stands under the shorter side. */
+ .vb-side+.vb-side{grid-area:1/2/3/3}
+ .vb-cols>.vb-share{grid-area:2/1;align-self:start}
+}
+/* A phone: the words have the whole width, with how it stands beside the name and what can be done under them. */
+@container (max-width:559px){
+ .vb-point{align-items:start;column-gap:13px}
+ .vb-point:not(.vb-tool)>.topic{display:contents}
+ .vb-point:not(.vb-tool)>.vb-sign{grid-area:1/1/4/2}
+ .vb-point:not(.vb-tool)>.topic>b{grid-area:1/2;min-height:25px}
+ .vb-point:not(.vb-tool)>.topic>small{grid-area:2/2/3/-1}
+ .vb-point:not(.vb-tool)>.vb-does{grid-area:1/3;min-height:25px;justify-content:center}
+ .vb-point:not(.vb-tool):has(.vb-say,.vb-raad,.vb-does>.inline)>.topic>b{grid-column:2/-1}
+ .vb-point:not(.vb-tool):has(.vb-say,.vb-raad,.vb-does>.inline)>.vb-does{grid-area:3/2/4/-1;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:8px 12px;margin-top:10px}
+ .vb-offer{flex-wrap:wrap}
+ .vb-links{margin-left:0;flex:1 1 100%}
+}
+@media(max-width:720px){.vb-fold{margin-inline:calc(-1 * var(--card-pad) + 8px);padding:18px 16px 8px;border-radius:20px}}
+
+/* ── What the client reads on the page Website: the same pieces, in a card of the page ── */
+.vb-read{container-type:inline-size}
+.vb-intro{margin:6px 0 0;max-width:88ch;text-wrap:pretty}
+.vb-reading{margin-top:22px}
+.vb-reading+.vb-reading{padding-top:22px;border-top:1px solid var(--line)}
+.vb-host{margin:0 0 14px;font-size:19px;font-weight:var(--w-strong);letter-spacing:-.035em;overflow-wrap:anywhere}
+.vb-reading .vb-meter{margin:8px 0 6px}
+.vb-reading .vb-when{display:block;margin-top:16px}
+.vb-note{margin:0;padding:15px 18px;border-radius:var(--r-inner);font-size:15.5px;line-height:1.45;color:var(--ink);background:#f4f1ea;text-wrap:pretty}
+.vb-note small{display:block;margin-top:5px;font-size:13.5px;color:var(--grey)}
+.vb-hint{font-size:14px;line-height:1.45;color:var(--grey)}
+.vb-own{--vb-in:50px}
+.vb-own>.blockhead:not(#_){justify-content:space-between}
+
+/* While a website is being read: a light goes over its line, and the arrows on the button turn. */
+.vb-site.is-reading>.vb-row{position:relative;isolation:isolate}
+.vb-site.is-reading>.vb-row::before{content:'';position:absolute;inset:4px -14px;z-index:-1;border-radius:16px;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#948ec93d 50%,transparent 70%) 0 0/260% 100%;animation:vb-read 1.3s linear infinite}
+:is(form,button)[aria-busy=true] .i-refresh{animation:vb-turn 1s linear infinite}
+form[aria-busy=true] button{pointer-events:none}
+.vb-run[aria-busy=true] button{pointer-events:auto}
+@keyframes vb-read{from{background-position:130% 0}to{background-position:-60% 0}}
+@keyframes vb-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vb-site.is-reading>.vb-row::before{animation:none;background:#948ec926}:is(form,button)[aria-busy=true] .i-refresh{animation:none}.vb-row>.i,.vb-hand>summary .i{transition:none}}
+@media(forced-colors:active){
+ .vb-tile,.vb-offer{border:1px solid CanvasText}
+ .vb-say [aria-pressed=true],.vb-chips [aria-current]{outline:2px solid Highlight}
+ .vb-split{display:none}
+}

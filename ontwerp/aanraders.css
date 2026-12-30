@@ -1,0 +1,194 @@
+/* What Pascal recommends: the aanraders and "Misschien iets voor jou" on the Overzicht, and the pictures on the tool cards of the
+   Aanbod. Each thing has a drawing (partials/offer-art) and the colours that go with it. An element with data-art gives them to
+   everything in it: --lk-paper is the card, --lk-glow its light side, --lk-ink the words, --lk-mark and --lk-mark-2 what stands
+   out in the drawing. */
+[data-art]{--lk-paper:#d3e6de;--lk-glow:#ebf5f0;--lk-ink:#19443d;--lk-mark:#5aa596;--lk-mark-2:#8fc7ba;--lk-text:var(--lk-ink);--lk-soft:color-mix(in srgb,var(--lk-ink) 80%,transparent);--lk-floor:#ffffff5e;--lk-card:radial-gradient(ellipse 60% 80% at 0 0,#ffffff80,transparent 70%),linear-gradient(105deg,var(--lk-glow) 14%,var(--lk-paper) 72%);--glow:#ffffff8c}
+[data-art=clickhello]{--lk-paper:#d9ecf8;--lk-glow:#e9e3fc;--lk-ink:#0f2c47;--lk-mark:#74c4ee;--lk-mark-2:#a48ff2}
+[data-art=cookiebot]{--lk-paper:#dbe4f0;--lk-glow:#e0f0fd;--lk-ink:#10233c;--lk-mark:#1f9bef;--lk-mark-2:#66bff7}
+[data-art=analytics]{--lk-paper:#f4e1b1;--lk-glow:#fdf3dc;--lk-ink:#43321c;--lk-mark:#dd9327;--lk-mark-2:#f2bd5c}
+[data-art=tagmanager]{--lk-paper:#cbddf3;--lk-glow:#e8f0fb;--lk-ink:#17304c;--lk-mark:#4f8ad3;--lk-mark-2:#86b4ea}
+[data-art=searchconsole]{--lk-paper:#c5e2d3;--lk-glow:#e6f4ec;--lk-ink:#17392b;--lk-mark:#3f9a70;--lk-mark-2:#7cc5a1}
+[data-art=geo]{--lk-paper:#17181f;--lk-glow:#2a2740;--lk-ink:#1d1a33;--lk-mark:#8b80dc;--lk-mark-2:#63b3ad;--lk-text:#fff;--lk-soft:#ffffffc9;--lk-floor:linear-gradient(#fff0,#ffffff0d 46%);--lk-card:radial-gradient(ellipse 48% 92% at 77% -6%,#948ec9bf,transparent 74%),radial-gradient(ellipse 36% 58% at 104% 106%,#3f8f8c9c,transparent 72%),radial-gradient(ellipse 28% 34% at 62% 112%,#d7e5ad47,transparent 74%),#15161c;--glow:#ffffff2e}
+[data-art=strippenkaart]{--lk-paper:#d8e6ae;--lk-glow:#f0f5dd;--lk-ink:#2f3d14;--lk-mark:#93b248;--lk-mark-2:#b9d077}
+[data-art=foto]{--lk-paper:#f2d6c3;--lk-glow:#fcefe6;--lk-ink:#4a2c1e;--lk-mark:#d98c62;--lk-mark-2:#efb593}
+[data-art=social]{--lk-paper:#eed0dc;--lk-glow:#fbedf2;--lk-ink:#45233b;--lk-mark:#cc7c9e;--lk-mark-2:#e7adc4}
+[data-art=campagne]{--lk-paper:#f5caae;--lk-glow:#feecdf;--lk-ink:#4a2614;--lk-mark:#e27e45;--lk-mark-2:#f3ab7f}
+[data-art=merk]{--lk-paper:#d3d0ed;--lk-glow:#eeecf9;--lk-ink:#292444;--lk-mark:#8a80d4;--lk-mark-2:#b3acea}
+[data-art=web]{--lk-paper:#c2dbec;--lk-glow:#e6f1f8;--lk-ink:#1a3347;--lk-mark:#5898c6;--lk-mark-2:#91c0df}
+[data-art=app]{--lk-paper:#d0d6ea;--lk-glow:#ebeef8;--lk-ink:#232b49;--lk-mark:#7284c8;--lk-mark-2:#a3b0e0}
+[data-art=hosting]{--lk-paper:#c6e1df;--lk-glow:#e7f4f2;--lk-ink:#153a3a;--lk-mark:#459894;--lk-mark-2:#85c3bf}
+[data-art=onderhoud]{--lk-paper:#c1e0d1;--lk-glow:#e6f4ec;--lk-ink:#183a2c;--lk-mark:#4f9f78;--lk-mark-2:#8bc9a8}
+[data-art=drukwerk]{--lk-paper:#e9e3cf;--lk-glow:#f8f5ea;--lk-ink:#183f42;--lk-mark:#bcd07a;--lk-mark-2:#d7e5ad}
+[data-art=vrij]{--lk-paper:#dfd9f2;--lk-glow:#f4f1fc;--lk-ink:#3d335f;--lk-mark:#9a8cda;--lk-mark-2:#c0b6ec}
+
+/* ── The drawing ────────────────────────────────────────────────────────── */
+.oa{display:block;width:100%;height:100%;overflow:hidden}
+.oa-paper{fill:#fff}
+.oa-ink{fill:var(--lk-ink)}
+.oa-mark{fill:var(--lk-mark)}
+.oa-1{fill:color-mix(in srgb,var(--lk-ink) 13%,#fff)}
+.oa-2{fill:color-mix(in srgb,var(--lk-ink) 27%,#fff)}
+.oa-chrome{fill:color-mix(in srgb,var(--lk-ink) 7%,#fff)}
+.oa-tint{fill:color-mix(in srgb,var(--lk-paper) 48%,#fff)}
+.oa-soft{fill:color-mix(in srgb,var(--lk-mark) 26%,#fff)}
+[data-art=geo] .oa-tint{fill:color-mix(in srgb,var(--lk-mark) 17%,#fff)}
+.oa-sky{fill:color-mix(in srgb,var(--lk-mark) 34%,#fff)}
+.oa-hill{fill:color-mix(in srgb,var(--lk-mark) 82%,var(--lk-ink))}
+.oa-sun{fill:#fffdf4}
+.oa-high{fill:#dcebb0}
+.oa-gap{fill:none;stroke:color-mix(in srgb,var(--lk-ink) 30%,#fff);stroke-width:1.5;stroke-dasharray:5 5}
+.oa-hole{fill:var(--lk-paper)}
+.oa-ask{fill:#ffffff24;stroke:#ffffff3d;stroke-width:1}
+.oa-g1{stop-color:var(--lk-mark)}
+.oa-g2{stop-color:var(--lk-mark-2)}
+.oa-shade{flood-color:var(--lk-ink)}
+.oa-lines{fill:none;stroke:var(--lk-ink);stroke-opacity:.13;stroke-width:1}
+[data-art=geo] .oa-lines{stroke:#fff;stroke-opacity:.11}
+.oa-rule{fill:none;stroke:color-mix(in srgb,var(--lk-ink) 12%,#fff);stroke-width:1}
+.oa-dash{fill:none;stroke:var(--lk-mark);stroke-width:1.2;stroke-dasharray:2.5 3.5}
+.oa-wire{fill:none;stroke:var(--lk-ink);stroke-opacity:.42;stroke-width:1.6}
+.oa-stroke{fill:none;stroke:var(--lk-mark);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.oa-stroke.is-light{stroke:#fff;stroke-width:2.2}
+.oa-caret{fill:none;stroke:var(--lk-mark);stroke-width:1.8;stroke-linecap:round}
+.oa-focus{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.oa-tick{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.oa-icon{fill:none;stroke:var(--lk-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.oa-icon.is-light{stroke:#fff}
+.oa-icon.is-bold{stroke-width:3.2}
+.oa-spark{fill:var(--lk-mark)}
+/* Words in a drawing: the ones that make it theirs, such as their own address. */
+.oa text{font-family:inherit;letter-spacing:-.01em}
+.oa-t{font-size:12.5px;font-weight:var(--w-strong);fill:var(--lk-ink)}
+.oa-s{font-size:10px;fill:color-mix(in srgb,var(--lk-ink) 62%,#fff)}
+.oa-s.oa-dark{font-weight:var(--w-strong);fill:var(--lk-ink)}
+.oa .oa-light{fill:#fff}
+.oa-s.oa-light{font-weight:var(--w-strong)}
+.oa-t.oa-calm{font-weight:var(--w-text);fill:color-mix(in srgb,var(--lk-ink) 72%,#fff)}
+.oa-big{font-size:38px;font-weight:var(--w-display);fill:var(--lk-ink)}
+.oa-huge{font-size:52px;font-weight:var(--w-display);fill:var(--lk-ink)}
+.oa-quote{font-size:58px;font-weight:var(--w-display);fill:var(--lk-mark-2)}
+.oa .oa-big,.oa .oa-huge{letter-spacing:-.05em}
+.oa-front{transition:transform .7s var(--ease-out)}
+/* Beside words the drawing fills its column (then a container of its own), but never so far that what stands at its sides falls away.
+   In a high column that leaves room above it: it stands on the floor, or hangs in the middle when nothing in it runs down to the
+   edge, and its pattern begins softly. */
+:is(.oz-cta-art,.oz-pick-art,.tool-art,.geo-art){--oa-width:max(100cqw,min(112cqw,200cqh));--oa-room:calc(100cqh - var(--oa-width)/2);--oa-soft:min(12%,max(0px,var(--oa-room))*4);--oa-base:min(0px,var(--oa-room)/2);--oa-mask:linear-gradient(transparent,#000 var(--oa-soft),#000 calc(100% - var(--oa-foot,0px)),transparent)}
+:is([data-art=geo],[data-art=tagmanager],[data-art=foto],[data-art=social],[data-art=merk],[data-art=strippenkaart],[data-art=hosting],[data-art=vrij]) :is(.oz-cta-art,.oz-pick-art,.tool-art,.geo-art){--oa-base:calc(var(--oa-room)/2);--oa-foot:var(--oa-soft)}
+
+/* ── An aanrader: a card of its own between the blocks, the words left and what the client gets for it right ── */
+.dash-cta{display:grid;gap:12px}
+.dash-cta>.mp-preview-note{margin:0}
+/* Two or three in one place share the row, four make two rows. */
+.oz-ctas{display:grid;gap:var(--rhythm);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.oz-ctas:has(>:nth-child(4):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.oz-cta{container:cta/inline-size;min-width:0;overflow:clip;border-radius:var(--radius);color:var(--lk-text);background:var(--lk-card);box-shadow:var(--edge),var(--depth)}
+.oz-cta[data-art=geo]{box-shadow:var(--depth)}
+.oz-cta-card{display:grid;height:100%;grid-template-rows:auto 1fr}
+.oz-cta-art{--lk-height:clamp(120px,37cqi,188px);position:relative;height:var(--lk-height)}
+.oz-cta-art>.oa{position:absolute;inset:0 auto auto 50%;width:min(100%,calc(var(--lk-height)*2.45));transform:translateX(-50%)}
+[data-art=geo] .oz-cta-art>.oa{top:6px}
+.oz-cta-text{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:15px 20px 14px;background:var(--lk-floor)}
+/* The line between them falls outside when the name goes to a line of its own. */
+.oz-cta-by{display:flex;flex-wrap:wrap;align-items:center;gap:4px 29px;margin:0;max-width:100%;overflow:clip;font-size:14px;line-height:1.3;color:var(--lk-text)}
+.oz-cta-by .eyebrow{font-size:14px;color:var(--lk-soft)}
+.oz-cta-by .eyebrow::before{background:var(--lk-mark)}
+.oz-cta-who{position:relative;display:flex;align-items:center;min-height:26px;font-weight:var(--w-strong)}
+.oz-cta-who::before{content:'';position:absolute;left:-15px;top:4px;bottom:4px;width:1px;background:color-mix(in srgb,var(--lk-text) 24%,transparent)}
+.oz-cta-who img{width:auto;height:auto;max-width:106px;max-height:26px}
+.oz-cta h2{margin:8px 0 0;font-size:clamp(25px,2.35vw,34px);line-height:1.08;overflow-wrap:anywhere;text-wrap:balance}
+.oz-cta-text>p:not(.oz-cta-by,.oz-cta-price){margin:10px 0 0;max-width:60ch;font-size:16px;line-height:1.45;text-wrap:balance;color:var(--lk-soft)}
+/* How their own website stands: the meter with the words for GEO, the words alone for a tool. */
+.oz-cta-stands{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;width:100%;margin-top:14px}
+.oz-cta-stands .vb-meter{flex:0 1 190px}
+.oz-cta-stands b{font-size:14.5px;line-height:1.35;color:var(--lk-text)}
+.oz-cta-stands small{flex:1 1 100%;margin-top:-5px;font-size:14.5px;line-height:1.42;color:var(--lk-soft);text-wrap:pretty}
+.oz-cta-price{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:14px 0 0;font-size:14.5px;line-height:1.35;color:var(--lk-soft)}
+.oz-cta-price b{font-size:19px;font-weight:var(--w-strong);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--lk-text)}
+.oz-cta-trial{padding:5px 12px;border-radius:99px;background:#ffffffb8;color:var(--lk-ink);font-size:13.5px;font-weight:var(--w-strong)}
+.oz-cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:auto;padding-top:16px}
+.oz-cta-actions .pill{padding-inline:18px}
+.oz-cta-actions .pill>.i{display:none}
+.oz-cta-actions form{display:flex}
+.oz-cta-actions .inline{padding-inline:6px;color:var(--lk-soft);text-decoration-color:color-mix(in srgb,var(--lk-text) 26%,transparent)}
+.oz-cta-actions .inline:disabled{opacity:.55;cursor:not-allowed}
+.oz-cta[data-art=geo] .primary{color:var(--ink);background:#fff;box-shadow:0 10px 24px -12px #000c}
+/* On the night of GEO the focus ring is white; a dialog that opens from it is light again. */
+[data-art=geo] :is(a,button):focus-visible{outline-color:#fff}
+[data-art=geo] dialog :is(a,button):focus-visible{outline-color:#195ab5}
+@container cta (min-width:450px){
+ [data-art=geo] .oz-cta-art>.oa{top:0;width:calc(var(--lk-height)*2.2)}
+ .oz-cta-art>.oa{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+ .oz-cta-text{padding:20px clamp(24px,4.6cqi,32px) 22px}
+}
+/* The sign in the button and more room, where the card is not as narrow as a phone. */
+@container (min-width:380px){
+ .oz-cta-actions{column-gap:16px}
+ .oz-cta-actions .pill{padding-inline:21px}
+ .oz-cta-actions .pill>.i{display:block}
+}
+@container cta (min-width:840px){
+ .oz-cta-card{grid-template:"text art" minmax(230px,auto)/minmax(0,1fr) min(48%,640px)}
+ .oz-cta-art{grid-area:art;height:auto;container-type:size;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%)}
+ .oz-cta-text{grid-area:text;justify-content:center;padding:26px 8px 26px clamp(28px,3.2cqi,42px);background:none}
+ .oz-cta-actions{margin-top:0;padding-top:18px}
+ .oz-cta .oz-cta-art>.oa{inset:auto auto var(--oa-base) 50%;width:var(--oa-width);height:auto;aspect-ratio:2;-webkit-mask-image:var(--oa-mask);mask-image:var(--oa-mask)}
+}
+@media(max-width:720px){
+ /* One at a time on a phone: several in one place become a row to swipe, with the edge of the next in view, instead of a stack that
+    pushes the rest of the page down. Without JavaScript; every button stays reachable. */
+ .oz-ctas:has(>.oz-cta+.oz-cta){position:relative;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc(100% - 28px);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-12px -4px;padding:12px 4px;scroll-padding-inline:4px}
+ .oz-ctas::-webkit-scrollbar{display:none}
+ .oz-ctas>.oz-cta{scroll-snap-align:start}
+}
+
+/* ── "Misschien iets voor jou": up to three beside each other, the picture on top; one or two have room for it at the side ── */
+.oz-picks{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.oz-picks>li{container:pick/inline-size;display:grid;min-width:0}
+/* On a tablet two beside each other; the third has the row to itself, with its picture at the side. */
+@media(min-width:721px) and (max-width:1000px){
+ .oz-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .oz-picks>li:last-child:nth-child(odd){grid-column:1/-1}
+}
+.oz-pick{display:grid;grid-template-rows:auto 1fr;gap:0;place-content:stretch;place-items:stretch;min-width:0;overflow:clip;border-radius:var(--r-inner);text-align:left;color:var(--lk-text);background:var(--lk-card);box-shadow:inset 0 0 0 1px #1a1b1d0a}
+.oz-pick-art{position:relative;display:block;width:100%;height:clamp(128px,42cqi,172px)}
+.oz-pick-art>.oa{position:absolute;inset:0}
+.oz-pick-text{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;padding:15px 20px 13px;background:var(--lk-floor)}
+.oz-pick .topic{min-width:0}
+.oz-pick .topic b{font-size:18px;font-weight:var(--w-strong);letter-spacing:-.03em;line-height:1.22;overflow-wrap:anywhere}
+.oz-pick .topic small{margin-top:4px;font-size:14.5px;line-height:1.4;text-wrap:balance;color:var(--lk-soft)}
+.oz-pick .privacy-badge{margin-top:10px}
+/* The price or "Voorstel aanvragen" reads as the way on, in the ink of the card. */
+.oz-price{display:flex;align-items:center;gap:8px;min-height:32px;margin-top:auto;padding-top:10px;font-size:14px;color:var(--lk-text);font-weight:var(--w-strong)}
+.oz-price .i{width:16px}
+@container pick (min-width:500px){
+ .oz-pick{grid-template:"text art" minmax(184px,auto)/minmax(0,1fr) min(52%,430px)}
+ .oz-pick-art{grid-area:art;height:auto;container-type:size;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%);mask-image:linear-gradient(90deg,transparent,#000 6%)}
+ .oz-pick-art>.oa{inset:auto auto var(--oa-base) 50%;width:var(--oa-width);height:auto;aspect-ratio:2;transform:translateX(-50%);-webkit-mask-image:var(--oa-mask);mask-image:var(--oa-mask)}
+ .oz-pick-text{grid-area:text;padding:22px 0 18px 24px;background:none}
+}
+/* Phones: one recommendation at a time, a row to swipe with the edge of the next in view (no JavaScript). */
+@media(max-width:720px){
+ .oz-suggestions>.blockhead{gap:0 12px;margin-bottom:0}
+ .oz-picks:has(>li:nth-child(2)){--oz-bleed:var(--card-pad,20px);position:relative;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc(100% - 28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-6px calc(-1 * var(--oz-bleed));padding:6px var(--oz-bleed);scroll-padding-inline:var(--oz-bleed)}
+ .oz-picks::-webkit-scrollbar{display:none}
+ .oz-picks>li{scroll-snap-align:start}
+}
+
+/* How a website stands for AI, as one line per point (partials/findable-meter): in order, can be better, not looked at yet. The words
+   always stand beside it. */
+.vb-meter{display:flex;gap:4px;width:100%;min-width:0}
+.vb-meter i{flex:1;height:6px;border-radius:99px;background:#1a1b1d1f}
+.vb-meter .is-ok{background:#4f9f78}
+.vb-meter .is-fix{background:#e3a15f}
+[data-art=geo] .vb-meter i{background:#ffffff2e}
+[data-art=geo] .vb-meter .is-ok{background:var(--lime)}
+[data-art=geo] .vb-meter .is-fix{background:#f0b57a}
+
+@media(forced-colors:active){
+ .oz-cta,.oz-pick{border:1px solid CanvasText}
+ .vb-meter{display:none}
+ .oa{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .oa-front{transition:none}
+}

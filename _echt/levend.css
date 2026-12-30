@@ -1,0 +1,5 @@
+/* Mijn Pascal, werkend voorbeeld (tools/voorbeeld/echt): de regel onderaan elke pagina van de app (levend.js). */
+.vb-badge{display:flex;width:max-content;max-width:calc(100% - 32px);margin:32px auto 8px;padding:4px 14px;gap:8px;border-radius:100px;font-size:13px;color:var(--grey,#575962);background:#ffffff8a;box-shadow:var(--edge);text-decoration:none}
+.vb-badge:before{content:'';flex:none;align-self:center;width:6px;height:6px;border-radius:50%;background:var(--lime,#d7e5ad);box-shadow:0 0 0 1px #0000001f}
+.vb-badge:hover{color:var(--ink,#1a1b1d)}
+@media print{.vb-badge{display:none}}

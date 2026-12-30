@@ -1,0 +1,188 @@
+/* Dashboard (db-) · what one client sees, and the standard for everyone: a line with a switch per part, and beside it the dashboard
+   itself. communicatie.css is loaded with it (the two segments and the line under the title). How a line, a chip and a switch move
+   under a mouse stands in hover.css. The last part is for the page inside the frame (partials/head-assets). */
+
+/* ── 1 · The page: the switches, and the dashboard that starts next to the title and stays in view ─ */
+.db-desk,#db-dialogs{display:contents}
+.db-main{display:flex;flex-direction:column;gap:var(--rhythm);min-width:0}
+.db-main>*+*:not(#_){margin-top:0}
+.db-stage{display:none}
+@media(min-width:721px){
+ #app>main:has(>.db-desk){display:grid;grid-template-columns:minmax(0,1fr) 316px;grid-auto-flow:dense;align-items:start}
+ #app>main:has(>.db-desk)>*{grid-column:1/-1;min-width:0}
+ #app>main:has(>.db-desk):not(:has(>.oz-subnav))>.heading:not(#_){grid-column:1}
+ .db-main{grid-column:1}
+ .db-stage{grid-column:2;grid-row:span 2;display:grid;grid-template-rows:auto minmax(0,1fr);position:sticky;top:calc(var(--oz-bar-bottom,84px) + 16px);height:calc(100svh - var(--oz-bar-bottom,84px) - 88px);min-height:480px;max-height:940px}
+}
+@media(min-width:981px){
+ #app>main:has(>.db-desk){grid-template-columns:minmax(0,1fr) minmax(0,1.34fr)}
+}
+
+/* ── 2 · A card and its head ──────────────────────────────────────────────── */
+.db-card{min-width:0}
+.db-head{display:grid;gap:2px;margin-bottom:var(--s-3)}
+:is(.db-head h2,.db-title b){font-size:clamp(22px,1.7vw,27px);font-weight:var(--w-display);letter-spacing:-.045em;line-height:1.12}
+:is(.db-state,.db-note):not(details){font-size:15px;line-height:1.45;color:var(--grey);text-wrap:pretty}
+.db-also{display:flex;align-items:flex-start;gap:8px;margin-top:2px}
+.db-also>.i{flex:none;width:17px;height:17px;margin-top:3px}
+.db-state>.text-link{position:relative}
+.db-state>.text-link::after{content:'';position:absolute;inset:-13px -8px}
+:is(.db-state,.db-follow,.db-more,.db-title)>summary{list-style:none;cursor:pointer}
+:is(.db-state,.db-follow,.db-more,.db-title)>summary::-webkit-details-marker{display:none}
+:is(.db-state,.db-follow,.db-more,.db-title)>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:12px}
+:is(.db-state,.db-follow,.db-more,.db-title)>summary>.i{flex:none;width:16px;height:16px;color:inherit;transition:transform var(--t-2) var(--ease-out)}
+:is(.db-state,.db-follow,.db-more,.db-title)[open]>summary>.i{transform:rotate(180deg)}
+/* What this client has otherwise: lilac, as on the rows that are of this client only. */
+.db-state.is-own>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-block:-8px -6px;font-size:15px;font-weight:var(--w-strong);line-height:1.35;color:#5b5290}
+.db-reset{display:grid;justify-items:start;gap:14px;margin:10px 0 6px;padding:18px 20px 20px;border-radius:20px;background:linear-gradient(100deg,#efeafb,#f4f2fb 62%,#f7f6fb)}
+.db-reset ul{list-style:none;display:grid;gap:6px;margin:0;padding:0;font-size:16px;line-height:1.4}
+.db-reset li{position:relative;padding-left:16px}
+.db-reset li::before{content:'';position:absolute;left:1px;top:.58em;width:6px;height:6px;border-radius:50%;background:var(--purple)}
+.db-reset p{font-size:15px;line-height:1.5}
+.db-reset .pill{min-height:44px;gap:10px}
+
+/* ── 3 · The lines: a grip, what it is, and its switch ────────────────────── */
+.db-rows{list-style:none;position:relative;margin:0 -14px -10px;padding:0}
+.db-row{position:relative;border-radius:20px;scroll-margin-block:calc(var(--oz-scroll-top,105px) + 12px) 90px}
+.db-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;min-height:66px;padding:6px 14px;border-radius:20px}
+.db-what{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 14px;min-height:54px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.db-sign{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;color:var(--ink);background:#1a1b1d0b;transition:background-color var(--t-2) var(--ease-soft),color var(--t-2) var(--ease-soft)}
+.db-sign .i{width:20px;height:20px}
+.db-what b{font-size:17px;font-weight:var(--w-strong);line-height:1.28;letter-spacing:-.028em;transition:color var(--t-2) var(--ease-soft)}
+.db-what small{margin-top:1px;font-size:14px;line-height:1.38;color:var(--grey);text-wrap:pretty;transition:color var(--t-2) var(--ease-soft)}
+/* Off steps back; on without anything to show yet waits in dashes. */
+.is-off>.db-line .db-sign{color:var(--quiet);background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.is-off>.db-line b{color:var(--quiet);font-weight:var(--w-text)}
+.is-off>.db-line small{color:var(--quiet)}
+.is-quiet>.db-line .db-sign{color:var(--grey);background:none;border:1.5px dashed #1a1b1d30}
+.is-own>.db-line small{color:#5b5290}
+.is-cta:not(.is-off,.is-quiet)>.db-line .db-sign{color:#51488c;background:#e9e3fa}
+.db-pen:not(#_){width:44px;height:44px;min-height:44px;margin:0 -8px 0 4px;color:var(--grey);background:none;box-shadow:none}
+.db-pen .i{width:18px;height:18px}
+
+/* The switch: the one of Communicatie, as a button of its own that is easy to hit. */
+.db-switch{grid-column:3;margin-left:12px}
+
+/* The grip stands in the padding of the card, so the signs keep their line with the title. */
+.db-grip{position:absolute;z-index:2;left:-12px;top:9px;width:26px;height:48px;min-height:48px;border-radius:10px;color:var(--quiet);cursor:grab;touch-action:none;opacity:.42;transition:opacity var(--t-1) var(--ease-soft)}
+.db-grip::before{content:'';position:absolute;inset:-4px -4px -4px -8px}
+.db-grip .i{width:18px;height:18px;stroke-width:1.9}
+:is(.db-row:hover>.db-line,.is-held)>.db-grip,.db-grip:focus-visible{opacity:1}
+@media(hover:hover) and (pointer:fine){.db-grip{opacity:0}}
+.db-line>noscript{display:contents}
+.db-steps{position:absolute;right:80px;display:flex;gap:4px}
+.db-steps .circle{width:44px;height:44px;min-height:44px}
+.db-steps .circle:disabled{opacity:.3}
+.db-line>noscript+.db-what{padding-right:104px}
+.is-cta .db-steps{right:120px}
+/* While a line is dragged the others make room. */
+.is-sorting{cursor:grabbing}
+.is-sorting>.db-row{transition:transform var(--t-2) var(--ease-out)}
+.is-sorting>.db-row>.db-line::after{display:none}
+.is-sorting>.is-held{z-index:3;transition:none;background:#fff;box-shadow:0 0 0 .5px #1a1b1d1f,0 22px 44px -22px #1b1f2e73,0 6px 14px -8px #1b1f2e33}
+.is-held .db-grip{cursor:grabbing}
+/* The line of the block that is pointed at in the frame, or of what was just added. */
+.db-row::before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--purple);opacity:0;pointer-events:none;transition:opacity var(--t-2) var(--ease-soft)}
+.db-row[data-db-lit]::before{opacity:1}
+
+/* Under a line: whether its page is still in the menu, and a choice of a few. They stand under the words. */
+.db-menu{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:-10px 14px 6px 70px;font-size:14px;color:var(--grey)}
+.db-menu .text-link{min-height:44px;font-size:14px;color:var(--ink)}
+.db-more{margin:-10px 14px 0 70px}
+.db-more>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:var(--grey)}
+.db-more[open]>summary{color:var(--ink)}
+.db-more[open]{padding-bottom:14px}
+.db-more>small{margin-top:10px;font-size:14px;color:var(--grey);text-wrap:pretty}
+.db-tools:not(#_){margin-top:8px;padding:6px 0 0;border-radius:0;border-top:1px solid var(--line)}
+.db-tools .db-what{grid-template-columns:minmax(0,1fr)}
+.db-tools b{font-size:16px}
+.db-chips{display:flex;flex-wrap:wrap;gap:8px}
+.db-chips>form{display:flex}
+.db-chip{gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-pill);font-size:15px;letter-spacing:-.02em;background:#fff;box-shadow:inset 0 0 0 1px #1a1b1d29;transition:background-color var(--t-1) var(--ease-soft),color var(--t-1) var(--ease-soft),box-shadow var(--t-1) var(--ease-soft)}
+.db-chip .i{width:16px;height:16px}
+.db-chip:has(>.i){padding-left:14px}
+.db-chip[aria-pressed=true]{color:var(--milk);background:var(--ink);box-shadow:none}
+/* What the website of this client lacks, or has while it can be better, according to Pascal's own check. */
+.db-missing{padding:3px 9px;border-radius:99px;font-size:13px;line-height:1.3;color:#8a3416;background:#fbe3da}
+.db-missing.is-better{color:var(--honey-ink);background:var(--honey)}
+.db-chip:has(.db-missing){padding-right:11px}
+.db-chip:disabled{color:var(--quiet);background:none;box-shadow:inset 0 0 0 1px var(--line);cursor:default}
+
+/* ── 4 · The cards below it: the title, and per client on the page of the standard ─ */
+.db-title>summary{display:flex;align-items:center;gap:16px;min-height:44px}
+.db-title small{font-size:15px;line-height:1.45}
+.db-title b+small{margin-top:3px;overflow-wrap:anywhere}
+.db-title>form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:16px}
+.db-title>form .pill{min-height:48px}
+.db-title>small{margin-top:10px;font-size:14px;color:var(--grey)}
+.db-client:not(#_){gap:0 14px;min-height:66px;padding-block:10px}
+.db-client b{font-size:17px}
+.db-client small{font-size:14px;line-height:1.4;text-wrap:pretty}
+.db-client>.i{width:17px;height:17px}
+.db-head+.db-client{border-top:0}
+.db-follow{border-top:1px solid var(--line)}
+.db-head+.db-follow{border-top:0}
+.db-follow>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;font-size:16px;color:var(--grey)}
+.db-follow[open]>summary{color:var(--ink)}
+.db-follow>summary+.db-client{border-top:0}
+.db-remove{display:flex;margin-top:8px}
+.db-remove .inline{min-height:44px;color:var(--alert)}
+
+/* ── 5 · The dashboard beside it ──────────────────────────────────────────── */
+.db-stage{border-radius:var(--r-card);background:radial-gradient(ellipse at 92% 3%,#fae1cb,transparent 58%),radial-gradient(ellipse at 10% 110%,#c2bee9,transparent 63%),#e4dee9;box-shadow:inset 0 0 0 1px #ffffff73}
+.db-stage-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;min-width:0;min-height:62px;padding:12px 14px 0 24px}
+.db-stage-bar :is(p,label,span){font-size:15px;line-height:1.35;color:var(--ink)}
+.db-stage-bar>p{overflow:hidden;font-weight:var(--w-strong);text-overflow:ellipsis;white-space:nowrap}
+.db-stage .cm-seg{flex:none;background:#ffffff66}
+.db-eyes{display:flex;flex-direction:row;align-items:center;gap:8px;min-width:0}
+.db-eyes>*{flex:none;width:auto}
+.db-eyes>select{flex:0 1 auto;width:auto;min-width:0;max-width:240px;min-height:44px;padding-block:0;border:0;border-radius:var(--r-pill);font-size:15px;font-weight:var(--w-strong);text-overflow:ellipsis;background-color:#ffffff8c;box-shadow:none}
+.db-canvas{display:grid;place-items:center;min-width:0;min-height:0;margin:14px 24px 24px}
+.db-screen{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px #1a1b1d12,0 34px 54px -34px #2b275073,0 10px 22px -14px #2b275047}
+.db-screen::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:30px;background:radial-gradient(circle at 18px 50%,#27283c38 3.5px,transparent 4px),radial-gradient(circle at 31px 50%,#27283c38 3.5px,transparent 4px),radial-gradient(circle at 44px 50%,#27283c38 3.5px,transparent 4px),#fcfcfb;box-shadow:0 1px 0 #1a1b1d12}
+.db-screen iframe{position:absolute;top:30px;left:0;width:100%;height:calc(100% - 30px);border:0;background:var(--paper);transform-origin:0 0;transition:opacity var(--t-2) var(--ease-soft)}
+.db-screen[data-wait] iframe{opacity:0}
+.db-screen.is-phone{border-radius:36px;box-shadow:0 0 0 8px #1b1c20,0 0 0 9px #46484f,0 40px 60px -30px #2b275099}
+.db-screen.is-phone::before{display:none}
+.db-screen.is-phone iframe{top:0;height:100%}
+.db-none{align-self:center;padding:24px;text-align:center}
+
+@media(min-width:721px) and (max-width:980px){
+ /* Only the phone fits beside the switches. */
+ .db-stage .cm-seg{display:none}
+ .db-stage-bar{padding:12px 18px 0}
+ .db-canvas{margin:12px 16px 18px}
+ .db-eyes>:is(label,span){display:none}
+}
+@media(max-width:720px){
+ .db-what{gap:0 12px}
+ :is(.db-menu,.db-more){margin-left:68px}
+ .db-more[open]{margin-left:14px}
+ .db-more[open]>summary{margin-left:54px}
+ .db-title>form{grid-template-columns:minmax(0,1fr)}
+ .db-reset .pill{width:100%}
+ .db-line>noscript+.db-what{padding-right:0}
+ .db-line .db-steps{position:static;order:1;grid-column:1/-1;padding:0 0 8px 54px}
+}
+@media(prefers-reduced-motion:reduce){
+ .is-sorting>.db-row,:is(.db-state,.db-follow,.db-more,.db-title)>summary>.i{transition:none}
+}
+@media(forced-colors:active){
+ .db-chip[aria-pressed=true],.db-row[data-db-lit]{outline:2px solid Highlight}
+}
+
+/* ── 6 · Inside the frame: nothing can be used there, so the pointer says what it does point at ─ */
+html:has(>body>#app[inert]){scrollbar-width:none;cursor:default}
+html:has(>body>#app[inert])::-webkit-scrollbar{display:none}
+[inert] [data-part]{transition:opacity var(--t-2) var(--ease-soft)}
+[inert] [data-part][data-db-gone]{opacity:0}
+/* One ring that goes from block to block, with the button that hides it. --db-size undoes the scale of the frame (dashboard.js). */
+.db-ring{position:absolute;z-index:8;pointer-events:none;opacity:0;transition:opacity .2s var(--ease-soft),top .42s var(--ease-out),left .42s var(--ease-out),width .42s var(--ease-out),height .42s var(--ease-out)}
+.db-ring::before{content:'';position:absolute;inset:-9px;border-radius:calc(var(--r-card) + 9px);box-shadow:0 0 0 calc(2.5px*var(--db-size,1)) var(--purple)}
+.db-ring.is-on{opacity:1}
+.db-hide{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:7px;min-height:38px;padding:0 15px 0 12px;border-radius:var(--r-pill);font-size:14px;font-weight:var(--w-strong);line-height:1;color:var(--milk);background:var(--graphite);box-shadow:0 10px 24px -10px #1a1b1d8c;transform:scale(var(--db-size,1));transform-origin:100% 0;cursor:pointer;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .18s var(--ease-soft)}
+.db-ring.is-ready>.db-hide{opacity:1;pointer-events:auto}
+/* A block of one line stays readable: the button hangs from its lower edge. */
+.db-ring.is-low>.db-hide{top:calc(100% - 9px)}
+.db-hide .i{width:17px;height:17px}
+@media(prefers-reduced-motion:reduce){.db-ring{transition:opacity .2s}}

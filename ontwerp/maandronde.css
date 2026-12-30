@@ -1,0 +1,146 @@
+/* L5 · Maandronde (/maandronde): Pascal's monthly maintenance, one line per website. The checkbox looks like the one on
+   Vandaag (.vd-check), but has its own rules: vandaag.css is only there on that page. */
+.mr-months{display:flex;align-items:center;gap:14px}
+.mr-months h2{font-size:clamp(20px,1.7vw,24px);letter-spacing:-.04em;white-space:nowrap}
+.mr-months h2 small{display:inline;font-size:inherit;letter-spacing:inherit;font-weight:inherit;color:var(--grey)}
+.mr-older{margin:0}
+.heading:has(~.mr-page:not(.oz-dossier-grid)),.mr-older:has(+.mr-page:not(.oz-dossier-grid)){max-width:920px}
+.mr-page:not(.oz-dossier-grid){display:grid;max-width:920px}
+
+/* How far the round is: the count, a bar and the day it is due */
+.mr-head{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;align-items:center;gap:10px 18px}
+.mr-count{margin:0;font-size:17px;color:var(--grey);font-variant-numeric:tabular-nums}
+.mr-count b{font-size:clamp(24px,1.95vw,30px);font-weight:var(--w-display);letter-spacing:-.045em;color:var(--ink);margin-right:.1em}
+.mr-head progress{width:100%;height:6px;border:0;border-radius:99px;overflow:hidden;appearance:none;background:#e3e3ed;color:var(--teal)}
+.mr-head progress::-webkit-progress-bar{background:#e3e3ed}
+.mr-head progress::-webkit-progress-value{background:var(--teal);border-radius:99px;transition:width var(--t-3) var(--ease-soft)}
+.mr-head progress::-moz-progress-bar{background:var(--teal)}
+.mr-head progress:last-child{grid-column:2/-1}
+
+/* What Pascal does and when: once for every line below it */
+.mr-what{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 20px;margin-top:20px;padding:16px;border-radius:var(--r-inner);background:#ffffff8c;box-shadow:inset 0 0 0 1px var(--line)}
+.mr-what .ws-chips legend{font-size:15px;margin-bottom:4px}
+.mr-day{display:grid;gap:7px;margin:0;font-size:15px}
+.mr-day input{width:auto;height:44px}
+.mr-what>:is(.ws-hint,.ws-error){grid-column:1/-1;margin:0}
+.mr-what .ws-hint{font-size:14px}
+
+.mr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:12px}
+.mr-bar .oz-subhead{margin:0 auto 0 0}
+.mr-bar .inline{min-height:44px;font-size:14px;color:var(--grey)}
+.mr-card .mr-closed{margin:26px 0 4px}
+.mr-finish{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:18px}
+.mr-finish .inline{min-height:44px;font-size:14px;color:var(--grey)}
+
+/* One website. The remark sits at the end of the line; open, it takes a row of its own under the client. */
+.mr-rows{list-style:none;margin:0;padding:0}
+.mr-row{display:grid;grid-template-columns:35px minmax(0,1fr) auto auto;grid-template-areas:"check who remark act";align-items:center;gap:0 16px;min-height:68px;padding:9px 0;border-top:1px solid var(--line);scroll-margin-top:var(--oz-scroll-top,105px)}
+.mr-check{grid-area:check;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;margin-left:-9px;border-radius:12px;color:var(--teal)}
+.mr-box{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--milk);box-shadow:inset 0 0 0 1.5px #797b84;transition:box-shadow .2s,background-color .2s}
+.mr-box .i{width:18px;height:18px;stroke-width:2.3;opacity:0;transition:opacity .2s}
+@media(hover:hover){
+ button.mr-check:hover .mr-box{box-shadow:inset 0 0 0 2px var(--teal)}
+ button.mr-check:hover .mr-box .i{opacity:.4}
+}
+button.mr-check:active .mr-box{background:var(--lime)}
+.mr-row.is-more{min-height:52px;border-top-color:transparent;padding-top:0}
+.mr-row.is-more .mr-who{padding-left:46px}
+.mr-who{grid-area:who;display:flex;align-items:center;gap:14px;min-width:0}
+.mr-who .topic{display:grid;gap:1px;min-width:0}
+.mr-who b{font-size:16px;font-weight:var(--w-strong);line-height:1.28;overflow-wrap:anywhere}
+/* 44 px to touch without the height of it between the name and the domain */
+.mr-who b a{display:inline-block;min-height:0;padding-block:12px;margin-block:-12px;color:inherit;text-decoration:none}
+.mr-who b a:hover{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}
+.mr-who small{margin:0;font-size:14px;line-height:1.4;color:var(--grey)}
+.mr-who .mr-site{font-weight:var(--w-text)}
+.mr-who .mr-note{color:var(--clay);white-space:pre-line}
+.mr-who .mr-said{color:var(--ink)}
+.mr-act{grid-area:act;display:flex;justify-content:flex-end;min-width:84px}
+.mr-act .inline,.mr-remark>summary{min-height:44px;font-size:14px;color:var(--grey)}
+.mr-act .inline{white-space:nowrap}
+.mr-act .inline .i{width:15px;height:15px}
+.mr-remark{grid-area:remark;min-width:0}
+.mr-remark>summary{display:inline-flex;align-items:center;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em;border-radius:8px}
+.mr-remark>summary::-webkit-details-marker{display:none}
+.mr-row:has(>.mr-remark[open]){grid-template-areas:"check who . act" ". remark remark remark"}
+.mr-remark[open]{padding:2px 0 10px}
+.mr-remark[open]>summary{color:var(--ink)}
+.mr-remark label{display:grid;gap:7px;margin:0;font-size:15px}
+.mr-remark label small{color:var(--grey);font-size:13.5px}
+.mr-remark textarea{min-height:74px}
+.mr-remark-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin-top:10px}
+.mr-remark-act .inline{min-height:44px;font-size:14px;color:var(--grey)}
+
+/* Done: still there to check and to take back, but it no longer asks for anything */
+.mr-row.is-closed{min-height:58px}
+.mr-row.is-closed .mr-who b{font-weight:var(--w-text);color:var(--grey)}
+.mr-check.is-done .mr-box{background:var(--teal);box-shadow:none;color:var(--milk);opacity:.55}
+.mr-check.is-done .i{opacity:1}
+.mr-none .mr-box{background:none;box-shadow:inset 0 0 0 1.5px #b7b8bf}
+.mr-none .mr-box::before{content:'';width:10px;height:1.5px;background:#797b84}
+.mr-row.is-closed .mr-act{min-width:112px}
+.mr-row:target:not(.is-closed){border-radius:14px;border-top-color:transparent;background:#fff;box-shadow:0 0 0 6px #fff}
+.mr-row:target:not(.is-closed)+.mr-row{border-top-color:transparent}
+
+.mr-absent ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mr-absent li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;font-size:15px}
+.mr-absent li a{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}
+.mr-absent li small{font-size:14px;color:var(--grey)}
+
+/* The mails about the month (maandronde-mails): a line per client that folds open to the mail as the client reads it */
+.mr-first{margin-top:0}
+.mr-first .mr-count{margin:0 auto 0 0}
+.mr-mails{list-style:none;margin:8px 0 0;padding:0}
+.mr-mail{border-top:1px solid var(--line)}
+.mr-mail.has-pick{display:grid;grid-template-columns:44px minmax(0,1fr)}
+.mr-pick{display:flex;align-items:center;justify-content:center;width:44px;height:72px;margin:0 0 0 -10px;cursor:pointer}
+.mr-pick input{flex:none;width:21px;height:21px;min-height:0;margin:0;padding:0;accent-color:#222327;cursor:pointer}
+.mr-fold>summary{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 0;cursor:pointer;list-style:none;border-radius:12px}
+.mr-fold>summary::-webkit-details-marker{display:none}
+.mr-fold .topic{display:grid;gap:1px;flex:1;min-width:0}
+.mr-fold .topic b{font-size:16px;font-weight:var(--w-strong);line-height:1.28}
+.mr-fold .topic small{margin:0;font-size:14px;line-height:1.4;color:var(--grey);overflow-wrap:anywhere}
+.mr-fold .topic .mr-said{color:var(--ink)}
+.mr-fold[open] .topic .mr-said{display:none}
+.mr-fold-go{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--grey)}
+.mr-fold-go .i{width:18px;height:18px;transition:rotate .25s var(--easing)}
+.mr-fold[open]>summary .mr-fold-go .i{rotate:180deg}
+.mr-paper{padding:24px 26px;border-radius:var(--r-inner);background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;line-height:1.55}
+.mr-paper h3{margin:0 0 14px;font-size:20px;letter-spacing:-.03em}
+.mr-paper p{margin:0 0 12px;color:var(--ink)}
+.mr-paper ul{margin:0 0 14px;padding-left:20px;display:grid;gap:4px;list-style:disc}
+.mr-paper label{display:grid;gap:7px;margin:0 0 14px;font-size:15px}
+.mr-paper label small{font-size:13.5px;color:var(--grey)}
+.mr-paper textarea{min-height:66px;font-size:16px;line-height:1.5}
+.mr-paper .mr-paper-foot{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--grey)}
+.mr-paper-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 0 18px}
+.mr-paper-act .inline{min-height:44px;font-size:14px;color:var(--grey)}
+.mr-send{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:20px;border-top:1px solid var(--line)}
+.mr-send small{font-size:14px;color:var(--grey)}
+.mr-row.mr-plain{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:none}
+.mr-plain .topic{display:grid;gap:1px}
+.mr-plain .topic b{font-size:16px;font-weight:var(--w-text);color:var(--grey)}
+.mr-plain .topic small{margin:0;font-size:14px;color:var(--grey)}
+.mr-plain .inline{min-height:44px;font-size:14px;color:var(--grey);white-space:nowrap}
+
+@media(max-width:640px){
+ .mr-head{grid-template-columns:minmax(0,1fr) auto}
+ .mr-head progress,.mr-head progress:last-child{grid-column:1/-1;grid-row:2}
+ .mr-what{grid-template-columns:minmax(0,1fr);padding:14px}
+ .mr-day input{width:100%}
+ /* The line on a phone: checkbox and client, with the two links under the client. */
+ .mr-row,.mr-row:has(>.mr-remark[open]){grid-template-columns:35px auto minmax(0,1fr);grid-template-areas:"check who who" ". act remark";gap:0 12px;padding-block:10px 6px}
+ .mr-row:has(>.mr-remark[open]){grid-template-areas:"check who who" ". act act" "remark remark remark"}
+ .mr-row.is-closed:not(:has(>.mr-remark[open])){min-height:0}
+ .mr-act,.mr-row.is-closed .mr-act{justify-content:flex-start;min-width:0;padding-left:46px}
+ .mr-remark:not([open]){justify-self:start;padding-left:8px}
+}
+@media(max-width:640px){
+ .mr-row.mr-plain{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:none;padding-block:8px}
+ .mr-paper{padding:18px 16px}
+ /* The mail takes the full width of the phone, under the line with the checkbox. */
+ .mr-mail.has-pick{grid-template-columns:38px minmax(0,1fr)}
+ .mr-mail.has-pick .mr-paper,.mr-mail.has-pick .mr-paper-act{margin-left:-38px}
+ .mr-send .pill{width:100%}
+}
+@media(forced-colors:active){.mr-what,.mr-paper,.mr-head progress{border:1px solid CanvasText}}

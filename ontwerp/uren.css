@@ -1,0 +1,299 @@
+/* L5 · Uren: the header timer, /uren, /toggl and the Uren cards (dossier, Vandaag). New classes use the ur- prefix. */
+
+/* Shared */
+.ur-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#c2412d;box-shadow:0 0 0 3px #c2412d26;animation:ur-pulse 2.4s ease-in-out infinite}
+@keyframes ur-pulse{50%{opacity:.4}}
+.ur-square{width:9px;height:9px;flex:none;border-radius:2px;background:currentColor}
+.ur-amount{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Header timer: idle is a <details> with the start form, running is the elapsed time with Stop */
+.ur-timer{position:relative;display:flex;align-items:center}
+.ur-start{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:99px;font-size:14px;color:var(--grey);white-space:nowrap;cursor:pointer;list-style:none;transition:background-color .22s,color .22s}
+.ur-start::-webkit-details-marker{display:none}
+.ur-start .i{width:18px;height:18px}
+.ur-timer[open] .ur-start{color:var(--ink);background:#ffffffa6;box-shadow:inset 0 0 0 1px var(--line)}
+.ur-start:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.ur-panel{position:absolute;top:calc(100% + 12px);right:0;z-index:8;width:min(350px,calc(100vw - 24px));padding:20px;display:grid;gap:12px;background-color:#fafaf9fc;-webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%)}
+.ur-panel form{display:grid;gap:12px}
+.ur-panel form .pill{justify-self:end;gap:12px}
+.ur-panel .ur-go{color:var(--milk);background:var(--graphite)}
+.ur-panel .ws-error{margin-top:-6px}
+.ur-panel>.inline{justify-self:start;min-height:36px}
+.ur-panel-title{font-size:17px;font-weight:var(--w-strong);letter-spacing:-.035em}
+.ur-timer.is-running{gap:3px;padding:2px;border-radius:99px;background:#ffffffc2;box-shadow:inset 0 0 0 1px var(--line)}
+.ur-timer.is-running form{display:flex}
+.ur-now{gap:9px;min-height:40px;padding:0 8px 0 12px;border-radius:99px;font-size:14px;justify-content:flex-start}
+.ur-now:hover{background:#fff}
+.ur-elapsed{font-weight:var(--w-strong);font-variant-numeric:tabular-nums}
+.ur-what{display:flex;flex-direction:column;min-width:0;max-width:24ch;line-height:1.18}
+.ur-what b{font-size:13px;font-weight:var(--w-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ur-what small{font-size:12px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ur-stop{gap:8px;min-height:40px;padding:0 15px;border-radius:99px;font-size:14px;font-weight:var(--w-strong);color:var(--milk);background:var(--graphite)}
+.ur-stop:hover{box-shadow:0 8px 18px -8px #11111b6b}
+/* The client and description only where the bar has room; the link's hidden text and Stop's label still name them. */
+@media(max-width:1499px){
+ .ur-what{display:none}
+}
+@media(max-width:720px){
+ .ur-start{padding:0;min-width:44px;justify-content:center}
+ .ur-start .i{width:20px;height:20px}
+ .ur-start-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ /* Narrow bars have no room for Stop: the time links to Uren, where Stop is large. */
+ .ur-timer.is-running form{display:none}
+ .ur-timer.is-running{padding:1px}
+ .ur-now{min-height:42px;padding:0 10px;gap:6px;font-size:13.5px}
+ .ur-now .ur-dot{width:7px;height:7px;box-shadow:none}
+ /* The panel spans the screen under the sticky bar; --oz-bar-bottom comes from overzicht.js. */
+ .ur-panel{position:fixed;top:var(--oz-bar-bottom,92px);left:12px;right:12px;width:auto;max-height:calc(100svh - var(--oz-bar-bottom,92px) - 12px);overflow:auto}
+}
+@media(max-width:400px){
+ .ur-now .ur-dot{display:none}
+ .ur-now .ur-elapsed{color:#a3311f}
+}
+
+/* /uren */
+.ur-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.ur-page{display:grid;gap:var(--rhythm);margin-top:0}
+.ur-page>*{margin:0;min-width:0}
+.ur-clock{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:var(--card-pad)}
+.ur-clock>h2{font-size:24px;flex:none}
+.ur-clock-form{display:flex;flex-direction:row;flex:1 1 640px;flex-wrap:wrap;align-items:flex-end;gap:12px 16px}
+.ur-clock-form>label:not(.check-line){flex:1 1 220px}
+.ur-clock-form>.check-line{align-items:center;min-height:48px;font-size:15px}
+.ur-clock-form .pill{gap:12px}
+.ur-clock>.ws-error{flex-basis:100%;margin-top:-6px}
+.ur-clock-now{display:flex;align-items:center;gap:18px;min-width:0}
+.ur-clock-now .ur-dot{width:12px;height:12px}
+.ur-clock-now .topic{display:grid;gap:2px}
+.ur-clock-time{font-size:clamp(38px,4vw,56px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.ur-clock-now b{font-size:18px;font-weight:var(--w-strong)}
+.ur-clock-now small{color:var(--grey);font-size:15px}
+.ur-clock-now .rule-note{margin-top:8px}
+.ur-clock-actions{display:flex;align-items:center;gap:18px}
+.ur-clock-actions .pill{gap:12px}
+/* A booked line that changed in Toggl: what to do with the strippenkaart */
+.ur-settle:not(#_){flex-direction:row;align-items:center;gap:8px 22px}
+.ur-sheet{padding:var(--card-pad);scroll-margin-top:var(--oz-scroll-top,105px)}
+.ur-sheet>p{max-width:62ch;margin-bottom:14px}
+.ur-form{display:grid;gap:12px}
+.ur-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;align-items:end}
+.ur-fields .ur-wide,.ur-fields .ur-project{grid-column:span 2}
+.ur-fields>.ws-error{grid-column:1/-1;margin-top:-4px}
+.ur-fields>.check-line{align-self:end;align-items:center;min-height:48px;font-size:15px}
+.ur-fields>.check-line small{font-size:13px;color:var(--grey)}
+.ur-form-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 20px}
+.ur-form-actions .pill{gap:12px}
+.ur-remove{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.ur-remove .inline{color:var(--alert)}
+.ur-remove:has(.check-line){flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px}
+.ur-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
+.ur-period{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.ur-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px}
+/* Week | Maand: two links styled as one segmented switch; the current view has aria-current */
+.ur-switch{display:flex;gap:4px;padding:4px;border-radius:100px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);width:max-content}
+.ur-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:50px;font-size:15px;color:var(--grey);white-space:nowrap}
+.ur-switch a:hover{color:var(--ink)}
+.ur-switch a[aria-current]{background:var(--graphite);color:var(--milk);box-shadow:var(--depth)}
+.ur-jump{display:flex;flex-direction:row;align-items:flex-end;gap:10px}
+.ur-jump label{min-width:150px}
+.ur-jump .pill{min-height:48px}
+.ur-weeks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ur-week-title{display:grid;font-size:clamp(24px,2.2vw,32px);min-width:11ch;text-align:center}
+.ur-week-title small{font-size:15px;letter-spacing:-.02em;color:var(--grey);font-weight:var(--w-text)}
+.ur-filter{display:flex;flex-direction:row;align-items:flex-end;gap:10px}
+.ur-filter label{min-width:min(260px,60vw)}
+.ur-filter .pill{min-height:48px}
+.ur-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 36px;padding:var(--card-pad);align-items:start}
+.ur-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.ur-figures>div,.ur-figures>div:last-child{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;padding:0;border:0}
+.ur-figures dt{font-size:14px;color:var(--grey)}
+.ur-figures dd{margin:0;font-size:clamp(22px,1.8vw,28px);letter-spacing:-.05em;font-variant-numeric:tabular-nums;font-weight:var(--w-display)}
+/* Klanten, Eigen bedrijf, Intern: what the total is made of, quieter than the figures above it */
+.ur-figures>.ur-kinds:last-child{grid-column:1/-1}
+.ur-figures .ur-kinds dd{font-size:14px;letter-spacing:-.01em;font-weight:var(--w-text);color:var(--grey)}
+.ur-clients{margin:0;padding:0;list-style:none;display:grid}
+.ur-clients a{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(60px,1fr) minmax(94px,auto);gap:14px;align-items:center;justify-content:stretch;min-height:48px;padding:6px 0;border-top:1px solid var(--line);text-align:left}
+.ur-clients li:first-child a{border-top:0}
+.ur-clients a[aria-current] b{text-decoration:underline;text-underline-offset:.25em}
+.ur-clients .ur-amount{text-align:right}
+.ur-clients .topic b{font-size:15px;font-weight:var(--w-strong)}
+.ur-clients .topic small{display:block;font-size:13px;color:var(--grey)}
+.ur-bar{display:block;height:8px;border-radius:9px;background:var(--mist);overflow:hidden}
+.ur-bar>span{display:block;height:100%;border-radius:9px;background:var(--teal)}
+.ur-bar-5{width:5%}.ur-bar-10{width:10%}.ur-bar-15{width:15%}.ur-bar-20{width:20%}.ur-bar-25{width:25%}.ur-bar-30{width:30%}.ur-bar-35{width:35%}
+.ur-bar-40{width:40%}.ur-bar-45{width:45%}.ur-bar-50{width:50%}.ur-bar-55{width:55%}.ur-bar-60{width:60%}.ur-bar-65{width:65%}.ur-bar-70{width:70%}
+.ur-bar-75{width:75%}.ur-bar-80{width:80%}.ur-bar-85{width:85%}.ur-bar-90{width:90%}.ur-bar-95{width:95%}.ur-bar-100{width:100%}
+.ur-filter-note{grid-column:1/-1;font-size:15px;color:var(--grey)}
+.ur-week{display:grid;padding-block:clamp(10px,1.4vw,20px)}
+.ur-day{scroll-margin-top:var(--oz-scroll-top,105px);padding-block:6px;border-top:1px solid var(--line)}
+.ur-day:first-of-type{border-top:0}
+.ur-day-head{display:flex;align-items:center;gap:10px;margin:0;padding:6px 0 2px}
+.ur-day-name{flex:1;min-width:0;margin:0;font-size:17px;font-weight:var(--w-strong);letter-spacing:-.03em}
+.ur-day-name small{display:inline;font-weight:var(--w-text);color:var(--grey);font-size:14px}
+.ur-day-head>.ur-amount{font-size:17px;font-weight:var(--w-strong);letter-spacing:-.03em}
+.ur-day.is-empty .ur-day-name,.ur-day.is-empty .ur-day-head>.ur-amount{color:var(--quiet);font-weight:var(--w-text)}
+.ur-day.is-today .ur-day-name{color:var(--teal)}
+/* "+" per day: add time on that day (the form opens with the date filled in) */
+.ur-add{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--grey);transition:background-color .2s,color .2s}
+.ur-add .i{width:17px;height:17px}
+.ur-add:hover{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.ur-add:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ur-add.is-later{visibility:hidden}
+.ur-line{display:grid;grid-template-columns:110px minmax(0,1fr) auto 84px minmax(150px,auto);gap:6px 16px;align-items:center;min-height:56px;padding:8px 0 8px 14px;border-left:2px solid var(--mist);margin-left:2px}
+.ur-line+.ur-line{border-top:1px dashed var(--line)}
+.ur-when{font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums}
+.ur-line .topic b{font-size:16px;font-weight:var(--w-strong)}
+.ur-line .topic small{display:block;font-size:14px;color:var(--grey);overflow-wrap:anywhere}
+.ur-line>.ur-amount{text-align:right;font-size:15px}
+.ur-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.ur-tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:12.5px;background:#e8e8ed;color:var(--grey);white-space:nowrap}
+.ur-tag.is-toggl{background:#efe6f6;color:#5b3a73}
+.ur-tag.is-booked{background:#e5efdf;color:#1d563d}
+.ur-line-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 16px}
+.ur-line-actions .inline{min-height:40px;font-size:14px}
+.ur-empty{padding:18px 0 8px}
+/* Month view: a block per week (its days with work, then the days without as small "+" chips) */
+.ur-block{padding-block:4px 10px;border-top:1px solid var(--line)}
+.ur-block:first-of-type{border-top:0}
+.ur-block-head{display:flex;align-items:baseline;gap:12px;padding:12px 50px 6px 0}
+.ur-block-head h3{flex:1;min-width:0;margin:0;font-size:20px;letter-spacing:-.035em}
+.ur-block-head h3 a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}
+.ur-block-head h3 a:hover{text-decoration-color:currentColor}
+.ur-block-head small{font-size:14px;color:var(--grey);font-weight:var(--w-text);letter-spacing:-.01em}
+.ur-block-head .ur-amount{font-size:17px;font-weight:var(--w-strong)}
+.ur-block .ur-day{border-top:0;padding-block:2px}
+.ur-block .ur-day-name{font-size:16px}
+.ur-block .ur-day-head>.ur-amount{font-size:15px;font-weight:var(--w-text);color:var(--grey)}
+.ur-quiet{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0 2px;font-size:14px;color:var(--quiet)}
+.ur-quiet ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.ur-quiet a{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:20px;background:#f1f1f4;color:var(--grey);font-size:13.5px;white-space:nowrap}
+.ur-quiet a .i{width:12px;height:12px}
+.ur-quiet a:hover{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.ur-export{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 18px;padding:var(--card-pad)}
+.ur-export>.topic{flex:1 1 300px;display:grid;gap:4px}
+.ur-export h2{font-size:24px}
+.ur-export>.topic small{color:var(--grey);font-size:14px}
+.ur-export .pill{gap:10px;min-height:48px}
+.ur-month{display:flex;flex-direction:row;align-items:flex-end;gap:10px}
+.ur-month label{min-width:170px}
+.ur-toggl-note{font-size:14px;color:var(--grey)}
+@media(max-width:1020px){
+ .ur-summary{grid-template-columns:1fr}
+ .ur-line{grid-template-columns:96px minmax(0,1fr) 76px;grid-template-areas:'when topic amount' '. tags tags' '. actions actions'}
+ .ur-when{grid-area:when}.ur-line .topic{grid-area:topic}.ur-line>.ur-amount{grid-area:amount}
+ .ur-tags{grid-area:tags;justify-content:flex-start}.ur-tags:empty{display:none}
+ .ur-line-actions{grid-area:actions;justify-content:flex-start}
+}
+@media(max-width:720px){
+ .ur-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ur-clock{padding:19px}
+ .ur-clock-form>.pill{width:100%}
+ .ur-clock-actions{width:100%;justify-content:space-between}
+ .ur-toolbar{align-items:stretch}
+ .ur-period,.ur-tools,.ur-jump{width:100%}
+ .ur-switch{width:100%}
+ .ur-switch a{flex:1}
+ .ur-jump label{flex:1;min-width:0}
+ .ur-block-head{padding-right:0}
+ .ur-weeks{justify-content:space-between;width:100%}
+ .ur-weeks>.inline{flex-basis:100%;justify-content:center;min-height:36px}
+ .ur-filter{width:100%}
+ .ur-filter label{flex:1;min-width:0}
+ .ur-figures{grid-template-columns:1fr 1fr;gap:14px 10px}
+ .ur-figures>div:first-child{grid-column:1/-1}
+ .ur-figures dd{font-size:22px}
+ .ur-line{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'topic amount' 'when when' 'tags tags' 'actions actions';padding-left:12px;gap:4px 12px}
+ .ur-clients a{grid-template-columns:minmax(0,1fr) 64px minmax(86px,auto);gap:10px}
+ .ur-export{display:grid}
+ .ur-export>.pill,.ur-month{width:100%}
+ .ur-month{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .ur-month label{min-width:0}
+}
+@media(max-width:380px){
+ .ur-fields{grid-template-columns:1fr}
+ .ur-fields .ur-wide,.ur-fields .ur-project{grid-column:auto}
+}
+
+/* /toggl */
+.ur-status{display:grid;gap:10px;justify-items:start}
+.ur-status p{max-width:52ch}
+.ur-status small{color:var(--grey);font-size:14px}
+.ur-links>.ws-hint{max-width:72ch;margin-bottom:12px}
+.ur-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:10px 20px;min-height:76px}
+.ur-link .topic small{display:block;font-size:14px;color:var(--grey)}
+.ur-link>.ws-error{grid-column:1/-1;margin-top:0}
+/* Without a client yet: the time it holds, the choice, and adding the client beside it */
+.ur-link.is-open{grid-template-columns:minmax(0,1fr) auto minmax(200px,300px) auto}
+.ur-link.is-open .ur-amount{font-size:17px;font-weight:var(--w-strong);letter-spacing:-.03em}
+.ur-links .oz-subhead:first-of-type{margin-top:4px}
+.ur-links form>.ur-form-actions{padding-top:14px;border-top:1px solid var(--line)}
+.ur-project[hidden]{display:none}
+.ur-history>.ws-hint{max-width:72ch;margin-bottom:14px}
+.ur-history-now{display:grid;gap:12px;padding:4px 0 14px}
+.ur-history-now p{margin:0;max-width:64ch}
+.ur-history progress{width:100%;height:7px;border:0;border-radius:99px;overflow:hidden;appearance:none;background:#e3e3ed;color:var(--teal)}
+.ur-history progress::-webkit-progress-bar{background:#e3e3ed}
+.ur-history progress::-webkit-progress-value{background:var(--teal);border-radius:99px}
+.ur-history progress::-moz-progress-bar{background:var(--teal)}
+.ur-history>.ur-form-actions{justify-content:flex-start;padding-bottom:14px}
+.ur-history-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;padding-top:14px;border-top:1px solid var(--line)}
+.ur-history-form label{display:grid;gap:6px;min-width:min(100%,220px)}
+.ur-history>.ws-error{margin-top:8px}
+@media(max-width:1020px){
+ .ur-link.is-open{grid-template-columns:minmax(0,1fr) auto}
+ .ur-link.is-open>.inline{justify-self:end}
+}
+@media(max-width:720px){
+ .ur-link{grid-template-columns:1fr;padding-block:14px}
+ .ur-link.is-open{grid-template-columns:minmax(0,1fr) auto}
+ .ur-link.is-open>label,.ur-link.is-open>.inline{grid-column:1/-1;justify-self:stretch}
+ .ur-link.is-open>.inline{justify-content:flex-start}
+}
+
+/* Dossier and Vandaag */
+.ur-dossier dl,.ur-card dl{display:grid;margin:0}
+.ur-dossier dl>div,.ur-dossier dl>div:last-child{display:grid;border-bottom:0;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.ur-dossier dl>div:first-child{border-top:0;padding-top:2px}
+.ur-dossier dt{font-size:14px;color:var(--grey)}
+.ur-dossier dt small{display:block;font-size:12.5px;margin-top:3px;color:var(--quiet)}
+.ur-dossier dd{margin:0;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+.ur-dossier-start{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+.ur-dossier-start .inline{justify-content:flex-start;gap:8px;text-align:left}
+.ur-dossier-start .i{width:16px;height:16px}
+.ur-dossier-running,.ur-card-running{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.ur-card-total{display:grid;gap:2px}
+.ur-card-total b{font-size:clamp(30px,2.6vw,40px);letter-spacing:-.05em;font-weight:var(--w-display);font-variant-numeric:tabular-nums}
+.ur-card-total small{color:var(--grey);font-size:14px}
+.ur-card-clients{margin:12px 0 0;padding:0;list-style:none;display:grid}
+.ur-card-clients li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.ur-card>small{display:block;margin-top:6px;font-size:13px;color:var(--grey)}
+
+/* Uren on a project page (partials/project-hours): neutral for the client, a calm tone for Pascal near or over the estimate. */
+.ur-hours{display:grid;gap:12px}
+.ur-hours .blockhead{margin:0}
+.ur-hours-figure{margin:0;font-size:17px;color:var(--grey)}
+.ur-hours-figure b{font-size:clamp(28px,2.4vw,38px);letter-spacing:-.05em;font-weight:var(--w-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.ur-hours progress{width:100%;height:8px;border:0;border-radius:99px;overflow:hidden;appearance:none;background:#e3e3ed;color:var(--slate)}
+.ur-hours progress::-webkit-progress-bar{background:#e3e3ed}
+.ur-hours progress::-webkit-progress-value{background:var(--slate);border-radius:99px}
+.ur-hours progress::-moz-progress-bar{background:var(--slate)}
+.ur-hours.is-calm progress{color:var(--teal)}
+.ur-hours.is-calm progress::-webkit-progress-value{background:var(--teal)}
+.ur-hours.is-calm progress::-moz-progress-bar{background:var(--teal)}
+.ur-hours:is(.is-near,.is-over) progress{color:var(--clay)}
+.ur-hours:is(.is-near,.is-over) progress::-webkit-progress-value{background:var(--clay)}
+.ur-hours:is(.is-near,.is-over) progress::-moz-progress-bar{background:var(--clay)}
+.ur-hours .rule-note{margin:0}
+.ur-hours-note{margin:0;font-size:14px;color:var(--grey);max-width:72ch}
+.ur-hours-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.ur-hours-actions .pill{gap:10px}
+.ur-hours-actions small{color:var(--grey);font-size:13.5px;flex-basis:100%}
+.ur-hours-running{display:inline-flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+
+@media(prefers-reduced-motion:reduce){
+ .ur-dot{animation:none}
+}
+@media(forced-colors:active){
+ .ur-dot,.ur-square,.ur-bar>span{forced-color-adjust:none;background:CanvasText}
+ .ur-tag{border:1px solid CanvasText}
+}

@@ -1,0 +1,187 @@
+/* Voorstel sturen and Instellingen → Handtekening (vs-) · what Pascal proposes, his own words, and the mail beside it. The page
+   borrows the cards, the fields and the preview of Communicatie: communicatie.css is loaded with it. How a row or a tile moves
+   under a mouse stands in hover.css. */
+
+/* ── 1 · Two columns: the form, and the mail that stays in view beside it ──── */
+.vs-lead{max-width:76ch}
+.vs-note{margin-bottom:var(--rhythm)}
+.vs-note .text-link{white-space:nowrap}
+.vs-note button{display:inline;min-height:0;padding:0;font:inherit;cursor:pointer}
+.cm-desk.vs-desk{grid-template-columns:minmax(0,1fr) minmax(0,1.07fr)}
+.vs-look .blockhead .pill{min-height:44px;font-size:15px}
+.vs-jump:not(#_){display:none}
+.vs-savebar>small{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;min-width:0}
+@media(scripting:enabled){.vs-again:not(#_){display:none}}
+@media(min-width:981px){
+ .vs-side:not(#_){position:sticky;top:calc(var(--oz-bar-bottom,84px) + 16px)}
+ .vs-look{height:calc(100svh - var(--oz-bar-bottom,84px) - 32px);min-height:560px}
+ .vs-look .cm-preview{flex:1;min-height:0}
+ .vs-look .cm-screen{--cm-window:1;flex:1;min-height:0;align-items:flex-start}
+ .vs-look .cm-frame{height:100%}
+ .vs-look .cm-screen.is-narrow{padding:18px 12px;align-items:stretch}
+ .vs-look .cm-screen.is-narrow .cm-frame{height:auto;max-height:720px}
+}
+
+/* ── 2 · What it is: the Aanbod as a list that folds away once he chose ────── */
+.vs-pick{border-radius:var(--r-inner);background:#ffffff8c;box-shadow:inset 0 0 0 1px #1a1b1d1a}
+.vs-pick>summary,.vs-asked{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 14px;min-height:72px;padding:13px 16px 13px 14px;border-radius:inherit}
+.vs-pick>summary{list-style:none;cursor:pointer}
+.vs-pick>summary::-webkit-details-marker{display:none}
+.vs-pick>summary>.i{width:20px;height:20px;color:var(--grey);transition:rotate .25s var(--easing)}
+.vs-pick[open]>summary>.i{rotate:180deg}
+.vs-asked{padding-inline:0;min-height:0}
+:is(.vs-pick,.vs-asked) .topic{display:grid;gap:2px;min-width:0}
+:is(.vs-pick>summary,.vs-asked) .topic b{font-size:18px;font-weight:var(--w-strong);line-height:1.3;letter-spacing:-.025em}
+:is(.vs-pick,.vs-asked) .topic small{margin:0;font-size:14px;line-height:1.4;color:var(--grey)}
+.vs-pick[open]{background:#fff}
+.vs-list{max-height:min(460px,60svh);overflow:auto;overscroll-behavior:contain;margin:0 1px 1px;padding:0 7px 8px;border-top:1px solid var(--line);border-radius:0 0 17px 17px;scrollbar-width:thin}
+.vs-find:not([hidden]){position:sticky;top:0;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 10px;margin:0 -7px;padding:6px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.vs-find .i{width:18px;height:18px;color:var(--grey)}
+.vs-find input:not(#_){min-height:44px;padding:0;border:0;background:none;box-shadow:none;font-size:16px;outline-offset:6px}
+.vs-find small{font-size:13px;color:var(--grey)}
+.vs-group h3{padding:18px 12px 6px;font-size:13.5px;font-weight:var(--w-text);letter-spacing:0;color:var(--grey)}
+.vs-option{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 14px;min-height:58px;padding:8px 12px;border-radius:14px;cursor:pointer}
+.vs-option[hidden]{display:none}
+.vs-find+.vs-option{margin-top:8px}
+.vs-option .topic b{font-size:16px;font-weight:var(--w-text);line-height:1.3}
+.vs-option input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:inherit}
+.vs-option>.i{width:19px;height:19px;margin-right:4px;color:var(--teal);opacity:0}
+.vs-option:has(input:checked){background:#e9f0ea}
+.vs-option:has(input:checked) .topic b{font-weight:var(--w-strong)}
+.vs-option:has(input:checked)>.i{opacity:1}
+.vs-option:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-2px}
+.vs-option.is-off{cursor:default}
+.vs-option.is-off :is(.topic,.cm-icon){opacity:.55}
+
+/* ── 3 · The packages, the amount and how often ───────────────────────────── */
+:is(.vs-plans,.vs-looks){border:0;margin:0;padding:0;min-width:0}
+:is(.vs-plans,.vs-looks)>legend{margin-bottom:10px;padding:0;font-size:15px;letter-spacing:-.01em}
+.vs-plan-list{display:grid;gap:8px}
+.vs-plan{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;align-content:center;gap:3px 14px;min-height:64px;padding:12px 18px 13px;border-radius:16px;background:#ffffff8c;box-shadow:inset 0 0 0 1px #1a1b1d14;cursor:pointer}
+.vs-plan b{font-size:16.5px;font-weight:var(--w-strong);line-height:1.3;letter-spacing:-.02em}
+.vs-plan small{margin:0;font-size:14px;line-height:1.45;color:var(--grey)}
+.vs-plan>small{grid-column:1/-1;max-width:62ch}
+.vs-plan strong{font-size:17px;font-weight:var(--w-strong);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.vs-plan strong small{display:inline;font-weight:var(--w-text)}
+.vs-plan input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:inherit}
+.vs-plan:has(input:checked){background:var(--milk);box-shadow:inset 0 0 0 2px var(--ink)}
+.vs-plan:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.vs-plan:has(input:disabled){opacity:.55;cursor:default}
+.vs-form .ws-error:not(#_){margin-top:0}
+.vs-form :is(.vs-what,.vs-letter)>.ws-error:not(#_){margin-top:-6px}
+.vs-form .vs-plans>.ws-error:not(#_){margin-top:9px}
+.vs-plan:has([aria-invalid=true]:not(:checked)){box-shadow:inset 0 0 0 1px var(--alert)}
+.vs-plans>:is(.vs-start,.cm-quiet){margin-top:16px}
+.vs-start .cm-label{flex-wrap:wrap;gap:0 10px}
+.vs-money{display:grid;grid-template-columns:minmax(140px,.8fr) minmax(0,1.2fr);align-items:end;gap:10px 14px}
+.vs-money>:is(p,.ws-error){grid-column:1/-1}
+.vs-euro{position:relative;display:block}
+.vs-euro::before{content:'€';position:absolute;left:16px;top:50%;translate:0 -50%;color:var(--grey);pointer-events:none}
+.vs-euro input:not(#_){width:100%;padding-left:36px;font-variant-numeric:tabular-nums}
+.vs-money .vs-euro input:not(#_){font-size:19px;font-weight:var(--w-strong);letter-spacing:-.02em}
+.vs-euro input::placeholder{font-weight:var(--w-text);color:var(--quiet)}
+.vs-periods{display:flex;gap:2px;margin:0;padding:3px;border:0;border-radius:var(--r-pill);background:#1a1b1d0d;min-width:0}
+.vs-periods label{position:relative;display:grid;place-items:center;flex:1 1 auto;min-height:46px;padding:0 12px;border-radius:var(--r-pill);font-size:15px;white-space:nowrap;color:var(--grey);cursor:pointer}
+.vs-periods input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:inherit}
+.vs-periods label:has(input:checked){color:var(--ink);background:var(--milk);box-shadow:0 1px 3px #1a1b1d24}
+.vs-periods label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:1px}
+.vs-periods label:has(input:disabled){opacity:.4;cursor:default}
+.vs-periods label:only-of-type{justify-items:start;padding-inline:18px}
+/* A package brings its own amount, so the amount only shows without one; the packages wait for the service they belong to. Without
+   :has() everything shows, and the server decides the same way. */
+@supports selector(:has(*)){
+ .vs-what:has([name=offering]):not(:has([data-packages]:checked)) .vs-plans{display:none}
+ .vs-what:not(:has([name=offering])) .vs-plans:not(:has([value=eigen]:checked))~.vs-money,
+ .vs-what:has([data-packages]:checked):has(.vs-plans):not(:has([name=plan][value=eigen]:checked)) .vs-money,
+ .vs-plans:not(:has([name=plan]:not([value=eigen]):checked)) .vs-start{display:none}
+}
+
+/* ── 4 · The mail: to whom, his words on paper, and how it looks ──────────── */
+.vs-aan{display:flex;align-items:baseline;gap:14px;padding-bottom:var(--s-4);border-bottom:1px solid var(--line)}
+/* More readers wrap under each other, not under the word before them. */
+.vs-aan>span:last-child{display:flex;flex-wrap:wrap;gap:4px 14px;min-width:0}
+.vs-aan>span:first-child{flex:none;color:var(--grey)}
+.vs-aan b{font-weight:var(--w-strong)}
+.vs-aan small{display:inline;margin-left:6px;font-size:14px;color:var(--grey)}
+.vs-to{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 14px;padding-bottom:var(--s-4);border-bottom:1px solid var(--line)}
+.vs-to>:is(.cm-quiet,.ws-error){grid-column:1/-1}
+/* His address is known, only the name is asked: it stands where its field would be. */
+.vs-to>.vs-known{margin:0;font-size:15px;color:var(--ink)}
+.vs-known>span:last-child{display:flex;flex:1;align-items:center;min-width:0;overflow-wrap:anywhere;font-size:16px}
+.vs-paper{display:grid;gap:0;padding:20px 22px 18px;border-radius:var(--r-inner);background:#fffffff2;box-shadow:inset 0 0 0 1px #1a1b1d14;line-height:1.6}
+.vs-paper p{font-size:17px;line-height:1.6}
+.vs-paper>p:first-child{margin-bottom:6px}
+.vs-paper textarea:not(#_){display:block;width:calc(100% + 24px);min-height:148px;margin:0 -12px;padding:10px 12px;border:0;border-radius:12px;background:none;box-shadow:none;font-size:17px;line-height:1.6;resize:none;field-sizing:content;max-height:420px}
+.vs-paper textarea:not(#_):focus{background:#f4f3fa8c;outline:0;box-shadow:inset 0 0 0 1.5px #948ec98c}
+.vs-paper textarea[aria-invalid=true]:not(#_){box-shadow:inset 0 0 0 1.5px var(--alert)}
+.vs-bye{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:8px}
+.vs-bye small{font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.vs-paper [data-vs-greeting].is-own,.vs-bye>.is-own{color:var(--quiet);text-decoration:line-through;text-decoration-thickness:1px}
+.vs-look-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label.vs-look-choice:not(#_){grid-template-columns:auto minmax(0,1fr);gap:2px 16px;padding:12px 16px 12px 12px;align-items:center;align-content:center}
+.vs-thumb{grid-row:1/3;width:88px;height:64px}
+.vs-t-page{fill:#fff;stroke:#1a1b1d1f}
+.vs-t-back{fill:#f0e4c2}
+.vs-t-card{fill:#f7efd8}
+.vs-t-line{fill:none;stroke:#1a1b1d66;stroke-width:2.4;stroke-linecap:round}
+.vs-t-line.is-soft{stroke:#1a1b1d33}
+.vs-t-hair{stroke:#1a1b1d1f}
+.vs-t-face{fill:#6b679c}
+.vs-t-button{fill:#222327}
+.vs-sign:not(#_),.vs-bill:not(#_){margin-top:0}
+.vs-bill{padding-inline:var(--card-pad)}
+.vs-savebar .pill .i:first-child{margin-left:-2px}
+
+/* ── 5 · For whom, when he does not come from a client ────────────────────── */
+.vs-clients .vs-find:not([hidden]){position:static;margin:0;padding:0 0 10px;background:none}
+.vs-people{list-style:none;margin:0;padding:0}
+.vs-people>li+li{border-top:1px solid var(--line)}
+.vs-people a{display:grid;grid-template-columns:auto minmax(0,1fr) auto 18px;align-items:center;gap:0 16px;min-height:76px;padding:12px 0;border-radius:16px}
+.vs-people .topic{display:grid;gap:2px;min-width:0}
+.vs-people .topic b{font-size:17px;font-weight:var(--w-strong);line-height:1.3;letter-spacing:-.025em}
+.vs-people .topic small{margin:0;font-size:14px;line-height:1.4;color:var(--grey)}
+.vs-people a>.i{grid-column:4;width:17px;height:17px;color:var(--grey)}
+.cm-card>.vs-people:first-child:not(#_){margin-top:-12px}
+.cm-card>.vs-people:last-child:not(#_){margin-bottom:-12px}
+
+/* ── 6 · Instellingen → Handtekening ──────────────────────────────────────── */
+.vs-settings form{display:flex;flex-direction:column;gap:18px}
+.vs-sample:not(#_){align-self:start;position:sticky;top:calc(var(--oz-bar-bottom,84px) + 16px)}
+.vs-frame{display:block;width:100%;height:310px;border:0;border-radius:var(--r-inner);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.vs-phone>span{font-size:15px}
+.vs-phone small{font-size:15px;color:var(--grey)}
+.vs-photo:not(#_){display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:0 14px}
+.vs-photo img{display:block;width:52px;height:65px;border-radius:14px;object-fit:cover}
+.vs-photo:not(:has(img)):not(#_){grid-template-columns:auto minmax(0,1fr)}
+
+@media(max-width:980px){
+ .cm-desk.vs-desk{grid-template-columns:minmax(0,1fr)}
+ .vs-jump:not(#_){display:inline-flex;align-items:center;white-space:nowrap}
+ #voorbeeld{scroll-margin-top:calc(var(--oz-scroll-top,105px) + 6px)}
+}
+@media(max-width:860px){.vs-sample:not(#_){position:static}}
+@media(max-width:720px){
+ /* The bar stays one line: a phone has no room for more above its tab bar. */
+ .vs-savebar:not(#_){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-radius:var(--r-pill);padding:7px 7px 7px 20px}
+ .vs-savebar>small:not(#_){padding:0;line-height:1.3}
+ .vs-savebar>small>span{display:none}
+ .vs-savebar .vs-jump{font-size:15px}
+ .vs-savebar .pill{padding-inline:20px}
+}
+@media(max-width:400px){.vs-savebar .pill>.i{display:none}}
+@media(max-width:340px){
+ .vs-savebar:not(#_){grid-template-columns:minmax(0,1fr);gap:0;border-radius:28px;padding:2px 8px 8px}
+ .vs-savebar>small{justify-content:center}
+}
+@media(max-width:560px){
+ /* The mail as wide as the card: as good as on the phone it will be read on. */
+ .vs-look:not(#_){padding-inline:0;padding-bottom:0;overflow:hidden}
+ .vs-look>:not(.cm-preview),.vs-look .cm-preview-tools{margin-inline:var(--card-pad)}
+ .vs-look .cm-screen{border-radius:0;box-shadow:none}
+ .vs-aan small{display:block;margin:0}
+ .vs-money{grid-template-columns:minmax(0,1fr)}
+ .vs-to{grid-template-columns:minmax(0,1fr)}
+ .vs-look-list{grid-template-columns:minmax(0,1fr)}
+ .vs-paper{padding:16px 18px 14px}
+ .vs-people a{gap:0 12px}
+}

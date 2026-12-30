@@ -1,0 +1,137 @@
+/* Klanten → Uitnodigen (iv-) · who to invite, and the mail beside it. The page borrows the pieces of Communicatie: communicatie.css is
+   loaded with it. How a line moves under a mouse stands in hover.css. */
+
+/* ── 1 · Two columns: the list, and the mail that stays in view while the list scrolls ─ */
+.iv-lead{max-width:58ch}
+.iv-hold b{display:block;margin-bottom:2px}
+.iv-desk{gap:var(--rhythm)}
+.cm-desk.iv-desk{grid-template-columns:minmax(0,1fr) minmax(0,1.07fr)}
+.iv-form:not(#_){gap:var(--rhythm)}
+.iv-look .blockhead .pill{min-height:44px;font-size:15px}
+@media(min-width:981px){
+ .iv-side:not(#_){position:sticky;top:calc(var(--oz-bar-bottom,84px) + 16px)}
+ .iv-look{height:calc(100svh - var(--oz-bar-bottom,84px) - 32px);min-height:560px}
+ .iv-look .cm-preview{flex:1;min-height:0}
+ .iv-look .cm-screen{--cm-window:1;flex:1;min-height:0;align-items:flex-start}
+ .iv-look .cm-frame{height:100%}
+ .iv-look .cm-screen.is-narrow{padding:18px 12px;align-items:stretch}
+ .iv-look .cm-screen.is-narrow .cm-frame{height:auto;max-height:720px}
+}
+
+/* ── 2 · How far it is: one thin line under the title ─────────────────────── */
+.iv-bar{display:grid;gap:10px;margin-top:-4px}
+.iv-bar .cm-progress{height:6px}
+.iv-bar span{font-size:15px;font-variant-numeric:tabular-nums}
+.iv-all{margin-left:auto}
+
+/* ── 3 · One line, one person ─────────────────────────────────────────────── */
+.iv-rows{list-style:none;margin:0;padding:0}
+.iv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;border-top:1px solid var(--line);scroll-margin-top:var(--oz-scroll-top,105px)}
+.iv-rows>.iv-row:first-child{border-top:0}
+.cm-card>.iv-rows:not(#_){margin-top:-4px}
+.cm-card>.iv-rows:last-child:not(#_){margin-bottom:-12px}
+.iv-who{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-content:start;justify-items:start;gap:0 14px;min-height:76px;padding:13px 0;text-align:left;border-radius:16px}
+.iv-who:has(>input){grid-template-columns:auto auto minmax(0,1fr)}
+:is(a,label).iv-who{cursor:pointer}
+.iv-who .topic{display:grid;gap:2px;min-width:0}
+.iv-who .topic b{font-size:17px;font-weight:var(--w-strong);line-height:1.3;letter-spacing:-.025em}
+.iv-who .topic small{margin:0;font-size:14px;line-height:1.42;color:var(--grey);overflow-wrap:anywhere}
+.iv-who .topic .iv-warn{color:var(--clay)}
+.iv-to i{font-style:normal}
+/* Whose mail stands beside the list: that line lies on a plate of its own, as in any list with something open beside it. */
+.iv-row{position:relative;isolation:isolate}
+@media(min-width:981px){
+ .iv-row.is-shown::before{content:'';position:absolute;inset:3px -16px;z-index:-2;border-radius:20px;background:linear-gradient(100deg,#efeafb,#f4f2fb 62%,#f7f6fb)}
+ .iv-row.is-shown,.iv-row.is-shown+.iv-row{border-top-color:transparent}
+}
+/* Changing the name or the address: the fields take the whole width under the line. What is changed at Toegang looks the same. */
+:is(.iv-edit>summary,.iv-elsewhere){display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border-radius:10px;font-size:14px;color:var(--grey);cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
+.iv-edit>summary::-webkit-details-marker{display:none}
+:is(.iv-edit>summary,.iv-elsewhere)>.i{display:none}
+@media(hover:hover){:is(.iv-edit>summary,.iv-elsewhere):hover{color:var(--ink);text-decoration-color:currentColor}}
+.iv-row:has(>.iv-edit[open]){grid-template-columns:minmax(0,1fr)}
+.iv-edit[open]>summary{position:absolute;right:0;top:17px;color:var(--ink)}
+.iv-row:has(>.iv-edit[open])>.iv-who{padding-right:92px}
+.iv-edit[open]{padding-bottom:18px}
+.iv-edit>div{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.iv-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px 12px;flex:1 1 320px;min-width:0}
+.iv-fields label{font-size:14px;color:var(--grey)}
+.iv-fields input{min-height:46px;font-size:16px}
+.iv-fields .ws-error{grid-column:1/-1}
+.iv-edit .pill{min-height:46px}
+.iv-edit .inline{flex:1 0 100%;justify-content:flex-start;gap:8px;min-height:32px;font-size:14px;color:var(--grey)}
+.iv-edit .inline .i{width:15px;height:15px}
+
+/* ── 4 · A group in the card: what is missing first ───────────────────────── */
+.iv-group{display:flex;flex-direction:column;gap:var(--s-2);padding-top:var(--s-5);border-top:1px solid var(--line)}
+.iv-group h3{display:flex;align-items:center;font-size:17px;letter-spacing:-.025em}
+.iv-group>.pill:not(#_){align-self:flex-start;margin-top:var(--s-2)}
+.iv-row.iv-blank{grid-template-columns:minmax(0,.82fr) minmax(0,1.6fr);gap:10px 18px;padding:12px 0}
+.iv-name{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 14px;min-width:0}
+.iv-name b{font-size:16px;font-weight:var(--w-strong);line-height:1.3}
+.iv-blank .iv-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+
+/* ── 5 · The sentence, the bar and the last question ──────────────────────── */
+#iv-zin{scroll-margin-top:calc(var(--oz-scroll-top,105px) + 28px)}
+.iv-words>.cm-label{font-size:15px;color:var(--grey)}
+.iv-words>.cm-label small{flex:none}
+.iv-words textarea{min-height:92px;line-height:1.5}
+.iv-keep:not(#_){align-self:flex-start;margin:0}
+/* With JavaScript the sentence is kept while he types. */
+@media(scripting:enabled){.iv-keep:not(#_){display:none}}
+.iv-savebar b{color:var(--ink)}
+.iv-savebar .pill[disabled]{color:var(--quiet);background:#e4e5e3;box-shadow:none;cursor:not-allowed}
+.iv-ask{display:grid;list-style:none;margin:0 0 var(--s-4);padding:0;max-height:min(300px,38svh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.iv-ask.is-long{margin-bottom:var(--s-5);padding-bottom:22px;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),#0000);mask-image:linear-gradient(#000 calc(100% - 30px),#0000)}
+.iv-ask li{display:grid;gap:1px;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.iv-ask li:first-child{border-top:0}
+.iv-when>div:not(#_){grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:4px 16px}
+.iv-ask small{font-size:14px;color:var(--grey);overflow-wrap:anywhere}
+
+/* ── 6 · What is done, quieter ────────────────────────────────────────────── */
+.iv-after:not(:has(>*)){display:none}
+.iv-sent .iv-who .topic b{font-weight:var(--w-text)}
+.iv-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 18px}
+.iv-end form{display:flex}
+.iv-end .inline{min-height:44px;font-size:14px;color:var(--grey)}
+.iv-end .inline .i{width:15px;height:15px;margin-left:-5px}
+.iv-rest:not(#_){padding-block:6px}
+.iv-fold+.iv-fold{border-top:1px solid var(--line)}
+.iv-fold>summary{display:flex;align-items:center;gap:4px;min-height:60px;cursor:pointer;list-style:none;border-radius:12px}
+.iv-fold>summary::-webkit-details-marker{display:none}
+.iv-fold>summary>b{font-size:17px;font-weight:var(--w-strong);letter-spacing:-.025em}
+.iv-fold>summary>.i{width:18px;height:18px;margin-left:auto;color:var(--grey);transition:rotate .25s var(--easing)}
+.iv-fold[open]>summary>.i{rotate:180deg}
+.iv-fold[open]{padding-bottom:12px}
+
+@media(max-width:980px){.cm-desk.iv-desk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ .iv-row.iv-blank{grid-template-columns:minmax(0,1fr)}
+ .iv-sent{grid-template-columns:minmax(0,1fr);padding-bottom:10px}
+ .iv-sent>.iv-end{justify-content:flex-start;padding-left:60px;gap:0 18px}
+ .iv-sent>.iv-who{padding-bottom:6px}
+ .iv-row:has(>.inline):not(.iv-blank,.iv-sent){grid-template-columns:minmax(0,1fr);padding-bottom:6px}
+ .iv-row>.iv-who{min-height:68px}
+ .iv-row:has(>.inline)>.iv-who{min-height:0;padding-bottom:2px}
+ .iv-row>.inline{justify-self:start;min-height:40px;margin-left:58px}
+ /* A name and an address each on their own line, so neither breaks halfway. */
+ .iv-to>span{display:block}
+ .iv-to>i{display:none}
+ /* "Wijzigen" is its pencil here, so a long list stays short. */
+ .iv-row{gap:0 4px}
+ :is(.iv-edit>summary,.iv-elsewhere){justify-content:center;width:44px;padding:0;margin-right:-10px;border-radius:50%}
+ :is(.iv-edit>summary,.iv-elsewhere)>.i{display:block;width:19px;height:19px}
+ :is(.iv-edit>summary,.iv-elsewhere)>span:not(.sr-only){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .iv-edit[open]>summary{top:12px;background:#e9e6f3}
+ .iv-row:has(>.iv-edit[open])>.iv-who{padding-right:44px}
+ /* The bar stays one line: a phone has no room for more above its tab bar. */
+ .iv-savebar:not(#_){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-radius:var(--r-pill);padding:7px 7px 7px 20px}
+ .iv-savebar>small:not(#_){padding:0;line-height:1.3}
+ .iv-savebar .pill{padding-inline:18px}
+ .iv-long{display:none}
+}
+@media(max-width:560px){
+ .iv-fields,.iv-blank .iv-fields{grid-template-columns:minmax(0,1fr)}
+ .iv-edit>div>.pill{width:100%}
+ .iv-who{gap:0 12px}
+}

@@ -1,0 +1,164 @@
+/* Klanten → Koppelen (kp-) · somebody with more than one company. The page borrows the cards, the tick and the bar of Communicatie
+   (communicatie.css is loaded with it); the tree also stands on a dossier. How a line moves under a mouse stands in hover.css. */
+
+/* ── 1 · Two columns: what he chooses, and what becomes of it, which stays in view ─ */
+.kp-lead{max-width:62ch}
+.kp-jump:not(#_){gap:4px}
+.kp-card h2{margin-bottom:0}
+@media(min-width:981px){
+ .kp-side:not(#_){position:sticky;top:calc(var(--oz-bar-bottom,84px) + 16px);gap:0;max-height:calc(100svh - var(--oz-bar-bottom,84px) - 32px);border-radius:var(--r-card);background:var(--glass);box-shadow:var(--edge),var(--depth)}
+ .kp-card:not(#_){flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:var(--r-card) var(--r-card) 0 0;background:none;box-shadow:none}
+ /* The foot of the card. Where the card is longer than the screen it comes up to the edge of it, so the button is never out of sight. */
+ .kp-bar:not(#_){bottom:0;flex-wrap:nowrap;margin:0 var(--card-pad);padding:16px 0 min(var(--card-pad),24px);border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .kp-bar::before{content:"";position:absolute;z-index:-1;inset:0 calc(-1*var(--card-pad)) 0;border-radius:0 0 var(--r-card) var(--r-card);background:linear-gradient(90deg,#fbfbfa,#f7f8f6)}
+ .kp-bar .pill{flex:none}
+}
+.kp-side>.ws-error{margin:0 var(--card-pad) var(--s-5)}
+.kp-bar>small:not(#_){color:var(--ink);font-size:15px;line-height:1.35;text-wrap:balance}
+.kp-bar .pill[disabled]{color:var(--quiet);background:#e4e5e3;box-shadow:none;cursor:not-allowed}
+
+/* ── 2 · A row that is a choice as a whole ────────────────────────────────── */
+.kp-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px 8px;margin:0;padding:0}
+.cm-card>.kp-list:not(#_){margin:-4px -14px -10px}
+.cm-card>.kp-list:has(~.cm-quiet:not([hidden])):not(#_){margin-bottom:0}
+.kp-pick{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;justify-items:start;gap:0 14px;height:100%;min-height:66px;padding:10px 14px;border-radius:20px;text-align:left;cursor:pointer;transition:background-color var(--t-1) var(--ease-soft)}
+.kp-pick:has(>:checked){background:linear-gradient(100deg,#efeafb,#f4f2fb 62%,#f7f6fb)}
+.kp-pick:has(>:focus-visible){outline:2px solid var(--focus);outline-offset:-2px}
+.kp-pick>.cm-tick:focus-visible{outline:0}
+:is(.kp-pick,.kp-tree,.kp-idea) .topic{display:grid;gap:2px;min-width:0}
+:is(.kp-pick,.kp-tree,.kp-idea) .topic b{font-size:17px;font-weight:var(--w-strong);line-height:1.3;letter-spacing:-.025em}
+:is(.kp-pick,.kp-tree,.kp-idea) .topic small{margin:0;font-size:14px;line-height:1.42;color:var(--grey);overflow-wrap:anywhere;text-wrap:pretty}
+label.kp-find{position:relative;display:block}
+label.kp-find[hidden]{display:none}
+.kp-find .i{position:absolute;top:14px;left:16px;width:18px;height:18px;color:var(--grey);pointer-events:none}
+.kp-find input{min-height:46px;padding:0 16px 0 44px;border-color:#1a1b1d2e;border-radius:var(--r-pill);font-size:16px}
+.kp-find input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:15px;height:15px;cursor:pointer;background:linear-gradient(45deg,#0000 46%,var(--grey) 46% 54%,#0000 54%),linear-gradient(-45deg,#0000 46%,var(--grey) 46% 54%,#0000 54%)}
+
+/* Companies that look like one owner: one tap ticks them. */
+.kp-ideas{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+.kp-idea{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:14px 14px 14px 18px;border-radius:var(--r-inner);box-shadow:inset 0 0 0 1px var(--line)}
+.kp-idea.is-taken,.kp-ideas:not(:has(>.kp-idea:not(.is-taken))){display:none}
+.kp-idea .pill{min-height:44px;font-size:15px}
+.kp-stack{display:flex}
+.kp-stack>*+*{margin-left:-12px}
+.kp-stack>*{outline:3px solid #fdfdfd}
+
+/* ── 3 · Whose they are ───────────────────────────────────────────────────── */
+.kp-face{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;font-size:16px;font-weight:var(--w-strong);letter-spacing:.01em;line-height:1;color:var(--milk);background:var(--graphite)}
+.kp-face .i{width:18px;height:18px}
+.kp-face.is-open{color:var(--grey);background:none;border:1.5px dashed #1a1b1d45}
+.kp-new{display:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;padding:8px 14px 16px 54px}
+.kp-new label{font-size:14px;color:var(--grey)}
+.kp-new input{min-height:46px;font-size:16px;color:var(--ink)}
+.kp-new .ws-error{grid-column:1/-1}
+.kp-else:has(>.kp-pick>:checked){grid-column:1/-1;border-radius:20px;background:linear-gradient(100deg,#efeafb,#f4f2fb 62%,#f7f6fb)}
+.kp-else:has(>.kp-pick>:checked)>.kp-pick{height:auto;background:none}
+.kp-else:has(>.kp-pick>:checked)>.kp-pick::after{display:none}
+.kp-else:has(>.kp-pick>:checked)>.kp-new{display:grid}
+.kp-ask{scroll-margin-top:var(--oz-scroll-top,105px)}
+
+/* ── 4 · The tree: a person, and their companies as branches ──────────────── */
+.kp-tree{--kp-face:58px;--kp-tile:46px;--kp-in:30px;--kp-wood:#d9dadd;min-width:0}
+.kp-head{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 16px}
+.kp-head>.kp-face{width:var(--kp-face);height:var(--kp-face);font-size:20px}
+.kp-head>.kp-face .i{width:23px;height:23px}
+.kp-head>.kp-face.is-open{background:#fbfbfb}
+.kp-head .topic b:not(#_){font-size:20px;letter-spacing:-.035em}
+a.kp-head{margin:-6px -14px -6px -6px;padding:6px 14px 6px 6px;border-radius:40px}
+:is(a.kp-head,a.kp-leaf):not(#_){text-decoration:none}
+/* "Kan al inloggen · paul@example.test": when the address goes to a line of its own, the dot falls outside and is not there. */
+.kp-facts{display:flex;flex-wrap:wrap;overflow:hidden}
+.kp-facts>span{position:relative;padding-right:11px}
+.kp-facts>span+span::before{content:'·';position:absolute;left:-6px}
+.kp-branches{list-style:none;margin:0;padding:8px 0 0 calc(var(--kp-face)/2 - 1px)}
+.kp-branches>li{position:relative;display:grid;grid-template-columns:minmax(0,1fr);padding:4px 0 4px var(--kp-in);isolation:isolate}
+/* The branch itself: a stem along the whole row, and a round bend to the middle of the tile. Under the last one the stem ends; the
+   first one begins behind the face, however many lines stand beside that. */
+.kp-branches>li::before{content:'';position:absolute;z-index:-1;left:0;top:0;width:calc(var(--kp-in) + 16px);height:calc(16px + var(--kp-tile)/2);border:solid var(--kp-wood);border-width:0 0 2px 2px;border-bottom-left-radius:20px}
+.kp-branches>li:first-child::before{top:-30px;height:calc(46px + var(--kp-tile)/2)}
+.kp-branches>li:not(:last-child)::after{content:'';position:absolute;z-index:-1;left:0;top:0;bottom:0;border-left:2px solid var(--kp-wood)}
+.kp-branches>li:first-child::after{top:-30px}
+/* What is new comes last, so its colour runs from the person past everything they have already. */
+.kp-branches>li.is-new::before{border-color:var(--purple)}
+.kp-branches:has(>.is-new)>li::after{border-left-color:var(--purple)}
+.kp-leaf{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 14px;min-height:calc(var(--kp-tile) + 24px);padding:12px 14px;border-radius:20px}
+.kp-leaf>.km-avatar{align-self:start;width:var(--kp-tile)}
+.is-new>.kp-leaf{background:linear-gradient(100deg,#ece6fa,#f3f0fb 62%,#f7f6fb)}
+.is-new .kp-does:not(#_){color:#5b5290;font-weight:var(--w-strong)}
+.kp-says{padding-top:var(--s-4);border-top:1px solid var(--line);font-size:16px;line-height:1.5;color:var(--grey);text-wrap:pretty}
+.kp-ghost .topic b,.kp-ghost .topic small{display:block;height:10px;border-radius:5px;background:#1a1b1d12}
+.kp-ghost .topic b{width:58%}
+.kp-ghost .topic small:not(#_){width:36%;height:8px;margin-top:8px;background:#1a1b1d0b}
+.kp-ghost li:nth-child(2) .topic b{width:44%}
+.kp-ghost li:nth-child(3) .topic b{width:51%}
+.kp-hole{width:var(--kp-tile);height:var(--kp-tile);border-radius:14px;border:1.5px dashed #1a1b1d30}
+/* What a choice adds grows in. */
+@keyframes kp-grow{from{opacity:0;transform:translateX(-12px)}}
+@keyframes kp-draw{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
+.is-fresh>.kp-leaf{animation:kp-grow var(--t-3) var(--ease-out) both}
+.kp-branches>.is-fresh::before{animation:kp-draw var(--t-3) var(--ease-out) both}
+[data-kp-part][aria-busy=true] .kp-tree{opacity:.55;transition:opacity .2s .25s}
+
+/* ── 5 · What is linked already ───────────────────────────────────────────── */
+#app>main>.kp-linked:not(#_){margin-top:calc(var(--s-9) - var(--rhythm))}
+@media(max-width:980px){#app>main>.kp-linked:not(#_){margin-top:var(--s-4)}}
+.kp-linked{scroll-margin-top:var(--oz-scroll-top,105px)}
+.kp-linked>h2{display:flex;align-items:center;margin-bottom:var(--s-4);font-size:clamp(24px,1.95vw,30px);letter-spacing:-.045em}
+.kp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:var(--rhythm)}
+.kp-set{scroll-margin-top:var(--oz-scroll-top,105px)}
+.kp-set:not(#_){margin:0}
+.kp-set .kp-tree,.kp-near .kp-tree{--kp-face:50px;--kp-tile:40px;--kp-in:26px}
+:is(.kp-set,.kp-near) .kp-head>.kp-face{font-size:17px}
+:is(.kp-set,.kp-near) .kp-head .topic b:not(#_){font-size:19px}
+:is(.kp-set,.kp-near) .kp-leaf{min-height:0;padding:9px 0 9px 10px}
+:is(.kp-set,.kp-near) .kp-branches>li{padding-block:2px}
+:is(.kp-set,.kp-near) .kp-branches>li::before{height:calc(11px + var(--kp-tile)/2)}
+:is(.kp-set,.kp-near) .kp-branches>li:first-child::before{height:calc(41px + var(--kp-tile)/2)}
+:is(.kp-set,.kp-near) .kp-leaf .topic b{font-size:16px}
+.kp-set .kp-branches>li{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px}
+.kp-out>summary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 4px;border-radius:12px;font-size:14px;color:var(--grey);cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
+.kp-out>summary::-webkit-details-marker{display:none}
+.kp-out>summary>.i{display:none}
+@media(hover:hover){.kp-out>summary:hover{color:var(--ink);text-decoration-color:currentColor}}
+.kp-branches>li:has(>.kp-out[open]){grid-template-columns:minmax(0,1fr)}
+.kp-out[open]>summary{position:absolute;right:0;top:9px;color:var(--ink)}
+.kp-branches>li:has(>.kp-out[open])>.kp-leaf{padding-right:104px}
+.kp-out>form{display:grid;justify-items:start;gap:14px;margin:2px 0 10px 10px;padding:16px 18px 18px;border-radius:var(--r-inner);background:var(--warm)}
+.kp-out p{font-size:15px;line-height:1.5}
+.kp-out .pill{min-height:44px}
+.kp-foot{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:auto;padding-top:var(--s-2);border-top:1px solid var(--line);margin-bottom:-12px}
+.kp-near .kp-foot{margin-top:var(--s-3)}
+.kp-near :is(.kp-foot,.kp-idea)+:is(.kp-tree,.kp-idea){margin-top:var(--s-6)}
+.kp-foot .inline{min-height:48px;font-size:15px}
+.kp-foot .inline .i{width:16px;height:16px}
+/* Just saved: the page opens at it, and for a moment it stands out. */
+@keyframes kp-seen{0%,40%{box-shadow:0 0 0 3px #948ec9,var(--edge),var(--depth)}}
+.kp-set:target{animation:kp-seen 2.4s var(--ease-soft) .3s backwards}
+
+@media(max-width:980px){
+ /* One column, and the bar has the whole form to stay in view. */
+ .cm-desk.kp-desk{display:flex;flex-direction:column;align-items:stretch}
+ .kp-side:not(#_){display:contents}
+ .kp-card:has(.kp-ghost){display:none}
+}
+@media(max-width:720px){
+ .kp-pick{gap:0 12px}
+ .kp-new{padding-left:14px}
+ .kp-idea{grid-template-columns:auto minmax(0,1fr);padding:14px 16px}
+ .kp-idea .pill{grid-column:1/-1;width:100%}
+ .kp-tree{--kp-face:52px;--kp-tile:42px;--kp-in:24px}
+ .kp-leaf{gap:0 12px;padding-inline:12px}
+ .kp-bar:not(#_){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-radius:var(--r-pill);padding:7px 7px 7px 20px}
+ .kp-bar>small:not(#_){padding:0;font-size:14px;line-height:1.3}
+ .kp-bar .pill{padding-inline:20px}
+ /* "Loskoppelen" is its cross here, so the names keep the room. */
+ .kp-out>summary{width:44px;padding:0;margin-right:-10px;border-radius:50%;text-decoration:none}
+ .kp-out>summary>.i{display:block;width:17px;height:17px}
+ .kp-out>summary>span:not(.sr-only){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .kp-out[open]>summary{top:4px;background:var(--warm)}
+ .kp-branches>li:has(>.kp-out[open])>.kp-leaf{padding-right:44px}
+ .kp-out>form{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.is-fresh>.kp-leaf,.kp-branches>.is-fresh::before,.kp-set:target{animation:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){@media(min-width:981px){.kp-side:not(#_){background:#fff}}}
+@media(forced-colors:active){.kp-pick:has(>:checked){outline:2px solid Highlight}.kp-face{border:1px solid CanvasText}}

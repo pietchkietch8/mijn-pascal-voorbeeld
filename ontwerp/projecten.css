@@ -1,0 +1,211 @@
+/* Projectruimte: the project page (presentation, updates, links, downloads), the project cards' teaser, "Jouw links" on
+   Overzicht, the dossier's fixed links, the invite call to action and the Paskamer feedback card. Builds on .list/.line/.topic (basis.css) and
+   .projects/.project (portaal.css); every class here starts with ps-. */
+
+/* Project cards on Projecten: a summary of the project page. The title link covers the whole card; the links, buttons and
+   the step list inside stay on top of it. Also the title link of the Overzicht block (partials/project-progress). */
+.ps-title{display:inline;min-height:0;font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em}
+.ps-title:hover{text-decoration-color:currentColor}
+.project:not(.ps-head){position:relative}
+.project .ps-title{text-decoration:none}
+.project .ps-title::after{content:"";position:absolute;inset:0;border-radius:var(--r-card)}
+.project .ps-title:focus-visible{outline:none}
+.project .ps-title:focus-visible::after{outline:2px solid var(--focus);outline-offset:3px}
+.project :is(a,button,summary,details,form,label,input):not(.ps-title){position:relative;z-index:1}
+@media(hover:hover){.project .ps-title:hover{text-decoration:underline;text-decoration-color:var(--line)}}
+.project:not(.ps-head) .ps-brief{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ps-new{display:inline-flex;align-items:center;min-height:24px;margin-left:8px;padding:2px 10px;border-radius:100px;font-size:13px;line-height:1.2;font-weight:var(--w-strong);letter-spacing:-.01em;color:var(--deep);background:var(--lime);white-space:nowrap;vertical-align:middle}
+.ps-latest{display:grid;justify-content:stretch;justify-items:start;gap:4px;margin-top:16px;padding:14px 18px;border-radius:17px;background:var(--tint);text-align:left;overflow-wrap:anywhere}
+.ps-latest small{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}
+.ps-latest small .ps-new{margin-left:10px}
+.ps-latest span:not(.ps-new){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* Counts on the card ("2 links · 2 downloads", "1 open vraag") lead to that part of the project page. */
+.ps-counts{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+.ps-counts .inline{min-height:44px;font-size:14px;color:var(--grey);text-decoration-color:var(--line)}
+
+/* Progress, one pattern on the card and the project page: the bar, the next step, every step behind "Alle stappen".
+   Bar, finished steps and the Uren bar share one colour: the client's own (identiteit.css --paint) or the neutral green. */
+.ps-progress,.ps-space .ur-hours{--ps-bar:var(--paint,#526f61);--ps-track:var(--paper-color,#e3e3ed)}
+.ps-next{margin:0;font-size:16px;color:var(--grey);overflow-wrap:anywhere}
+.ps-next b{font-weight:var(--w-strong);color:var(--ink)}
+.ps-steps>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
+.ps-steps>summary::-webkit-details-marker{display:none}
+.ps-steps>summary::after{content:"";width:7px;height:7px;margin:-3px 2px 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform var(--t-1) var(--ease-out)}
+.ps-steps[open]>summary::after{margin-top:3px;transform:rotate(-135deg)}
+.ps-steps>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.ps-steps[open]>summary{text-decoration-color:currentColor}
+.ps-steps .project-steps{margin-top:10px}
+.ps-progress .project-steps .mp-done>.sp-step{background:var(--ps-bar)}
+.ps-progress .project-steps .mp-done .project-check{background:var(--ps-bar)}
+.ps-space .ur-hours:not(.is-near,.is-over) progress{background:var(--ps-track);color:var(--ps-bar)}
+.ps-space .ur-hours:not(.is-near,.is-over) progress::-webkit-progress-bar{background:var(--ps-track)}
+.ps-space .ur-hours:not(.is-near,.is-over) progress::-webkit-progress-value{background:var(--ps-bar)}
+.ps-space .ur-hours:not(.is-near,.is-over) progress::-moz-progress-bar{background:var(--ps-bar)}
+
+/* No empty band between "Alle stappen" and the row under it, on the cards and on the project page. */
+.project .ps-progress{margin-top:16px;padding-bottom:0}
+.project>.order-actions:not(:empty){margin-top:var(--s-4)}
+.ps-counts{margin-right:auto}
+
+/* The project page. */
+.ps-space .blockhead h2{font-size:clamp(22px,1.7vw,27px)}
+.ps-turn{color:var(--clay);font-weight:var(--w-strong)}
+
+/* Presentation: a large card with one action and the access code behind a disclosure. */
+.ps-presentation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:22px 40px;padding:var(--pad);color:#fff;background:var(--shade);box-shadow:var(--depth)}
+.ps-presentation-text{display:grid;gap:10px;max-width:60ch}
+.ps-presentation .eyebrow{color:#ffffffc7}
+.ps-presentation h2{margin:0;font-size:clamp(28px,2.6vw,42px);font-weight:var(--w-display);letter-spacing:-.04em;line-height:1.08;overflow-wrap:anywhere}
+.ps-presentation p{margin:0;color:#ffffffde}
+.ps-presentation-actions{display:grid;justify-items:end;gap:10px}
+.ps-presentation .primary{color:var(--ink);background:var(--milk);box-shadow:var(--edge),var(--depth)}
+.ps-presentation .inline{color:#fff;text-decoration-color:#ffffff70}
+.ps-presentation .ps-code{color:#fff}
+.ps-presentation .ps-code summary{text-decoration-color:#ffffff70}
+.ps-presentation .ps-code code{color:var(--ink);background:var(--milk)}
+.ps-presentation.is-hidden{color:var(--ink);background:var(--mist);box-shadow:var(--edge)}
+.ps-presentation.is-hidden :is(.eyebrow,p,.inline,.ps-code){color:var(--grey)}
+.ps-presentation.is-hidden .primary{color:var(--milk);background:var(--graphite)}
+
+/* "Toon toegangscode". */
+.ps-code summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
+.ps-code summary::-webkit-details-marker{display:none}
+.ps-code summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.ps-code[open] summary{text-decoration-color:currentColor}
+.ps-code p{margin:6px 0 0}
+.ps-code code{display:inline-block;padding:6px 12px;border-radius:10px;font:inherit;font-size:19px;font-weight:var(--w-strong);letter-spacing:.06em;font-variant-numeric:tabular-nums;background:var(--mist);overflow-wrap:anywhere;user-select:all}
+
+/* Updates. */
+.ps-update{display:grid;gap:10px;padding:20px 0;border-top:1px solid var(--line)}
+.ps-update:last-child{padding-bottom:0}
+.ps-update-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;margin:0}
+.ps-update-meta .ps-new{margin-left:10px}
+.ps-update-body{max-width:68ch;font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+.ps-update-body p{margin:0 0 .8em}
+.ps-update-body p:last-child{margin-bottom:0}
+.ps-update-body a{display:inline;min-height:0;text-decoration:underline;text-underline-offset:.2em}
+.ps-update.is-hidden{background:linear-gradient(90deg,var(--mist) 3px,transparent 3px);padding-left:16px}
+.ps-attachments{display:flex;flex-wrap:wrap;gap:0 22px;margin:0;padding:0;list-style:none}
+.ps-attachments a{gap:8px;font-size:15px}
+.ps-attachments small{margin-left:4px}
+.ps-edit{justify-self:start;min-height:36px}
+
+/* Links: a row per link, with Pascal's tools on the right and the access code underneath. */
+.ps-suggest{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:0 0 8px;font-size:15px;color:var(--grey)}
+.ps-suggest .inline{gap:6px;min-height:36px}
+.ps-link-list{margin:0;padding:0;list-style:none}
+.ps-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;border-top:1px solid var(--line)}
+.ps-link>.line{border-top:0}
+.ps-link>.ps-code{grid-column:1/-1;margin:-6px 0 14px calc(44px + clamp(12px,1.3vw,20px))}
+.ps-kind{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--tint);color:var(--teal)}
+.ps-kind .i{width:20px;height:20px}
+.ps-note{color:var(--ink)!important}
+.ps-tools{grid-column:2;grid-row:1;display:flex;align-items:center;gap:6px}
+.ps-tools form{display:contents}
+.ps-tools .circle{width:38px;height:38px;min-height:0;border-radius:50%}
+.ps-tools .circle .i{width:16px;height:16px}
+.ps-link.is-hidden .ps-kind,.ps-file.is-hidden .file-tile{background:repeating-linear-gradient(135deg,var(--mist) 0 6px,#f4f4f6 6px 12px);color:var(--grey)}
+
+/* Downloads. */
+.ps-head-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ps-file{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;border-top:1px solid var(--line)}
+.ps-file>.line{border-top:0}
+.ps-file .file-tile{flex:none;width:44px;height:52px;border-radius:10px;background:var(--mist);color:#434353;font-size:11px;font-weight:var(--w-strong);letter-spacing:.04em;text-transform:uppercase}
+.ps-files .rule-note{margin-bottom:12px;font-size:15px}
+
+/* Invite: "Nodig … uit voor Mijn Pascal". */
+.ps-invite{--accent:var(--lime);--tone:var(--deep);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 22px;padding:clamp(20px,2.4vw,32px)}
+.ps-invite-text{display:grid;gap:4px;min-width:0}
+.ps-invite h2{margin:0;font-size:clamp(19px,1.5vw,23px);font-weight:var(--w-strong);letter-spacing:-.03em;overflow-wrap:anywhere}
+.ps-invite p{margin:0;color:var(--grey);max-width:66ch}
+.ps-invite-go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.ps-invite-go .inline{min-height:44px;font-size:15px;color:var(--grey)}
+
+/* Overzicht and dossier. */
+.oz-links .ps-link:first-child,.ps-dossier-links .ps-link:first-child{border-top:0}
+/* The dossier's side column is narrow: Pascal's tools go under the link instead of beside it. */
+.ps-dossier-links .ps-link{grid-template-columns:minmax(0,1fr)}
+.ps-dossier-links .ps-tools{grid-column:1;grid-row:auto;justify-self:start;margin:-10px 0 12px calc(44px + clamp(12px,1.3vw,20px))}
+.ps-dossier-links .ps-tools .inline{font-size:14px}
+
+/* Paskamer: "Jouw keuzes tot nu toe" on the presentation card, Pascal's feedback card and the koppeling in the link form. */
+.ps-presentation p.ps-choices{margin-top:4px;padding:12px 16px;border-radius:14px;color:#fff;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff2e}
+.ps-presentation.is-hidden p.ps-choices{color:var(--ink);background:var(--milk);box-shadow:var(--edge)}
+.ps-paskamer .blockhead form{display:contents}
+.ps-paskamer .blockhead .pill{gap:8px}
+.ps-paskamer h2{font-size:clamp(22px,1.7vw,27px)}
+.ps-fetched{margin:0 0 14px;color:var(--grey)}
+.ps-paskamer>.rule-note{margin:0 0 16px;font-size:15px;overflow-wrap:anywhere}
+.ps-paskamer-head{margin:6px 0 0;font-size:19px;font-weight:var(--w-strong);letter-spacing:-.02em}
+.ps-paskamer-head small{display:block;margin-top:2px;font-size:14px;font-weight:var(--w-text);color:var(--grey);letter-spacing:0}
+.ps-stand{margin:10px 0 0}
+.ps-stand>div{padding:12px 0}
+.ps-stand dd,.ps-direction dd{margin:0;overflow-wrap:anywhere}
+.ps-stand dt .ps-new{margin-left:8px}
+.ps-direction{margin-top:14px;padding:18px 20px;border-radius:17px;background:var(--tint)}
+.ps-direction h4{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;font-size:18px;font-weight:var(--w-strong);letter-spacing:-.02em;overflow-wrap:anywhere}
+.ps-direction dl{margin:8px 0 0}
+.ps-direction dl>div{grid-template-columns:30% minmax(0,1fr);gap:16px;padding:10px 0;font-size:15.5px}
+.ps-direction dl>div:last-child{border-bottom:0}
+.ps-flag{display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border-radius:100px;font-size:13px;line-height:1.2;font-weight:var(--w-strong);letter-spacing:-.01em;color:var(--ink);background:var(--milk);box-shadow:var(--edge);white-space:nowrap}
+.ps-flag.is-first{color:var(--deep);background:var(--lime);box-shadow:none}
+.ps-notes{display:grid;gap:8px;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}
+.ps-history{margin-top:18px;border-top:1px solid var(--line)}
+.ps-history summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-size:15.5px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
+.ps-history summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.ps-history[open] summary{text-decoration-color:currentColor}
+.ps-history ol{display:grid;gap:14px;margin:6px 0 0;padding:0;list-style:none}
+.ps-history li{padding:14px 18px;border-radius:14px;background:var(--mist);font-size:15px;overflow-wrap:anywhere}
+.ps-history li p{margin:4px 0 0}
+.ps-history-style b{font-weight:var(--w-strong)}
+.ps-paskamer-fields{display:grid;gap:14px;min-width:0;margin:6px 0 0;padding:18px 0 0;border:0;border-top:1px solid var(--line)}
+.ps-paskamer-fields[hidden]{display:none}
+.ps-paskamer-fields legend{float:left;width:100%;padding:0;font-size:17px;font-weight:var(--w-strong)}
+.ps-paskamer-fields legend small{display:block;margin:2px 0 0;font-size:13px;font-weight:var(--w-text);color:var(--grey)}
+.ps-fields-hint{margin:0;font-size:14.5px;color:var(--grey)}
+.ps-paskamer-fields .check-line small{display:block}
+
+@media(max-width:720px){
+ .ps-presentation{grid-template-columns:minmax(0,1fr);align-items:start}
+ .ps-presentation-actions{justify-items:start}
+ .ps-presentation .primary{width:100%}
+ .ps-invite{grid-template-columns:auto minmax(0,1fr)}
+ .ps-invite-go{grid-column:1/-1;flex-direction:row-reverse;justify-self:start}
+ .ps-link,.ps-file{grid-template-columns:minmax(0,1fr)}
+ .ps-tools,.ps-file>.inline{grid-column:1;grid-row:auto;justify-self:start;margin:-8px 0 12px calc(40px + 13px)}
+ .ps-link>.ps-code{margin-left:calc(40px + 13px)}
+ .ps-kind{width:40px;height:40px;border-radius:12px}
+ .ps-file .file-tile{width:40px;height:48px}
+ .ps-update-body{font-size:16px}
+ .ps-stand>div,.ps-direction dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .ps-direction{padding:16px}
+ .ps-history li{padding:12px 14px}
+}
+@media(forced-colors:active){
+ .ps-new{border:1px solid CanvasText}
+ .ps-presentation,.ps-direction,.ps-history li,.ps-presentation p.ps-choices{border:1px solid CanvasText}
+ .ps-flag{border:1px solid CanvasText}
+}
+
+/* Projecten as a board: what waits on the viewer as full cards under a warm label, the rest one row each (ps-row, the same
+   row as a ticket) with a thin bar, the archive folded below. */
+.ps-yours{display:grid;gap:12px}
+.ps-subhead{margin:0 0 -2px 6px;color:var(--clay)}
+.ps-subhead .oz-count{background:#7245261f;color:var(--clay)}
+.ps-board .blockhead{margin-bottom:2px}
+.ps-board .ps-row:first-of-type{border-top-color:transparent}
+.ps-row .topic small{margin-top:3px}
+.ps-row-progress{display:flex;align-items:center;gap:12px;max-width:460px;margin-top:10px}
+.ps-row-progress progress{--ps-bar:var(--paint,#526f61);flex:1;min-width:60px;height:5px;border:0;border-radius:99px;overflow:hidden;appearance:none;background:#e3e3ed;color:var(--ps-bar)}
+.ps-row-progress progress::-webkit-progress-bar{background:#e3e3ed}
+.ps-row-progress progress::-webkit-progress-value{background:var(--ps-bar);border-radius:99px}
+.ps-row-progress progress::-moz-progress-bar{background:var(--ps-bar);border-radius:99px}
+.ps-row-progress small{flex:none;margin:0;font-size:13px;color:var(--grey);font-variant-numeric:tabular-nums}
+.project-archive .ps-row:first-of-type{border-top-color:transparent}
+@media(max-width:720px){
+ .ps-row.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ .ps-row .topic{grid-column:1;grid-row:1}
+ .ps-row .sp-flags{grid-column:1;grid-row:2;justify-content:flex-start}
+ .ps-row .i:last-child{grid-column:2;grid-row:1/3}
+ .ps-row-progress{max-width:none}
+}
